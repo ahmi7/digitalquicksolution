@@ -19,6 +19,12 @@ and subscriptions with prices in USD and PKR.
 - **Free marketing tools** — SEO meta tag generator with Google preview,
   UTM link builder, hashtag & caption helper, ad ROI calculator
 - **FAQ and contact form** that sends enquiries to WhatsApp or email
+- **Agency-grade sections** (benchmarked against top US agencies): outcome-led hero,
+  stats strip, 5-step process, transparent reporting view, industries served,
+  full-funnel capabilities, why-us, and a free growth-audit lead form (WhatsApp)
+- **SEO / AI-search ready**: canonical + Open Graph, Organization/WebSite/FAQ
+  JSON-LD schema, `robots.txt`, `sitemap.xml` and `llms.txt`
+- **Mobile sticky CTA** bar (free audit + WhatsApp) and a full footer
 - **Golden ratio design** (φ = 1.618): the hero splits 61.8% / 38.2% and
   spacing follows the same scale
 - **Fully responsive** on phones, tablets, laptops and large screens, with no
