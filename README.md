@@ -12,7 +12,8 @@ and subscriptions with prices in USD and PKR.
 - **AI tools store** — 101 tools across 8 categories (AI & automation, Creative,
   Developer & API, Productivity, Marketing & SEO, VPN & security, Entertainment,
   Education) with search, category filters, price sorting, plan durations
-  (1/3/6/12 months), a cart, and WhatsApp checkout
+  (1/3/6/12 months), a cart, and WhatsApp checkout. Every tool card and plan
+  popup shows the tool's official logo (lazy-loaded, with a letter-tile fallback)
 - **USD / PKR currency toggle** (rate configurable) and **dark / light mode**,
   both remembered in the browser; the cart is remembered too
 - **Free marketing tools** — SEO meta tag generator with Google preview,
@@ -22,8 +23,10 @@ and subscriptions with prices in USD and PKR.
   spacing follows the same scale
 - **Fully responsive** on phones, tablets, laptops and large screens, with no
   horizontal overflow
-- **Fast**: one self-contained page with inline CSS/JS and system fonts — no
-  external requests — served gzip-compressed by Express
+- **Professional icons**: SVG icons for services/free tools, a DQ logo mark,
+  and official brand logos on all 101 tool cards
+- **Fast**: one self-contained page with inline CSS/JS and system fonts, served
+  gzip-compressed; tool logos lazy-load only as they scroll into view
 
 ## Tech stack
 
