@@ -1,1 +1,32 @@
-{"dependencies":{"compression":"^1.8.2","express":"^4.21.2"},"description":"Business website for Digital Quick Solution, built with Node.js and Express.","engines":{"node":">=18"},"keywords":["nodejs","express","business-website"],"license":"MIT","main":"server.js","name":"digital-quick-solution","scripts":{"dev":"node --watch server.js","start":"node server.js"},"type":"commonjs","version":"1.0.0"}
+{
+  "dependencies": {
+    "compression": "^1.8.2",
+    "express": "^4.21.2"
+  },
+  "description": "Business website for Digital Quick Solution. Node.js/Express locally, Cloudflare Workers in production.",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "cloudflare",
+    "workers",
+    "business-website"
+  ],
+  "license": "MIT",
+  "main": "server.js",
+  "name": "digital-quick-solution",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "wrangler deploy",
+    "deploy": "wrangler deploy"
+  },
+  "type": "commonjs",
+  "version": "1.0.0",
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

@@ -28,7 +28,8 @@ and subscriptions with prices in USD and PKR.
 ## Tech stack
 
 - Node.js
-- Express
+- Express (local development)
+- Cloudflare Workers + static assets (production)
 - HTML, CSS and vanilla JavaScript (single page in `public/index.html`)
 
 ## Run locally
@@ -41,10 +42,43 @@ npm start
 Then open <http://localhost:3000>. For development with automatic restarts:
 `npm run dev`.
 
+## Deploy to Cloudflare
+
+Production runs on **Cloudflare Workers**: the page in `public/` is served as
+static assets from Cloudflare's edge, and `src/worker.js` handles `/api/*`
+(currently just `/api/health`). Configuration lives in `wrangler.jsonc`.
+The Express server (`server.js`) is only for local Node.js development —
+Cloudflare does not run it.
+
+First time only, log in to your Cloudflare account:
+
+```bash
+npm install
+npx wrangler login
+```
+
+Preview the Cloudflare setup locally, then deploy:
+
+```bash
+npm run cf:dev      # local preview (Wrangler)
+npm run deploy      # deploy to Cloudflare Workers
+```
+
+Wrangler prints the live `*.workers.dev` URL after deploying. To use your own
+domain, add it in the Cloudflare dashboard under
+**Workers & Pages → digitalquicksolution → Settings → Domains & Routes**
+(the domain's DNS must be on Cloudflare).
+
+Alternatively, connect this GitHub repository in the Cloudflare dashboard
+(**Workers & Pages → Create → Import a repository**) for automatic deploys on
+every push to `main`. Use the default build settings — no build command is
+needed; `wrangler.jsonc` already points at `public/`.
+
 ## Configuration
 
-Set `PORT` in your hosting provider's environment settings if needed
-(see `.env.example`).
+For local Express development, set `PORT` if needed (see `.env.example`).
+Cloudflare settings live in `wrangler.jsonc`; secrets, if ever needed, go in
+Wrangler secrets / `.dev.vars` locally (never commit them).
 
 ## Edit content and prices
 
