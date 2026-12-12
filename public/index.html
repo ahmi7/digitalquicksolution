@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://digitalquicksolution.ahmadvlogging7.workers.dev/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","name":"Digital Quick Solution","url":"https://digitalquicksolution.ahmadvlogging7.workers.dev/","email":"hello@digitalquicksolution.com","description":"SEO, social media and digital marketing services, plus 100+ AI tools and subscriptions in USD and PKR.","knowsAbout":["SEO","AI search optimization","Social media marketing","Digital marketing","Google Ads","Meta Ads","AI tools"]},
+{"@type":"Organization","name":"Digital Quick Solution","url":"https://digitalquicksolution.ahmadvlogging7.workers.dev/","description":"SEO, social media and digital marketing services, plus 100+ AI tools and subscriptions in USD and PKR.","knowsAbout":["SEO","AI search optimization","Social media marketing","Digital marketing","Google Ads","Meta Ads","AI tools"]},
 {"@type":"WebSite","name":"Digital Quick Solution","url":"https://digitalquicksolution.ahmadvlogging7.workers.dev/"},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How do I order an AI tool?","acceptedAnswer":{"@type":"Answer","text":"Open the tool, pick a plan and add it to your cart. Checkout sends your order to us on WhatsApp and we reply with the next steps."}},
@@ -259,7 +259,7 @@ footer h3{color:var(--tx);font-size:16px;margin:0 0 10px}footer a{display:block;
 <label for="c2">WhatsApp number (with country code)</label><input id="c2" type="tel" placeholder="+1 555 123 4567" required>
 <label for="c3">Service</label><select id="c3"></select>
 <label for="c4">Message</label><textarea id="c4" rows="4"></textarea>
-<p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Send on WhatsApp</button><button class="btn o" type="button" id="em2">Send by email</button></p>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Send on WhatsApp</button></p>
 </form></div></section>
 </main>
 
@@ -267,7 +267,7 @@ footer h3{color:var(--tx);font-size:16px;margin:0 0 10px}footer a{display:block;
 <div><h3><span data-brand>Digital Quick Solution</span></h3><p>SEO, social media and digital marketing — plus 101+ AI tools and subscriptions in USD and PKR.</p></div>
 <div><h3>Services</h3><a href="#services">Social media marketing</a><a href="#services">Digital marketing</a><a href="#services">SEO &amp; AI search</a><a href="#audit">Free growth audit</a></div>
 <div><h3>Explore</h3><a href="#process">Our process</a><a href="#industries">Industries</a><a href="#store">AI tools store</a><a href="#tools">Free marketing tools</a><a href="#faq">FAQ</a></div>
-<div><h3>Contact</h3><a href="#contact">Get a free consultation</a><a href="#audit">Request a free audit</a><p id="fmail"></p></div>
+<div><h3>Contact</h3><a href="#contact">Get a free consultation</a><a href="#audit">Request a free audit</a><p>Fastest reply: WhatsApp</p></div>
 </div>
 <p style="margin-top:26px">© <span id="yr"></span> <span data-brand>Digital Quick Solution</span>. Independent business and reseller. All product names and logos belong to their owners.</p>
 </div></footer>
@@ -285,7 +285,7 @@ footer h3{color:var(--tx);font-size:16px;margin:0 0 10px}footer a{display:block;
 
 <script>
 /* ===== EDIT THESE ===== */
-const C={brand:"Digital Quick Solution",wa:"15551234567",email:"hello@digitalquicksolution.com",rate:280}; /* rate = PKR per 1 USD */
+const C={brand:"Digital Quick Solution",wa:"15551234567",email:"" /* business email not created yet - add when ready */,rate:280}; /* rate = PKR per 1 USD */
 const SV=[
 {n:"Social media marketing",i:"S",d:"Content, reels and community management that builds an audience that buys.",p:[["Starter","For brands starting out",["12 posts per month","2 platforms","Branded designs","Monthly summary"]],["Growth","For brands scaling up",["24 posts + 8 reels","3 platforms","Community replies","Monthly report"]],["Pro","For full-time presence",["Daily content","Reels and stories","Paid social management","Weekly reports"]]]},
 {n:"Digital marketing",i:"D",d:"Paid ads, funnels and email that turn clicks into customers.",p:[["Starter","Launch your first campaigns",["Meta ads setup","1 campaign","Pixel tracking","Monthly report"]],["Growth","Meta and Google together",["Meta + Google ads","3 campaigns","Landing page advice","Weekly optimisation"]],["Pro","Full-funnel growth",["Full-funnel ads","Email automation","A/B testing","Live dashboard"]]]},
@@ -319,7 +319,7 @@ function toast(m){const t=$("#ts");t.textContent=m;t.style.display="block";clear
 const wa=m=>window.open("https://wa.me/"+C.wa+"?text="+encodeURIComponent(m),"_blank");
 $$("[data-brand]").forEach(e=>e.textContent=C.brand);$("#yr").textContent=new Date().getFullYear();
 $("#wa").href="https://wa.me/"+C.wa+"?text="+encodeURIComponent("Hello, I need help choosing a service.");
-$("#mwa").href=$("#wa").href;$("#fmail").textContent=C.email;
+$("#mwa").href=$("#wa").href;
 $("#auB").onclick=()=>{const site=$("#au1").value.trim();if(!site)return toast("Enter your website or Instagram page");
 wa(`Free growth audit request\nWebsite/page: ${site}\nMain goal: ${$("#au2").value}\nMonthly budget: ${$("#au3").value}`)};
 /* theme + currency */
@@ -393,7 +393,6 @@ $("#ro").innerHTML=[["Clicks",N(Math.round(k))],["Orders",N(n)],["Revenue",N(v)]
 function msg(){const n=$("#c1").value.trim(),p=$("#c2").value.trim();if(!n||p.replace(/\D/g,"").length<8){toast("Enter your name and a valid WhatsApp number");return null}
 return`Hello, I am ${n} (${p}).\nService: ${$("#c3").value}\n${$("#c4").value.trim()}`}
 $("#cf").onsubmit=e=>{e.preventDefault();const m=msg();if(m)wa(m)};
-$("#em2").onclick=()=>{const m=msg();if(m)location.href="mailto:"+C.email+"?subject="+encodeURIComponent("Service enquiry")+"&body="+encodeURIComponent(m)};
 drawT();drawC();
 </script>
 </body>
