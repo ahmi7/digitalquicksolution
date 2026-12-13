@@ -30,6 +30,7 @@
 <meta name="twitter:title" content="Digital Quick Solution – SEO, Social Media, Digital Marketing & AI Tools">
 <meta name="twitter:description" content="Marketing services plus 100+ AI tools and subscriptions, with prices in USD and PKR.">
 <meta name="twitter:image" content="https://digitalquicksolution.ahmadvlogging7.workers.dev/og.png">
+<link rel="preload" as="image" href="/img/hero.jpg" fetchpriority="high">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/og.png">
 <style>
@@ -128,7 +129,8 @@ nav a{font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.6p
 .hero .chip{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(6px)}
 .stage{position:relative;max-width:980px;margin:34px auto 0;padding:10px 0 0}
 .stage .ghost{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:clamp(44px,9vw,104px);font-weight:900;letter-spacing:2px;color:rgba(255,255,255,.20);white-space:nowrap;pointer-events:none}
-.dash{position:relative;z-index:2;max-width:560px;margin:0 auto;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(238,242,255,.92));border:1px solid rgba(255,255,255,.7);border-radius:28px;box-shadow:0 35px 80px rgba(49,46,129,.35);padding:26px;text-align:left;color:#1e1b4b}
+.hero-photo{position:relative;z-index:1;display:block;width:min(820px,100%);height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 28%;margin:0 auto;border-radius:28px;border:1px solid rgba(255,255,255,.65);box-shadow:0 35px 80px rgba(49,46,129,.35)}
+.dash{position:relative;z-index:2;margin-top:-64px;max-width:560px;margin:0 auto;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(238,242,255,.92));border:1px solid rgba(255,255,255,.7);border-radius:28px;box-shadow:0 35px 80px rgba(49,46,129,.35);padding:26px;text-align:left;color:#1e1b4b}
 .dash .top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .dash .cube{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px}
 .dash h2{font-size:23px;margin:0;letter-spacing:-.5px}
@@ -143,14 +145,14 @@ nav a{font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.6p
 .float{position:absolute;z-index:3;background:rgba(255,255,255,.92);color:#312e81;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;box-shadow:0 16px 38px rgba(49,46,129,.28);display:flex;gap:8px;align-items:center}
 .float small{display:block;font-weight:600;color:#7c739f;font-size:11.5px}
 .float .dot{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
-.f1{left:0;top:56px}.f2{right:0;top:56px}.f3{left:4%;bottom:64px}.f4{right:4%;bottom:64px}
+.f1{left:0;top:44px}.f2{right:0;top:44px}.f3{left:3%;top:46%}.f4{right:3%;top:46%}
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px;margin:44px auto 0;position:relative;z-index:2}
 .trust .c{border-radius:22px;padding:26px;box-shadow:0 20px 45px rgba(49,46,129,.14);border:0}
 .trust .ic{border-radius:16px;background:linear-gradient(135deg,#4f46e5,#9333ea)}
 .features{background:var(--sf);border-radius:30px;padding:clamp(26px,5vw,54px);box-shadow:0 25px 60px rgba(49,46,129,.13);display:grid;grid-template-columns:1.618fr 1fr;gap:42px;align-items:center}
 .features details{border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:16px 4px;background:none}
 .features summary{font-size:17px;text-transform:uppercase;letter-spacing:.5px}
-.feat-visual{background:linear-gradient(160deg,#4f46e5,#9333ea 60%,#f59e0b 140%);border-radius:26px;padding:26px;color:#fff;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 25px 55px rgba(109,40,217,.35)}
+.feat-visual{background:linear-gradient(180deg,rgba(49,46,129,0) 35%,rgba(49,46,129,.72)),url('/img/features.jpg') center/cover no-repeat;border-radius:26px;padding:26px;color:#fff;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 25px 55px rgba(109,40,217,.35)}
 .feat-visual .phone{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:18px;backdrop-filter:blur(8px)}
 .feat-visual b{font-size:30px;display:block;line-height:1.1}
 .feat-visual span{opacity:.9}
@@ -159,7 +161,7 @@ section .c,section .pan,section .step{border-radius:20px;box-shadow:0 14px 36px 
 .cta{background:linear-gradient(135deg,#4f46e5,#7c3aed 60%,#9333ea);border-radius:28px}
 footer{background:var(--sf);border-radius:26px 26px 0 0;margin-top:20px}
 @media(max-width:900px){.float{position:static}.floats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:16px}.features{grid-template-columns:1fr}}
-@media(max-width:760px){header{top:8px}.hb{height:60px;padding:0 12px}nav{top:76px;border-radius:16px;border:1px solid var(--bd);box-shadow:0 20px 45px rgba(49,46,129,.2)}.hero{padding-top:40px}.dash .rows{grid-template-columns:1fr}.stage .ghost{display:none}}
+@media(max-width:760px){header{top:8px}.hb{height:60px;padding:0 12px}nav{top:76px;border-radius:16px;border:1px solid var(--bd);box-shadow:0 20px 45px rgba(49,46,129,.2)}.hero{padding-top:40px}.dash{margin-top:-40px}.dash .rows{grid-template-columns:1fr}.stage .ghost{display:none}}
 
 </style>
 </head>
@@ -188,6 +190,7 @@ footer{background:var(--sf);border-radius:26px 26px 0 0;margin-top:20px}
 <div class="float f3"><span class="dot">◉</span><span>Social Media<small>Content &amp; community</small></span></div>
 <div class="float f4"><span class="dot">♥</span><span>Support<small>WhatsApp-first help</small></span></div>
 </div>
+<img class="hero-photo" src="/img/hero.jpg" width="1000" height="667" fetchpriority="high" alt="Digital marketing consultant smiling and pointing toward the viewer">
 <div class="dash" aria-label="Digital Quick Solution growth dashboard">
 <div class="top"><span class="cube" aria-hidden="true">DQ</span><div><h2>Your growth, in one place</h2><span>SEO · Social · Ads · AI tools</span></div></div>
 <div class="rows">
@@ -216,7 +219,7 @@ footer{background:var(--sf);border-radius:26px 26px 0 0;margin-top:20px}
 <details><summary>Keyword research</summary><p>The exact searches your buyers make, mapped to pages and ads that answer them — local, national or international.</p></details>
 <details><summary>Analytics</summary><p>Plain-language reporting on traffic, rankings, leads, cost per lead and return on ad spend, with clear next steps.</p></details>
 </div>
-<div class="feat-visual"><div class="phone"><span>Free growth audit</span><b>See what is holding your growth back</b><span>Website · Google · Social · Ads — reviewed free, action plan on WhatsApp.</span><p><a class="btn o" href="#audit">Start free audit</a></p></div></div>
+<div class="feat-visual" role="img" aria-label="Marketing professionals reviewing analytics charts on a laptop"><div class="phone"><span>Free growth audit</span><b>See what is holding your growth back</b><span>Website · Google · Social · Ads — reviewed free, action plan on WhatsApp.</span><p><a class="btn o" href="#audit">Start free audit</a></p></div></div>
 </div></div></section>
 
 <section id="services"><div class="w">

@@ -9,6 +9,7 @@
 // (server.js) — Cloudflare does not run the Express server.
 
 import { OG_PNG_BASE64 } from './og-image.js';
+import { HERO_JPG_BASE64, FEATURES_JPG_BASE64 } from './images.js';
 
 const securityHeaders = {
   'X-Content-Type-Options': 'nosniff',
@@ -35,11 +36,17 @@ export default {
       return json({ ok: false, error: 'Not found.' }, 404);
     }
 
-    if (url.pathname === '/og.png') {
-      const bin = atob(OG_PNG_BASE64);
+    const images = {
+      '/og.png': [OG_PNG_BASE64, 'image/png'],
+      '/img/hero.jpg': [HERO_JPG_BASE64, 'image/jpeg'],
+      '/img/features.jpg': [FEATURES_JPG_BASE64, 'image/jpeg'],
+    };
+    if (images[url.pathname]) {
+      const [b64, type] = images[url.pathname];
+      const bin = atob(b64);
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return new Response(bytes, { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400', ...securityHeaders } });
+      return new Response(bytes, { headers: { 'Content-Type': type, 'Cache-Control': 'public, max-age=604800, immutable', ...securityHeaders } });
     }
 
     // Fallback for any non-API request that reaches the Worker.
