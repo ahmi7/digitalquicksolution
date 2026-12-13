@@ -163,12 +163,19 @@ footer{background:var(--sf);border-radius:26px 26px 0 0;margin-top:20px}
 @media(max-width:900px){.float{position:static}.floats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:16px}.features{grid-template-columns:1fr}}
 @media(max-width:760px){header{top:8px}.hb{height:60px;padding:0 12px}nav{top:76px;border-radius:16px;border:1px solid var(--bd);box-shadow:0 20px 45px rgba(49,46,129,.2)}.hero{padding-top:40px}.dash{margin-top:-40px}.dash .rows{grid-template-columns:1fr}.stage .ghost{display:none}}
 
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:26px auto 0;text-align:left}
+.opt{display:block;text-decoration:none;background:rgba(255,255,255,.72);border:1px solid var(--bd);border-radius:16px;padding:16px 18px;color:var(--tx)}
+.opt b{display:block;font-size:17px;margin-bottom:3px}.opt span{color:var(--mu);font-size:14.5px}
+.opt:hover{border-color:var(--ac)}
+.hero .eyebrow,.hero .cta-row{text-align:center}
+section{scroll-margin-top:96px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="w hb">
 <a class="logo" href="#top"><span class="lm" aria-hidden="true">DQ</span><span data-brand>Digital Quick Solution</span><b>.</b></a>
-<nav id="nv"><a href="#services">Services</a><a href="#process">Process</a><a href="#industries">Industries</a><a href="#store">AI tools</a><a href="#tools">Free tools</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<nav id="nv"><a href="#services">Services</a><a href="#store">AI Tools Store</a><a href="#tools">Free Tools</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 <button class="ib" id="cu" aria-label="Switch currency">USD</button>
 <button class="ib" id="th" aria-label="Toggle dark or light mode">Dark</button>
 <button class="ib" id="cb" aria-label="Open cart">Cart<span class="bd" id="cn">0</span></button>
@@ -179,65 +186,28 @@ footer{background:var(--sf);border-radius:26px 26px 0 0;margin-top:20px}
 <div class="w hero">
 <p class="eyebrow">SEO · Social Media · Digital Marketing · AI Tools</p>
 <h1>Marketing that turns clicks into customers.</h1>
-<p class="lead">Search, social and paid marketing from one team — measured by rankings, leads and revenue, not vanity metrics — plus the AI tools and subscriptions you use every day.</p>
+<p class="lead">Four things, clearly separated. Pick what you need:</p>
 <p class="cta-row"><a class="btn" href="#audit">Get a free growth audit</a><a class="btn o" href="#store">Browse AI tools</a></p>
-<div class="chips"><span class="chip">Free audit &amp; consultation</span><span class="chip">Clear monthly reporting</span><span class="chip">Prices in USD &amp; PKR</span><span class="chip">WhatsApp-first support</span></div>
+<div class="opts">
+<a class="opt" href="#services"><b>1 · SEO</b><span>Rank higher on Google &amp; AI search</span></a>
+<a class="opt" href="#services"><b>2 · Social Media</b><span>Content that builds trust &amp; enquiries</span></a>
+<a class="opt" href="#services"><b>3 · Digital Marketing</b><span>Google &amp; Meta ads that convert</span></a>
+<a class="opt" href="#store"><b>4 · AI Tools Store</b><span>101+ subscriptions, USD &amp; PKR prices</span></a>
+</div>
 <div class="stage">
-<div class="ghost" aria-hidden="true">SEO · SOCIAL · AI</div>
-<div class="floats">
-<div class="float f1"><span class="dot">◎</span><span>SEO<small>Rank higher on Google</small></span></div>
-<div class="float f2"><span class="dot">✦</span><span>AI Tools<small><i id="tc">100+</i> subscriptions</small></span></div>
-<div class="float f3"><span class="dot">◉</span><span>Social Media<small>Content &amp; community</small></span></div>
-<div class="float f4"><span class="dot">♥</span><span>Support<small>WhatsApp-first help</small></span></div>
-</div>
 <img class="hero-photo" src="/img/hero.jpg" width="1000" height="667" fetchpriority="high" alt="Digital marketing consultant smiling and pointing toward the viewer">
-<div class="dash" aria-label="Digital Quick Solution growth dashboard">
-<div class="top"><span class="cube" aria-hidden="true">DQ</span><div><h2>Your growth, in one place</h2><span>SEO · Social · Ads · AI tools</span></div></div>
-<div class="rows">
-<div class="row"><b>SEO &amp; AI search</b><span>Be found on Google and AI assistants</span></div>
-<div class="row"><b>Social marketing</b><span>Content that builds trust and enquiries</span></div>
-<div class="row"><b>Digital marketing</b><span>Google &amp; Meta ads that convert</span></div>
-<div class="row"><b>AI tools store</b><span>101+ tools, one cart, WhatsApp checkout</span></div>
-</div>
-<div class="chart" aria-hidden="true"><i style="height:32%"></i><i style="height:45%"></i><i style="height:40%"></i><i style="height:58%"></i><i style="height:66%"></i><i style="height:80%"></i><i style="height:100%"></i></div>
 </div>
 </div>
-<div class="trust">
-<div class="c"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span><h3>Friendly support</h3><p>One WhatsApp thread for orders, quotes and questions — clear answers, no jargon.</p></div>
-<div class="c"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Transparent pricing</h3><p>Packages and 101+ AI tools with prices in USD and PKR, before you commit.</p></div>
-<div class="c"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></span><h3>Professional design</h3><p>Golden-ratio layouts, fast pages and creative made to turn visitors into customers.</p></div>
-</div>
-</div>
-
-<section id="features"><div class="w"><div class="features">
-<div>
-<p class="eyebrow">Features</p>
-<h2>Everything you need to grow online</h2>
-<p class="sub">SEO, social media, digital marketing and AI tools — planned together, so every channel makes the others stronger.</p>
-<details open><summary>Performance</summary><p>Fast, mobile-first pages and campaigns optimised for leads and sales — measured by rankings, enquiries and revenue, not vanity metrics.</p></details>
-<details><summary>Site optimization</summary><p>Technical SEO, speed, structure and AI-search readiness so Google and AI assistants can understand, cite and recommend your business.</p></details>
-<details><summary>Keyword research</summary><p>The exact searches your buyers make, mapped to pages and ads that answer them — local, national or international.</p></details>
-<details><summary>Analytics</summary><p>Plain-language reporting on traffic, rankings, leads, cost per lead and return on ad spend, with clear next steps.</p></details>
-</div>
-<div class="feat-visual" role="img" aria-label="Marketing professionals reviewing analytics charts on a laptop"><div class="phone"><span>Free growth audit</span><b>See what is holding your growth back</b><span>Website · Google · Social · Ads — reviewed free, action plan on WhatsApp.</span><p><a class="btn o" href="#audit">Start free audit</a></p></div></div>
-</div></div></section>
 
 <section id="services"><div class="w">
-<h2>Marketing services</h2><p class="sub">Choose a service to see its packages, then request a quote tailored to your business.</p>
+<p class="eyebrow">Services</p><h2>SEO, Social Media &amp; Digital Marketing</h2><p class="sub">Three services, each with its own packages. Open one to see details and request a quote on WhatsApp.</p>
 <div class="g g3" id="sv"></div>
 </div></section>
-
-<div class="w"><div class="stats" aria-label="Digital Quick Solution at a glance">
-<div class="stat"><b>101+</b><span>AI tools &amp; subscriptions</span></div>
-<div class="stat"><b>8</b><span>tool categories, one cart</span></div>
-<div class="stat"><b>3</b><span>core growth services</span></div>
-<div class="stat"><b>4</b><span>free marketing tools</span></div>
-</div></div>
 
 <section id="process"><div class="w">
 <p class="eyebrow">How we work</p>
 <h2>A clear system, from audit to revenue</h2>
-<p class="sub">Top agencies win on process and proof. Here is exactly how we grow a brand — and how you will see it working.</p>
+<p class="sub">Five simple steps, with plain-language reporting on rankings, leads and revenue.</p>
 <div class="steps">
 <div class="step"><i>1</i><h3>Audit</h3><p>We review your website, rankings, ads, social profiles and competitors to find the fastest wins.</p></div>
 <div class="step"><i>2</i><h3>Strategy</h3><p>A channel plan tied to one goal: more qualified leads and sales for your budget.</p></div>
@@ -245,46 +215,13 @@ footer{background:var(--sf);border-radius:26px 26px 0 0;margin-top:20px}
 <div class="step"><i>4</i><h3>Optimise</h3><p>Weekly testing of audiences, creatives, keywords and landing pages. Winners get more budget.</p></div>
 <div class="step"><i>5</i><h3>Report</h3><p>Plain-language reports on rankings, traffic, leads, cost per lead and ROAS — with next steps.</p></div>
 </div>
-<div class="split" style="margin-top:42px">
-<div>
-<h2 style="font-size:26px">Reporting you can actually understand</h2>
-<p class="sub">No 40-page PDFs full of jargon. Every report answers three questions: what changed, why it matters, and what we do next. We track the full journey — discovery on Google, social and AI assistants, through to the WhatsApp message or purchase.</p>
-<div class="chips"><span class="chip">Keyword rankings</span><span class="chip">Organic &amp; AI-search traffic</span><span class="chip">Leads &amp; cost per lead</span><span class="chip">ROAS</span><span class="chip">Conversion rate</span></div>
-</div>
-<div class="pan" aria-label="Example reporting view">
-<b>Example reporting view</b>
-<div class="bar"><div><span>Top-10 keywords</span><b>tracked weekly</b></div><div class="track"><div class="fill" style="width:78%"></div></div></div>
-<div class="bar"><div><span>Organic traffic</span><b>vs last month</b></div><div class="track"><div class="fill" style="width:64%"></div></div></div>
-<div class="bar"><div><span>Leads from ads</span><b>cost per lead</b></div><div class="track"><div class="fill" style="width:86%"></div></div></div>
-<div class="bar"><div><span>Return on ad spend</span><b>revenue tracked</b></div><div class="track"><div class="fill" style="width:72%"></div></div></div>
-<p class="cnt">Illustrative layout — your report uses your real numbers.</p>
-</div></div>
-</div></section>
-
-<section id="industries"><div class="w">
-<p class="eyebrow">Industries</p>
-<h2>Built for brands like yours</h2>
-<p class="sub">Different industries buy differently. We tailor keywords, content and ads to how your customers actually search, scroll and decide.</p>
-<div class="ind">
-<div class="c"><h3>E-commerce &amp; fashion</h3><p>Product SEO, shopping ads and reels that turn browsers into buyers.</p></div>
-<div class="c"><h3>Local services</h3><p>Google Business, local SEO and call-focused ads for service businesses.</p></div>
-<div class="c"><h3>Restaurants &amp; cafés</h3><p>Menus, maps, reviews and social content that fills tables.</p></div>
-<div class="c"><h3>Health &amp; beauty</h3><p>Trust-building content and booking-focused campaigns for clinics and salons.</p></div>
-<div class="c"><h3>Education &amp; courses</h3><p>Lead funnels for admissions, webinars and online courses.</p></div>
-<div class="c"><h3>Real estate</h3><p>Listing visibility and qualified enquiries, not just clicks.</p></div>
-<div class="c"><h3>SaaS &amp; tech</h3><p>Search and AI visibility where buyers compare tools.</p></div>
-<div class="c"><h3>Creators &amp; personal brands</h3><p>Content systems and the AI tools to produce them faster.</p></div>
-</div>
-<h2 style="font-size:26px;margin-top:46px">Everything under one roof</h2>
-<p class="sub">One team across the full funnel, so your channels reinforce each other instead of competing.</p>
-<div class="chips" style="margin-top:0"><span class="chip">Technical SEO</span><span class="chip">Local SEO</span><span class="chip">AI search (GEO / AEO)</span><span class="chip">Google Ads</span><span class="chip">Meta Ads</span><span class="chip">Content &amp; reels</span><span class="chip">Conversion optimisation</span><span class="chip">Analytics &amp; reporting</span></div>
 </div></section>
 
 <section id="store"><div class="w">
-<h2>AI tools &amp; subscriptions</h2><p class="sub">Open any tool to see its plans and durations. Prices are shown in your chosen currency.</p>
+<p class="eyebrow">Store</p><h2>AI Tools &amp; Subscriptions</h2><p class="sub">101+ tools in one cart, WhatsApp checkout. Search, filter by category, or show all.</p>
 <div class="ft"><input id="q" type="search" placeholder="Search tools (e.g. ChatGPT, Canva)" aria-label="Search tools">
 <select id="so" aria-label="Sort"><option value="n">Name A–Z</option><option value="l">Price low–high</option><option value="h">Price high–low</option></select></div>
-<div class="tabs" id="ct"></div><div class="g" id="sg"></div><p class="sub" id="em" hidden>No tool matches. Message us on WhatsApp and we will source it.</p>
+<div class="tabs" id="ct"></div><div class="g" id="sg"></div><p style="text-align:center;margin-top:22px"><button class="btn o" id="showall" type="button">Show all 101 tools</button></p><p class="sub" id="em" hidden>No tool matches. Message us on WhatsApp and we will source it.</p>
 </div></section>
 
 <section id="tools"><div class="w">
@@ -315,16 +252,6 @@ footer{background:var(--sf);border-radius:26px 26px 0 0;margin-top:20px}
 <label for="a3">Conversion rate (%)</label><input id="a3" type="number" value="3" step="0.1">
 <label for="a4">Average order value</label><input id="a4" type="number" value="60">
 <div class="cnt">Use one currency for all amounts.</div><div class="res" id="ro"></div></div>
-</div></div></section>
-
-<section id="why"><div class="w">
-<p class="eyebrow">Why Digital Quick Solution</p>
-<h2>An agency and an AI store, in one place</h2>
-<p class="sub">Most agencies sell services. Most tool sellers sell subscriptions. We do both — so the tools we recommend are the tools we use.</p>
-<div class="g g3">
-<div class="c"><h3>Measured on revenue</h3><p>Rankings and reach are means, not ends. We report leads, sales and return on spend.</p></div>
-<div class="c"><h3>AI-search ready</h3><p>We structure your content so Google AI Overviews, ChatGPT and Gemini can understand and cite you.</p></div>
-<div class="c"><h3>Transparent &amp; simple</h3><p>Clear packages, prices in USD and PKR, and one WhatsApp thread for everything.</p></div>
 </div></div></section>
 
 <section id="audit"><div class="w"><div class="cta">
@@ -459,14 +386,14 @@ wa(`Hello, I would like a quote for ${s.n}, ${s.p[j][0]} package.`);};
 $("#c3").innerHTML=SV.map(s=>`<option>${s.n}</option>`).join("")+"<option>AI tools</option><option>Other</option>";
 /* store */
 const P=[];for(const c in T)T[c].split(",").forEach(x=>{const k=x.lastIndexOf(":");P.push({n:x.slice(0,k),p:+x.slice(k+1),c})});
-$("#tc").textContent=P.length+"+";let cat="All";const cats=["All",...Object.keys(T)];
+const tcEl=$("#tc");if(tcEl)tcEl.textContent=P.length+"+";let showAll=false;let cat="All";const cats=["All",...Object.keys(T)];
 function drawT(){$("#ct").innerHTML=cats.map(c=>`<button class="tab${c==cat?" on":""}" data-c="${c}">${c}</button>`).join("");
 const q=$("#q").value.toLowerCase(),so=$("#so").value;
 let L=P.filter(x=>(cat=="All"||x.c==cat)&&x.n.toLowerCase().includes(q));
 L.sort((a,b)=>so=="l"?a.p-b.p:so=="h"?b.p-a.p:a.n.localeCompare(b.n));
 $("#em").hidden=L.length>0;
-$("#sg").innerHTML=L.map(x=>`<div class="c"><div class="ch">${logo(x.n)}<div><span class="cnt">${x.c}</span><h3>${x.n}</h3></div></div><div class="pr"><small>from</small> ${fm(x.p)}</div><button class="btn" data-t="${esc(x.n)}">View plans</button></div>`).join("")}
-$("#ct").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;drawT()}};$("#q").oninput=$("#so").onchange=drawT;
+const V=(showAll||q||cat!="All")?L:L.slice(0,12);$("#showall").style.display=(showAll||q||cat!="All")?"none":"";$("#sg").innerHTML=V.map(x=>`<div class="c"><div class="ch">${logo(x.n)}<div><span class="cnt">${x.c}</span><h3>${x.n}</h3></div></div><div class="pr"><small>from</small> ${fm(x.p)}</div><button class="btn" data-t="${esc(x.n)}">View plans</button></div>`).join("")}
+$("#showall").onclick=()=>{showAll=true;drawT()};$("#ct").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;drawT()}};$("#q").oninput=$("#so").onchange=drawT;
 $("#sg").onclick=e=>{if(e.target.dataset.t)openT(e.target.dataset.t)};
 function openT(n){MS=n;const x=P.find(y=>y.n==n);if(!x)return;
 const pl=PL[n]||DUR.map(d=>[x.n+" – "+d[0],Math.round(x.p*d[1]/10)*10||x.p]);
