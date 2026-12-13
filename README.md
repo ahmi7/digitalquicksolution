@@ -25,8 +25,11 @@ and subscriptions with prices in USD and PKR.
 - **SEO / AI-search ready**: canonical + Open Graph, Organization/WebSite/FAQ
   JSON-LD schema, `robots.txt`, `sitemap.xml` and `llms.txt`
 - **Mobile sticky CTA** bar (free audit + WhatsApp) and a full footer
-- **Golden ratio design** (φ = 1.618): the hero splits 61.8% / 38.2% and
-  spacing follows the same scale
+- **Premium gradient design**: floating pill header, purple/blue-to-peach
+  gradient hero with a growth-dashboard visual and floating service chips
+  (SEO, social media, digital marketing, AI tools), trust cards and a
+  features section — original DQ branding, inspired by a reference the owner
+  supplied. Golden-ratio proportions (φ = 1.618) still guide layout/spacing
 - **Fully responsive** on phones, tablets, laptops and large screens, with no
   horizontal overflow
 - **Professional icons**: SVG icons for services/free tools, a DQ logo mark,
