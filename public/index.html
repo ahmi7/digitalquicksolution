@@ -183,14 +183,14 @@ section{scroll-margin-top:96px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:26px}.hero{text-align:center;padding-top:40px}.hero h1{margin:0 auto 14px}.hero .eyebrow,.hero .cta-row{text-align:center}.hero .cta-row{justify-content:center}.hero-photo{min-height:0;aspect-ratio:3/2}}
 .hero .eyebrow{font-size:11.5px;letter-spacing:1.4px;white-space:nowrap}
 @media(max-width:640px){.hero .eyebrow{white-space:normal}}
+.curseg{display:inline-flex;gap:4px}.curbtn.on{background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;border-color:transparent;font-weight:800}
 </style>
 </head>
 <body>
 <header><div class="w hb">
 <a class="logo" href="#top"><span class="lm" aria-hidden="true">DQ</span><span data-brand>Digital Quick Solution</span><b>.</b></a>
 <nav id="nv"><a href="#services">Services</a><a href="#store">AI Tools Store</a><a href="#tools">Free Tools</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
-<button class="ib" id="cu" aria-label="Switch currency">USD</button>
-<button class="ib" id="th" aria-label="Toggle dark or light mode">Dark</button>
+<span class="curseg" role="group" aria-label="Currency"><button class="ib curbtn" data-cur="USD" type="button">USD</button><button class="ib curbtn" data-cur="PKR" type="button">PKR</button></span>
 <button class="ib" id="cb" aria-label="Open cart">Cart<span class="bd" id="cn">0</span></button>
 <button class="ib" id="mb" aria-label="Menu">Menu</button>
 </div></header>
@@ -362,11 +362,10 @@ $("#wa").href="https://wa.me/"+C.wa+"?text="+encodeURIComponent("Hello, I need h
 $("#mwa").href=$("#wa").href;
 $("#auB").onclick=()=>{const site=$("#au1").value.trim();if(!site)return toast("Enter your website or Instagram page");
 wa(`Free growth audit request\nWebsite/page: ${site}\nMain goal: ${$("#au2").value}\nMonthly budget: ${$("#au3").value}`)};
-/* theme + currency */
-let th=ls.g("th")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
-function setTh(){document.documentElement.dataset.theme=th;$("#th").textContent=th=="dark"?"Light":"Dark";ls.s("th",th)}
-$("#th").onclick=()=>{th=th=="dark"?"light":"dark";setTh()};setTh();
-$("#cu").onclick=()=>{cur=cur=="USD"?"PKR":"USD";ls.s("cur",cur);$("#cu").textContent=cur;drawT();drawC();if(MS)openT(MS)};$("#cu").textContent=cur;
+/* currency: USD and PKR as separate buttons, light theme only */
+document.documentElement.dataset.theme="light";
+function setCur(c){cur=c;ls.s("cur",cur);$$(".curbtn").forEach(b=>{b.classList.toggle("on",b.dataset.cur==cur);b.setAttribute("aria-pressed",b.dataset.cur==cur)});drawT();drawC();if(MS)openT(MS)}
+$$(".curbtn").forEach(b=>b.onclick=()=>setCur(b.dataset.cur));setCur(cur);
 $("#mb").onclick=()=>$("#nv").classList.toggle("on");$$("#nv a").forEach(a=>a.onclick=()=>$("#nv").classList.remove("on"));
 /* modal */
 let MS=null;
