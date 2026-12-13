@@ -365,7 +365,7 @@ wa(`Free growth audit request\nWebsite/page: ${site}\nMain goal: ${$("#au2").val
 /* currency: USD and PKR as separate buttons, light theme only */
 document.documentElement.dataset.theme="light";
 function setCur(c){cur=c;ls.s("cur",cur);$$(".curbtn").forEach(b=>{b.classList.toggle("on",b.dataset.cur==cur);b.setAttribute("aria-pressed",b.dataset.cur==cur)});drawT();drawC();if(MS)openT(MS)}
-$$(".curbtn").forEach(b=>b.onclick=()=>setCur(b.dataset.cur));setCur(cur);
+$$(".curbtn").forEach(b=>b.onclick=()=>setCur(b.dataset.cur));$$(".curbtn").forEach(b=>b.classList.toggle("on",b.dataset.cur==cur));
 $("#mb").onclick=()=>$("#nv").classList.toggle("on");$$("#nv a").forEach(a=>a.onclick=()=>$("#nv").classList.remove("on"));
 /* modal */
 let MS=null;
