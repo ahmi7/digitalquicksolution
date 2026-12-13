@@ -170,6 +170,17 @@ footer{background:var(--sf);border-radius:26px 26px 0 0;margin-top:20px}
 .hero .eyebrow,.hero .cta-row{text-align:center}
 section{scroll-margin-top:96px}
 @media(max-width:640px){.opts{grid-template-columns:1fr}}
+/* hero: text left, photo right */
+.hero{text-align:left;padding:56px 20px 8px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero h1{margin:0 0 14px;max-width:13ch}
+.hero .lead{margin:0}
+.hero .eyebrow,.hero .cta-row{text-align:left}
+.hero .cta-row{justify-content:flex-start}
+.opts{margin:24px 0 0;max-width:none}
+.stage{margin:0;max-width:none;padding:0}
+.hero-photo{width:100%;height:100%;min-height:520px;aspect-ratio:auto;object-fit:cover;object-position:center 22%}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:26px}.hero{text-align:center;padding-top:40px}.hero h1{margin:0 auto 14px}.hero .eyebrow,.hero .cta-row{text-align:center}.hero .cta-row{justify-content:center}.hero-photo{min-height:0;aspect-ratio:3/2}}
 </style>
 </head>
 <body>
@@ -183,7 +194,7 @@ section{scroll-margin-top:96px}
 </div></header>
 
 <main id="top">
-<div class="w hero">
+<div class="w hero"><div class="hero-grid"><div class="hero-text">
 <p class="eyebrow">SEO · Social Media · Digital Marketing · AI Tools</p>
 <h1>Marketing that turns clicks into customers.</h1>
 <p class="lead">Four things, clearly separated. Pick what you need:</p>
@@ -194,10 +205,11 @@ section{scroll-margin-top:96px}
 <a class="opt" href="#services" data-opt="1"><b>3 · Digital Marketing</b><span>Google &amp; Meta ads that convert</span></a>
 <a class="opt" href="#store"><b>4 · AI Tools Store</b><span>101+ subscriptions, USD &amp; PKR prices</span></a>
 </div>
+</div>
 <div class="stage">
 <img class="hero-photo" src="/img/hero.jpg" width="1000" height="667" fetchpriority="high" alt="Digital marketing consultant smiling and pointing toward the viewer">
 </div>
-</div>
+</div></div>
 
 <section id="services"><div class="w">
 <p class="eyebrow">Services</p><h2>SEO, Social Media &amp; Digital Marketing</h2><p class="sub">Three services, each with its own packages. Open one to see details and request a quote on WhatsApp.</p>
