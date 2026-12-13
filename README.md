@@ -99,6 +99,5 @@ under `/* ===== EDIT THESE ===== */`:
 - `T` — AI tools and starting prices (PKR), grouped by category
 - `DUR` / `PL` — plan durations and per-tool plan overrides
 
-> ⚠️ Before launch, replace the placeholder WhatsApp number (`15551234567`)
-> in `C.wa` with the real number (country code + number, digits only), and
+> ✅ Official WhatsApp number (+1 270 935-7332) is configured in `public/index.html`.
 > confirm the email address and exchange rate.

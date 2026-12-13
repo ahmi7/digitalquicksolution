@@ -8,6 +8,8 @@
 // Local development with Node.js/Express still works via `npm start`
 // (server.js) — Cloudflare does not run the Express server.
 
+import { OG_PNG_BASE64 } from './og-image.js';
+
 const securityHeaders = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
@@ -31,6 +33,13 @@ export default {
 
     if (url.pathname.startsWith('/api/')) {
       return json({ ok: false, error: 'Not found.' }, 404);
+    }
+
+    if (url.pathname === '/og.png') {
+      const bin = atob(OG_PNG_BASE64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Response(bytes, { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400', ...securityHeaders } });
     }
 
     // Fallback for any non-API request that reaches the Worker.
