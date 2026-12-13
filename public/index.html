@@ -189,9 +189,9 @@ section{scroll-margin-top:96px}
 <p class="lead">Four things, clearly separated. Pick what you need:</p>
 <p class="cta-row"><a class="btn" href="#audit">Get a free growth audit</a><a class="btn o" href="#store">Browse AI tools</a></p>
 <div class="opts">
-<a class="opt" href="#services"><b>1 · SEO</b><span>Rank higher on Google &amp; AI search</span></a>
-<a class="opt" href="#services"><b>2 · Social Media</b><span>Content that builds trust &amp; enquiries</span></a>
-<a class="opt" href="#services"><b>3 · Digital Marketing</b><span>Google &amp; Meta ads that convert</span></a>
+<a class="opt" href="#services" data-opt="2"><b>1 · SEO</b><span>Rank higher on Google &amp; AI search</span></a>
+<a class="opt" href="#services" data-opt="0"><b>2 · Social Media</b><span>Content that builds trust &amp; enquiries</span></a>
+<a class="opt" href="#services" data-opt="1"><b>3 · Digital Marketing</b><span>Google &amp; Meta ads that convert</span></a>
 <a class="opt" href="#store"><b>4 · AI Tools Store</b><span>101+ subscriptions, USD &amp; PKR prices</span></a>
 </div>
 <div class="stage">
@@ -379,8 +379,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(
 const c=e.target.closest("[data-copy]");if(c){const t=$("#"+c.dataset.copy).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copied")).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast("Copied")})}});
 /* services */
 $("#sv").innerHTML=SV.map((s,i)=>`<div class="c"><div class="ic" aria-hidden="true">${SIC[i]}</div><h3>${s.n}</h3><p>${s.d}</p><button class="btn" data-sv="${i}">View packages</button></div>`).join("");
-$("#sv").onclick=e=>{const i=e.target.dataset.sv;if(i==null)return;const s=SV[i];
-openM(`<div class="mh"><div><h2>${s.n}</h2><p>${s.d}</p></div><button class="ib" data-x>Close</button></div><div class="g g3">${s.p.map((p,j)=>`<div class="c"><h3>${p[0]}</h3><p style="flex:0">${p[1]}</p><ul>${p[2].map(f=>`<li>${f}</li>`).join("")}</ul><button class="btn" data-q="${i}-${j}">Request a quote</button></div>`).join("")}</div>`)};
+function openSV(i){const s=SV[i];
+openM(`<div class="mh"><div><h2>${s.n}</h2><p>${s.d}</p></div><button class="ib" data-x>Close</button></div><div class="g g3">${s.p.map((p,j)=>`<div class="c"><h3>${p[0]}</h3><p style="flex:0">${p[1]}</p><ul>${p[2].map(f=>`<li>${f}</li>`).join("")}</ul><button class="btn" data-q="${i}-${j}">Request a quote</button></div>`).join("")}</div>`)}
+$("#sv").onclick=e=>{const i=e.target.dataset.sv;if(i!=null)openSV(+i)};
+document.querySelectorAll("[data-opt]").forEach(a=>a.onclick=e=>{e.preventDefault();openSV(+a.dataset.opt)});
 $("#mc").onclick=e=>{const q=e.target.dataset.q;if(!q)return;const[i,j]=q.split("-"),s=SV[i];
 wa(`Hello, I would like a quote for ${s.n}, ${s.p[j][0]} package.`);};
 $("#c3").innerHTML=SV.map(s=>`<option>${s.n}</option>`).join("")+"<option>AI tools</option><option>Other</option>";
