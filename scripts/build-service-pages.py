@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""Generate the 4 SEO service pages under public/<slug>/index.html.
+
+Content mirrors the homepage packages (SV in public/index.html).
+Run after editing packages so pages stay in sync:  python3 scripts/build-service-pages.py
+"""
+import html
+import json
+import pathlib
+import urllib.parse
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PUBLIC = ROOT / "public"
+WA = "12709357332"
+BASE = "https://digitalquicksolution.com"
+
+CSS = """
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1e1b4b;background:linear-gradient(180deg,#4f46e5 0,#7c6cff 300px,#c7d2fe 560px,#fde8d7 820px,#eef0ff 1150px);line-height:1.6}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:14px;z-index:10;padding:0 20px}
+.hb{max-width:1080px;margin:0 auto;background:#fff;border:1px solid #ddd6fe;border-radius:18px;box-shadow:0 18px 45px rgba(49,46,129,.22);padding:0 18px;height:68px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1e1b4b;font-weight:800}
+.lm{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;display:grid;place-items:center;font-weight:900;box-shadow:0 8px 20px rgba(109,40,217,.4)}
+nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#1e1b4b;text-decoration:none;font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.6px}
+nav a:hover{color:#6d28d9}
+.hero{text-align:center;padding:64px 20px 30px;color:#fff}
+.eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:12px;font-weight:800;color:#e0e7ff}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.12;margin:10px auto 16px;max-width:18ch;text-shadow:0 4px 30px rgba(49,46,129,.35)}
+.lead{font-size:19px;color:#eef2ff;max-width:62ch;margin:0 auto}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:26px 0 8px}
+.btn{display:inline-block;border-radius:999px;background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;box-shadow:0 12px 28px rgba(109,40,217,.35)}
+.btn.o{background:rgba(255,255,255,.9);color:#312e81}
+.btn.wa{background:#25d366;color:#06240f}
+section{padding:34px 0}
+.card{background:#fff;border-radius:24px;padding:clamp(24px,4vw,42px);box-shadow:0 25px 60px rgba(49,46,129,.13)}
+h2{font-size:clamp(24px,3.6vw,34px);margin:0 0 12px;letter-spacing:-.5px}
+.sub{color:#5b5680;max-width:68ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px;margin-top:22px}
+.pkg{background:#f6f5ff;border:1px solid #e4e0ff;border-radius:20px;padding:24px}
+.pkg h3{margin:0 0 4px;font-size:20px}.pkg .tag{color:#6d28d9;font-weight:700;margin:0 0 12px}
+.pkg ul{margin:0 0 18px;padding-left:18px;color:#3f3a63}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px;margin-top:20px}
+.mini{background:#f6f5ff;border:1px solid #e4e0ff;border-radius:18px;padding:20px}
+.mini b{display:block;margin-bottom:6px}
+details{border-bottom:1px solid #e4e0ff;padding:14px 4px}
+summary{font-weight:700;cursor:pointer}
+details p{color:#3f3a63;margin:8px 0 4px}
+.rel{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.rel a{background:#eef0ff;border:1px solid #ddd6fe;color:#312e81;text-decoration:none;font-weight:700;border-radius:999px;padding:9px 16px}
+.cta{background:linear-gradient(135deg,#4f46e5,#7c3aed 60%,#9333ea);border-radius:28px;color:#fff;text-align:center;padding:clamp(28px,5vw,48px)}
+.cta h2{color:#fff}.cta p{color:#e6eaff;max-width:56ch;margin:0 auto 20px}
+footer{background:#fff;border-radius:26px 26px 0 0;margin-top:34px;padding:30px 0;color:#5b5680}
+footer a{color:#312e81}
+@media(max-width:760px){nav{display:none}.hero{padding-top:42px}}
+"""
+
+PAGES = [
+    {
+        "slug": "seo-services",
+        "title": "SEO Services in Pakistan & Worldwide | Digital Quick Solution",
+        "desc": "SEO services that earn lasting Google rankings: technical SEO, on-page optimisation, keyword research, content and backlinks, plus AI-search (GEO/AEO) readiness. Free growth audit.",
+        "eyebrow": "SEO Services",
+        "h1": "SEO services that rank you on Google — and AI search",
+        "lead": "Technical, on-page and content SEO that earns lasting rankings, leads and revenue — measured in plain language, not vanity metrics. Serving businesses in Pakistan and worldwide.",
+        "intro_h": "Why businesses choose our SEO",
+        "intro": "Most websites are invisible on Google because of fixable problems: slow pages, wrong keywords, thin content and no authority. We fix the foundations first, then build rankings for the exact searches your buyers make — on Google and in AI assistants like ChatGPT and Gemini, where more customers now ask for recommendations.",
+        "minis": [
+            ("Technical SEO", "Site speed, structure, indexing and Core Web Vitals fixed so Google can crawl and rank every page."),
+            ("Keyword research", "The exact searches your buyers make, mapped to pages that answer them — local, national or international."),
+            ("Content & backlinks", "Helpful pages and quality links that build authority month after month."),
+            ("AI search (GEO/AEO)", "Structure and content that AI assistants can understand, cite and recommend."),
+        ],
+        "packages": [
+            ("Basic", "Fix the foundations", ["Full site audit", "On-page fixes (10 pages)", "Google Business setup", "Keyword map"]),
+            ("Standard", "Rank for key terms", ["10 target keywords", "Content plan", "Backlink building", "Monthly report"]),
+            ("Premium", "Own your market", ["30 target keywords", "Technical SEO", "8 blog posts per month", "Competitor tracking"]),
+        ],
+        "faqs": [
+            ("How long does SEO take to work?", "Most sites see movement in 4–8 weeks and meaningful traffic in 3–6 months, depending on competition. We report rankings, traffic and leads every month so you can see progress."),
+            ("Do you guarantee first position on Google?", "No honest agency can guarantee a specific position. We guarantee the work, the reporting and a plan based on your market — and we show you the numbers."),
+            ("What is AI-search optimisation (GEO/AEO)?", "More buyers ask ChatGPT, Gemini and Perplexity for recommendations. We structure your content and business information so those assistants can find, cite and recommend you."),
+            ("How do I start?", "Ask for the free growth audit on WhatsApp. We review your website, rankings and competitors, then send a clear action plan with package pricing."),
+        ],
+    },
+    {
+        "slug": "social-media-marketing",
+        "title": "Social Media Marketing Services | Digital Quick Solution",
+        "desc": "Social media marketing that builds trust and enquiries: content, reels, branded designs and community management for Instagram, Facebook, TikTok and LinkedIn. Free growth audit.",
+        "eyebrow": "Social Media Marketing",
+        "h1": "Social media marketing that builds an audience that buys",
+        "lead": "Content, reels and community management for Instagram, Facebook, TikTok and LinkedIn — planned around one goal: enquiries and sales, not just likes.",
+        "intro_h": "Content with a job to do",
+        "intro": "Posting randomly does not grow a business. We plan content around what your buyers need to see before they message you: proof, answers, offers and personality — with branded designs and short-form video that stop the scroll.",
+        "minis": [
+            ("Content planning", "A monthly calendar tied to your offers and seasons, approved by you before posting."),
+            ("Reels & short video", "Hooks, scripts and edits made for Instagram, TikTok and YouTube Shorts."),
+            ("Branded designs", "Posts that look like one professional brand everywhere your client sees you."),
+            ("Community management", "Replies to comments and messages that turn interest into WhatsApp enquiries."),
+        ],
+        "packages": [
+            ("Starter", "For brands starting out", ["12 posts per month", "2 platforms", "Branded designs", "Monthly summary"]),
+            ("Growth", "For brands scaling up", ["24 posts + 8 reels", "3 platforms", "Community replies", "Monthly report"]),
+            ("Pro", "For full-time presence", ["Daily content", "Reels and stories", "Paid social management", "Weekly reports"]),
+        ],
+        "faqs": [
+            ("Which platforms should my business be on?", "Where your buyers already spend time. For most local businesses that is Instagram and Facebook first, TikTok for reach, LinkedIn for B2B. The free audit tells you exactly."),
+            ("Do you make the designs and videos too?", "Yes — branded post designs are included in every package, and reels are included from the Growth package up."),
+            ("How soon will I see enquiries?", "Consistent, offer-led content usually starts producing enquiries within the first 4–8 weeks. We report reach, profile visits and enquiries monthly."),
+            ("How do I start?", "Message us on WhatsApp for a free growth audit. We review your profiles and competitors, then recommend the right package."),
+        ],
+    },
+    {
+        "slug": "digital-marketing",
+        "title": "Digital Marketing & Paid Ads Services | Digital Quick Solution",
+        "desc": "Digital marketing that turns clicks into customers: Google Ads, Meta ads, funnels, tracking and email automation, optimised weekly and reported in plain language. Free growth audit.",
+        "eyebrow": "Digital Marketing",
+        "h1": "Digital marketing that turns clicks into customers",
+        "lead": "Google and Meta ads, funnels and tracking managed as one system — every rupee and dollar measured by leads, cost per lead and return on ad spend.",
+        "intro_h": "Ads managed like an investment",
+        "intro": "Boosting posts is not a strategy. We build campaigns around your offer and your margins: the right audience, creative that earns the click, a landing page that converts, and tracking that proves what each lead cost.",
+        "minis": [
+            ("Google Ads", "Capture people already searching for what you sell, with keyword and landing-page discipline."),
+            ("Meta ads", "Facebook and Instagram campaigns that create demand and retarget warm audiences."),
+            ("Tracking & pixels", "Pixel and conversion tracking installed correctly, so decisions use real numbers."),
+            ("Funnels & email", "Landing pages, WhatsApp flows and email automation that follow up while you sleep."),
+        ],
+        "packages": [
+            ("Starter", "Launch your first campaigns", ["Meta ads setup", "1 campaign", "Pixel tracking", "Monthly report"]),
+            ("Growth", "Meta and Google together", ["Meta + Google ads", "3 campaigns", "Landing page advice", "Weekly optimisation"]),
+            ("Pro", "Full-funnel growth", ["Full-funnel ads", "Email automation", "A/B testing", "Live dashboard"]),
+        ],
+        "faqs": [
+            ("How much ad budget do I need?", "It depends on your market and offer. Many local businesses start testing with a modest monthly budget; the free audit gives you a realistic number for your goals."),
+            ("Google Ads or Meta ads — which is better?", "Google captures existing demand, Meta creates it. Most growing businesses end up using both, which is why our Growth package runs them together."),
+            ("How will I know it is working?", "Plain-language reporting on spend, leads, cost per lead and return on ad spend — weekly on Growth and Pro packages."),
+            ("How do I start?", "Ask for the free growth audit on WhatsApp. We review your offer, competitors and current ads, then send a plan with pricing."),
+        ],
+    },
+    {
+        "slug": "ai-tools",
+        "title": "Buy AI Tools & Subscriptions in Pakistan (PKR & USD) | Digital Quick Solution",
+        "desc": "101+ AI tools and subscriptions with prices in PKR and USD: ChatGPT, Canva, CapCut, Gemini, Claude, Netflix, Spotify and more. 1/3/6/12-month plans, WhatsApp checkout.",
+        "eyebrow": "AI Tools Store",
+        "h1": "AI tools & subscriptions, priced in PKR and USD",
+        "lead": "101+ tools across 8 categories — AI chat, creative, developer, productivity, marketing, VPN, entertainment and education — with 1, 3, 6 and 12-month plans and simple WhatsApp checkout.",
+        "intro_h": "Popular tools, starting prices",
+        "intro": "Starting prices below; open the store for every tool, plan durations and live USD/PKR switching. Add tools to the cart and check out on WhatsApp — no card needed.",
+        "minis": [
+            ("ChatGPT — from Rs. 1,076", "AI chat and writing for work, study and business."),
+            ("Canva — from Rs. 274", "Designs, social posts and presentations in minutes."),
+            ("CapCut — from Rs. 173", "Reels and video editing with premium effects."),
+            ("Gemini — from Rs. 900", "Google's AI assistant for research and productivity."),
+            ("Claude — from Rs. 5,471", "Long documents, coding help and careful reasoning."),
+            ("SEMrush — from Rs. 1,500", "Keyword research and SEO competitor analysis."),
+            ("Netflix — from Rs. 788", "Streaming plans at local-friendly prices."),
+            ("Spotify — from Rs. 844", "Music without ads, on every device."),
+        ],
+        "packages": [
+            ("1 month", "Try any tool", ["Any of 101+ tools", "USD & PKR prices", "WhatsApp checkout", "Support on WhatsApp"]),
+            ("3–6 months", "Save on longer plans", ["Lower monthly cost", "Mix tools in one cart", "Renewal reminders", "Support on WhatsApp"]),
+            ("12 months", "Best value", ["Lowest monthly cost", "Teams & heavy users", "Priority support", "Renewal reminders"]),
+        ],
+        "faqs": [
+            ("How do I buy an AI tool subscription?", "Open the store, add tools to the cart, choose a duration and check out on WhatsApp. We confirm the total and activate your plan."),
+            ("Can I pay in PKR?", "Yes. Every price shows in USD and PKR — switch currency at the top of the store. Pakistani clients see rupee prices with no confusion."),
+            ("Which tools do you sell?", "101+ tools in 8 categories: AI & automation, creative, developer & API, productivity, marketing & SEO, VPN & security, entertainment and education."),
+            ("What if a tool stops working?", "Message us on WhatsApp. Support is part of every plan, and we fix or replace plans that fail on our side."),
+        ],
+    },
+]
+
+RELATED = [(p["slug"], p["eyebrow"]) for p in PAGES]
+
+
+def wa_link(text):
+    return f"https://wa.me/{WA}?text=" + urllib.parse.quote(text)
+
+
+def render(page):
+    slug = page["slug"]
+    url = f"{BASE}/{slug}/"
+    title = html.escape(page["title"])
+    desc = html.escape(page["desc"])
+    pkgs = ""
+    for name, tag, feats in page["packages"]:
+        items = "".join(f"<li>{html.escape(f)}</li>" for f in feats)
+        link = wa_link(f"Assalam-o-Alaikum! I want a quote for {page['eyebrow']} — {name} package.")
+        pkgs += (f'<div class="pkg"><h3>{html.escape(name)}</h3><p class="tag">{html.escape(tag)}</p>'
+                 f"<ul>{items}</ul>"
+                 f'<a class="btn wa" href="{link}" target="_blank" rel="noopener">Get quote on WhatsApp</a></div>')
+    minis = "".join(
+        f'<div class="mini"><b>{html.escape(h)}</b>{html.escape(t)}</div>' for h, t in page["minis"])
+    faqs = "".join(
+        f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>"
+        for q, a in page["faqs"])
+    related = "".join(
+        f'<a href="/{s}/">{html.escape(label)}</a>' for s, label in RELATED if s != slug)
+    schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "Service", "name": page["eyebrow"], "url": url,
+             "description": page["desc"],
+             "provider": {"@type": "Organization", "name": "Digital Quick Solution",
+                          "url": BASE + "/", "telephone": "+1-270-935-7332"}},
+            {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q,
+                 "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in page["faqs"]]},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                {"@type": "ListItem", "position": 2, "name": page["eyebrow"], "item": url}]},
+        ],
+    }
+    store_btn = ('<a class="btn o" href="/#store">Open the AI tools store</a>'
+                 if slug == "ai-tools" else
+                 '<a class="btn o" href="/#audit">Get a free growth audit</a>')
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{json.dumps(schema)}</script>
+<style>{CSS}</style>
+</head>
+<body>
+<header><div class="hb">
+<a class="logo" href="/"><span class="lm" aria-hidden="true">DQ</span><span>Digital Quick Solution</span></a>
+<nav><a href="/seo-services/">SEO</a><a href="/social-media-marketing/">Social Media</a><a href="/digital-marketing/">Digital Marketing</a><a href="/ai-tools/">AI Tools</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main>
+<div class="hero w">
+<p class="eyebrow">{html.escape(page['eyebrow'])}</p>
+<h1>{html.escape(page['h1'])}</h1>
+<p class="lead">{html.escape(page['lead'])}</p>
+<p class="cta-row"><a class="btn wa" href="{wa_link('Assalam-o-Alaikum! I want to know more about ' + page['eyebrow'] + '.')}" target="_blank" rel="noopener">Chat on WhatsApp</a>{store_btn}</p>
+</div>
+<section><div class="w"><div class="card">
+<h2>{html.escape(page['intro_h'])}</h2>
+<p class="sub">{html.escape(page['intro'])}</p>
+<div class="cols">{minis}</div>
+</div></div></section>
+<section><div class="w"><div class="card">
+<h2>Packages</h2>
+<p class="sub">Clear packages, quoted for your business on WhatsApp — no hidden charges. Not sure which fits? Start with the free growth audit.</p>
+<div class="grid">{pkgs}</div>
+</div></div></section>
+<section><div class="w"><div class="card">
+<h2>Questions, answered</h2>
+{faqs}
+<h2 style="margin-top:28px">Explore more</h2>
+<div class="rel">{related}<a href="/">Home</a></div>
+</div></div></section>
+<section><div class="w"><div class="cta">
+<h2>Start with a free growth audit</h2>
+<p>We review your website, Google presence, social profiles and ads — then send a clear action plan on WhatsApp. Free, no obligation.</p>
+<a class="btn o" href="/#audit">Request my free audit</a>
+</div></div></section>
+</main>
+<footer><div class="w">
+<p><b>Digital Quick Solution</b> — SEO, social media and digital marketing, plus 101+ AI tools and subscriptions in USD and PKR.</p>
+<p>WhatsApp: +1 270 935-7332 · <a href="/">digitalquicksolution.com</a></p>
+<p>Independent business and reseller. All product names and logos belong to their owners.</p>
+</div></footer>
+</body>
+</html>
+"""
+
+
+def main():
+    for page in PAGES:
+        out = PUBLIC / page["slug"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(render(page), encoding="utf-8")
+        print(out.relative_to(ROOT), out.stat().st_size)
+
+
+if __name__ == "__main__":
+    main()
