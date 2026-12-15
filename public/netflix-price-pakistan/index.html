@@ -28,29 +28,29 @@ nav a{color:var(--body);text-decoration:none;font-weight:500;font-size:15px}
 nav a:hover{color:var(--brand)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hero-wrap{background:linear-gradient(180deg,var(--brand-50),#fff)}
-.hero{text-align:center;padding:72px 24px 64px}
+.hero{padding:72px 24px 80px}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}.visual{background:linear-gradient(150deg,#6D28D9,#4338CA);border-radius:24px;min-height:420px;padding:32px;color:#fff;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(15,23,42,.24)}.visual .vtop{display:flex;align-items:center;gap:12px}.visual .lm{background:rgba(255,255,255,.16);width:auto;min-width:46px;height:40px;padding:0 13px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;line-height:1}.visual .vtop b{font-size:17px}.visual .vtop span{display:block;font-size:13px;color:rgba(255,255,255,.8)}.sample{margin-top:auto;background:#fff;color:var(--body);border-radius:16px;padding:20px;box-shadow:var(--shadow-card)}.sample .stag{display:inline-block;background:var(--brand-50);color:var(--brand);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:14px}.sample .srow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.sample .srow:last-child{border:0}.sample .srow b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}.bars{display:flex;align-items:flex-end;gap:8px;height:72px;margin:4px 0 10px}.bars i{flex:1;border-radius:6px 6px 2px 2px;background:var(--brand-50);border:1px solid #EDE9FE}.bars i:last-child{background:var(--brand)}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:4px 0 12px}.cal i{aspect-ratio:1;border-radius:8px;background:var(--surface);border:1px solid var(--line)}.cal i.on{background:var(--brand);border-color:var(--brand)}.cal i.tint{background:var(--brand-50);border-color:#EDE9FE}
 .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:var(--brand)}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.12;margin:12px auto 16px;max-width:20ch}
-.lead{font-size:18px;color:var(--body);max-width:680px;margin:0 auto}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:28px 0 8px}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.1;margin:12px 0 16px;max-width:16ch}
+.lead{font-size:18px;color:var(--body);max-width:600px;margin:0}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:var(--brand);border:1px solid var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;min-height:48px;transition:background .15s,transform .15s}
 .btn:hover{background:var(--brand-600);transform:translateY(-1px)}
 .btn.o{background:#fff;color:var(--ink);border-color:var(--line)}
 .btn.o:hover{background:var(--surface)}
 .btn.wa{background:var(--whatsapp);border-color:var(--whatsapp)}
 .btn.wa:hover{background:#0E7A43}
-section{padding:56px 0;scroll-margin-top:88px}
+section{padding:72px 0;scroll-margin-top:88px}section.alt{background:var(--surface)}section.alt .pkg{background:#fff}
 .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,42px);box-shadow:var(--shadow-card)}
 h2{font-size:clamp(26px,3.6vw,36px);line-height:1.22;margin:0 0 12px}
 .sub{color:var(--muted);max-width:680px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px;margin-top:24px}
-.pkg{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.pkg{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;box-shadow:var(--shadow-card);transition:transform .18s ease-out,box-shadow .18s ease-out}.pkg:hover{transform:translateY(-2px)}.pkg.pop{border:2px solid var(--brand);background:#fff}.pkg .btn{margin-top:auto;width:100%}
 .pkg h3{margin:0 0 4px;font-size:20px}.pkg .tag{color:var(--brand);font-weight:600;margin:0 0 12px}
 .pkg ul{margin:0 0 20px;padding:0;list-style:none;color:var(--body);flex:1}
 .pkg ul li{padding:5px 0 5px 26px;position:relative}
 .pkg ul li::before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:700}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px;margin-top:24px}
-.mini{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:block;text-decoration:none;color:var(--body)}a.mini:hover{border-color:var(--brand-600)}a.mini .go{color:var(--brand);font-weight:600;font-size:14px}
 .mini b{display:block;margin-bottom:6px;color:var(--ink)}
 details{border-bottom:1px solid var(--line);padding:0 4px}
 summary{font-weight:600;color:var(--ink);cursor:pointer;list-style:none;padding:16px 32px 16px 0;position:relative}
@@ -66,7 +66,7 @@ details p{color:var(--body);margin:0 0 16px;max-width:720px}
 .cta .btn.o{background:#fff;color:var(--brand);border-color:#fff}
 footer{background:var(--footer);margin-top:24px;padding:48px 0 32px;color:#94A3B8}
 footer b{color:#fff}footer a{color:#CBD5E1}footer a:hover{color:#fff}
-@media(max-width:768px){nav{display:none}.hero{padding:48px 16px 48px}.w,.hb{padding:0 16px}section{padding:40px 0}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}.visual{min-height:0}}@media(max-width:768px){nav{display:none}.hero{padding:48px 16px}.w,.hb{padding:0 16px}section{padding:48px 0}}@media(max-width:400px){.logo span:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .price{font-size:clamp(22px,3.5vw,30px);font-weight:800;color:var(--ink);margin:20px 0 0;font-variant-numeric:tabular-nums}
@@ -83,30 +83,40 @@ td b{color:var(--ink)}
 <nav><a href="/seo-services/">SEO</a><a href="/social-media-marketing/">Social Media</a><a href="/digital-marketing/">Digital Marketing</a><a href="/ai-tools/">AI Tools</a><a href="/#contact">Contact</a></nav>
 </div></header>
 <main>
-<div class="hero-wrap"><div class="hero w">
+<div class="hero-wrap"><div class="hero w"><div class="hero-grid"><div>
 <p class="eyebrow">Netflix Subscription · Pakistan</p>
 <h1>Netflix price in Pakistan</h1>
 <p class="lead">Netflix for movies and series streaming on phone, TV and laptop — made for families and movie lovers.</p>
 <p class="price">From Rs. 1,000 · $3.57</p>
 <p class="cta-row"><a class="btn wa" href="https://wa.me/12709357332?text=Assalam-o-Alaikum%21%20I%20want%20to%20buy%20Netflix%20subscription.%20Please%20share%20plan%20details." target="_blank" rel="noopener">Order on WhatsApp</a><a class="btn o" href="/#store">See all 101+ tools</a></p>
+</div>
+<div class="visual" aria-hidden="true"><div class="vtop"><span class="lm">DQ</span><div><b>Netflix</b><span>AI Tools Store · USD &amp; PKR</span></div></div>
+<div class="sample"><span class="stag">Starting price</span>
+<div class="srow"><span>Netflix</span><b>from Rs. 1,000</b></div>
+<div class="srow"><span>In USD</span><b>from $3.57</b></div>
+<div class="srow"><span>Checkout</span><b>WhatsApp</b></div>
 </div></div>
-<section><div class="w"><div class="card">
+</div></div></div>
+<section><div class="w">
+<p class="eyebrow">Pricing</p>
 <h2>Netflix plans &amp; prices</h2>
 <p class="sub">Plan prices in PKR and USD. Final total is confirmed on WhatsApp before you pay.</p>
 <table><tr><th>Plan</th><th>Price (PKR)</th><th>Price (USD)</th></tr><tr><td>Premium 4K slot – 1 month</td><td><b>Rs. 1,000</b></td><td>$3.57</td></tr><tr><td>Premium 4K private slot – 3 months</td><td><b>Rs. 3,000</b></td><td>$10.71</td></tr><tr><td>Premium 4K full account – 1 month</td><td><b>Rs. 3,500</b></td><td>$12.50</td></tr><tr><td>Premium 4K private slot – 6 months</td><td><b>Rs. 5,500</b></td><td>$19.64</td></tr></table>
-</div></div></section>
-<section><div class="w"><div class="card">
+</div></section>
+<section class="alt"><div class="w">
+<p class="eyebrow">Why buy</p>
 <h2>Why people buy Netflix</h2>
 <div class="cols"><div class="mini">Watch on phone, TV and laptop</div><div class="mini">HD streaming without ads</div><div class="mini">New movies and series every week</div></div>
 <h2 style="margin-top:30px">How to buy in 3 steps</h2>
 <p class="sub">1. Message us on WhatsApp and choose your plan. 2. Pay in PKR or USD as confirmed. 3. We activate your Netflix plan and stay available on WhatsApp for support.</p>
-</div></div></section>
-<section><div class="w"><div class="card">
+</div></section>
+<section><div class="w">
+<p class="eyebrow">FAQ</p>
 <h2>Questions, answered</h2>
 <details><summary>How much is Netflix in Pakistan?</summary><p>Netflix starts at Rs. 1,000 ($3.57) at Digital Quick Solution — see the plan prices in the table above.</p></details><details><summary>How do I buy Netflix?</summary><p>Message us on WhatsApp with the plan you want, or add it to the cart in our AI tools store and check out on WhatsApp. We confirm the total and activate your plan.</p></details><details><summary>Can I pay in PKR?</summary><p>Yes. All prices are shown in PKR and USD, so Pakistani clients pay in rupees with no card or dollar account needed.</p></details><details><summary>What if it stops working?</summary><p>Message us on WhatsApp. Support is included with every plan, and we fix or replace plans that fail on our side.</p></details>
 <h2 style="margin-top:28px">More tool prices</h2>
 <div class="rel"><a href="/chatgpt-price-pakistan/">ChatGPT price</a><a href="/canva-price-pakistan/">Canva price</a><a href="/capcut-price-pakistan/">CapCut price</a><a href="/gemini-price-pakistan/">Gemini price</a><a href="/claude-price-pakistan/">Claude price</a><a href="/spotify-price-pakistan/">Spotify price</a><a href="/ai-tools/">All AI tools</a></div>
-</div></div></section>
+</div></section>
 <section><div class="w"><div class="cta">
 <h2>Get Netflix today</h2>
 <p>Order on WhatsApp in minutes — PKR and USD prices, support included.</p>

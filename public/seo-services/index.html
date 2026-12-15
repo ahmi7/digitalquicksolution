@@ -28,29 +28,29 @@ nav a{color:var(--body);text-decoration:none;font-weight:500;font-size:15px}
 nav a:hover{color:var(--brand)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hero-wrap{background:linear-gradient(180deg,var(--brand-50),#fff)}
-.hero{text-align:center;padding:72px 24px 64px}
+.hero{padding:72px 24px 80px}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}.visual{background:linear-gradient(150deg,#6D28D9,#4338CA);border-radius:24px;min-height:420px;padding:32px;color:#fff;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(15,23,42,.24)}.visual .vtop{display:flex;align-items:center;gap:12px}.visual .lm{background:rgba(255,255,255,.16);width:auto;min-width:46px;height:40px;padding:0 13px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;line-height:1}.visual .vtop b{font-size:17px}.visual .vtop span{display:block;font-size:13px;color:rgba(255,255,255,.8)}.sample{margin-top:auto;background:#fff;color:var(--body);border-radius:16px;padding:20px;box-shadow:var(--shadow-card)}.sample .stag{display:inline-block;background:var(--brand-50);color:var(--brand);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:14px}.sample .srow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.sample .srow:last-child{border:0}.sample .srow b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}.bars{display:flex;align-items:flex-end;gap:8px;height:72px;margin:4px 0 10px}.bars i{flex:1;border-radius:6px 6px 2px 2px;background:var(--brand-50);border:1px solid #EDE9FE}.bars i:last-child{background:var(--brand)}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:4px 0 12px}.cal i{aspect-ratio:1;border-radius:8px;background:var(--surface);border:1px solid var(--line)}.cal i.on{background:var(--brand);border-color:var(--brand)}.cal i.tint{background:var(--brand-50);border-color:#EDE9FE}
 .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:var(--brand)}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.12;margin:12px auto 16px;max-width:20ch}
-.lead{font-size:18px;color:var(--body);max-width:680px;margin:0 auto}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:28px 0 8px}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.1;margin:12px 0 16px;max-width:16ch}
+.lead{font-size:18px;color:var(--body);max-width:600px;margin:0}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:var(--brand);border:1px solid var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;min-height:48px;transition:background .15s,transform .15s}
 .btn:hover{background:var(--brand-600);transform:translateY(-1px)}
 .btn.o{background:#fff;color:var(--ink);border-color:var(--line)}
 .btn.o:hover{background:var(--surface)}
 .btn.wa{background:var(--whatsapp);border-color:var(--whatsapp)}
 .btn.wa:hover{background:#0E7A43}
-section{padding:56px 0;scroll-margin-top:88px}
+section{padding:72px 0;scroll-margin-top:88px}section.alt{background:var(--surface)}section.alt .pkg{background:#fff}
 .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,42px);box-shadow:var(--shadow-card)}
 h2{font-size:clamp(26px,3.6vw,36px);line-height:1.22;margin:0 0 12px}
 .sub{color:var(--muted);max-width:680px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px;margin-top:24px}
-.pkg{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.pkg{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;box-shadow:var(--shadow-card);transition:transform .18s ease-out,box-shadow .18s ease-out}.pkg:hover{transform:translateY(-2px)}.pkg.pop{border:2px solid var(--brand);background:#fff}.pkg .btn{margin-top:auto;width:100%}
 .pkg h3{margin:0 0 4px;font-size:20px}.pkg .tag{color:var(--brand);font-weight:600;margin:0 0 12px}
 .pkg ul{margin:0 0 20px;padding:0;list-style:none;color:var(--body);flex:1}
 .pkg ul li{padding:5px 0 5px 26px;position:relative}
 .pkg ul li::before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:700}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px;margin-top:24px}
-.mini{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:block;text-decoration:none;color:var(--body)}a.mini:hover{border-color:var(--brand-600)}a.mini .go{color:var(--brand);font-weight:600;font-size:14px}
 .mini b{display:block;margin-bottom:6px;color:var(--ink)}
 details{border-bottom:1px solid var(--line);padding:0 4px}
 summary{font-weight:600;color:var(--ink);cursor:pointer;list-style:none;padding:16px 32px 16px 0;position:relative}
@@ -66,7 +66,7 @@ details p{color:var(--body);margin:0 0 16px;max-width:720px}
 .cta .btn.o{background:#fff;color:var(--brand);border-color:#fff}
 footer{background:var(--footer);margin-top:24px;padding:48px 0 32px;color:#94A3B8}
 footer b{color:#fff}footer a{color:#CBD5E1}footer a:hover{color:#fff}
-@media(max-width:768px){nav{display:none}.hero{padding:48px 16px 48px}.w,.hb{padding:0 16px}section{padding:40px 0}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}.visual{min-height:0}}@media(max-width:768px){nav{display:none}.hero{padding:48px 16px}.w,.hb{padding:0 16px}section{padding:48px 0}}@media(max-width:400px){.logo span:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -76,28 +76,33 @@ footer b{color:#fff}footer a{color:#CBD5E1}footer a:hover{color:#fff}
 <nav><a href="/seo-services/">SEO</a><a href="/social-media-marketing/">Social Media</a><a href="/digital-marketing/">Digital Marketing</a><a href="/ai-tools/">AI Tools</a><a href="/#contact">Contact</a></nav>
 </div></header>
 <main>
-<div class="hero-wrap"><div class="hero w">
+<div class="hero-wrap"><div class="hero w"><div class="hero-grid"><div>
 <p class="eyebrow">SEO Services</p>
 <h1>SEO services that rank you on Google — and AI search</h1>
 <p class="lead">Technical, on-page and content SEO that earns lasting rankings, leads and revenue — measured in plain language, not vanity metrics. Serving businesses in Pakistan and worldwide.</p>
 <p class="cta-row"><a class="btn wa" href="https://wa.me/12709357332?text=Assalam-o-Alaikum%21%20I%20want%20to%20know%20more%20about%20SEO%20Services." target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn o" href="/#audit">Get a free growth audit</a></p>
-</div></div>
-<section><div class="w"><div class="card">
+</div>
+<div class="visual" aria-hidden="true"><div class="vtop"><span class="lm">DQ</span><div><b>SEO reporting</b><span>Rankings · traffic · leads</span></div></div><div class="sample"><span class="stag">Sample report</span><div class="bars"><i style="height:30%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:58%"></i><i style="height:72%"></i><i style="height:100%"></i></div><div class="srow"><span>Google rankings</span><b>Tracked weekly</b></div><div class="srow"><span>Traffic &amp; leads</span><b>Reported monthly</b></div><div class="srow"><span>AI search visibility</span><b>GEO / AEO ready</b></div></div></div>
+</div></div></div>
+<section><div class="w">
+<p class="eyebrow">SEO Services</p>
 <h2>Why businesses choose our SEO</h2>
 <p class="sub">Most websites are invisible on Google because of fixable problems: slow pages, wrong keywords, thin content and no authority. We fix the foundations first, then build rankings for the exact searches your buyers make — on Google and in AI assistants like ChatGPT and Gemini, where more customers now ask for recommendations.</p>
 <div class="cols"><div class="mini"><b>Technical SEO</b>Site speed, structure, indexing and Core Web Vitals fixed so Google can crawl and rank every page.</div><div class="mini"><b>Keyword research</b>The exact searches your buyers make, mapped to pages that answer them — local, national or international.</div><div class="mini"><b>Content &amp; backlinks</b>Helpful pages and quality links that build authority month after month.</div><div class="mini"><b>AI search (GEO/AEO)</b>Structure and content that AI assistants can understand, cite and recommend.</div></div>
-</div></div></section>
-<section><div class="w"><div class="card">
+</div></section>
+<section class="alt"><div class="w">
+<p class="eyebrow">Pricing</p>
 <h2>Packages</h2>
 <p class="sub">Clear packages, quoted for your business on WhatsApp — no hidden charges. Not sure which fits? Start with the free growth audit.</p>
-<div class="grid"><div class="pkg"><h3>Basic</h3><p class="tag">Fix the foundations</p><ul><li>Full site audit</li><li>On-page fixes (10 pages)</li><li>Google Business setup</li><li>Keyword map</li></ul><a class="btn wa" href="https://wa.me/12709357332?text=Assalam-o-Alaikum%21%20I%20want%20a%20quote%20for%20SEO%20Services%20%E2%80%94%20Basic%20package." target="_blank" rel="noopener">Get quote on WhatsApp</a></div><div class="pkg"><h3>Standard</h3><p class="tag">Rank for key terms</p><ul><li>10 target keywords</li><li>Content plan</li><li>Backlink building</li><li>Monthly report</li></ul><a class="btn wa" href="https://wa.me/12709357332?text=Assalam-o-Alaikum%21%20I%20want%20a%20quote%20for%20SEO%20Services%20%E2%80%94%20Standard%20package." target="_blank" rel="noopener">Get quote on WhatsApp</a></div><div class="pkg"><h3>Premium</h3><p class="tag">Own your market</p><ul><li>30 target keywords</li><li>Technical SEO</li><li>8 blog posts per month</li><li>Competitor tracking</li></ul><a class="btn wa" href="https://wa.me/12709357332?text=Assalam-o-Alaikum%21%20I%20want%20a%20quote%20for%20SEO%20Services%20%E2%80%94%20Premium%20package." target="_blank" rel="noopener">Get quote on WhatsApp</a></div></div>
-</div></div></section>
-<section><div class="w"><div class="card">
+<div class="grid"><div class="pkg"><h3>Basic</h3><p class="tag">Fix the foundations</p><ul><li>Full site audit</li><li>On-page fixes (10 pages)</li><li>Google Business setup</li><li>Keyword map</li></ul><a class="btn wa" href="https://wa.me/12709357332?text=Assalam-o-Alaikum%21%20I%20want%20a%20quote%20for%20SEO%20Services%20%E2%80%94%20Basic%20package." target="_blank" rel="noopener">Get quote on WhatsApp</a></div><div class="pkg pop"><h3>Standard</h3><p class="tag">Rank for key terms</p><ul><li>10 target keywords</li><li>Content plan</li><li>Backlink building</li><li>Monthly report</li></ul><a class="btn wa" href="https://wa.me/12709357332?text=Assalam-o-Alaikum%21%20I%20want%20a%20quote%20for%20SEO%20Services%20%E2%80%94%20Standard%20package." target="_blank" rel="noopener">Get quote on WhatsApp</a></div><div class="pkg"><h3>Premium</h3><p class="tag">Own your market</p><ul><li>30 target keywords</li><li>Technical SEO</li><li>8 blog posts per month</li><li>Competitor tracking</li></ul><a class="btn wa" href="https://wa.me/12709357332?text=Assalam-o-Alaikum%21%20I%20want%20a%20quote%20for%20SEO%20Services%20%E2%80%94%20Premium%20package." target="_blank" rel="noopener">Get quote on WhatsApp</a></div></div>
+</div></section>
+<section><div class="w">
+<p class="eyebrow">FAQ</p>
 <h2>Questions, answered</h2>
 <details><summary>How long does SEO take to work?</summary><p>Most sites see movement in 4–8 weeks and meaningful traffic in 3–6 months, depending on competition. We report rankings, traffic and leads every month so you can see progress.</p></details><details><summary>Do you guarantee first position on Google?</summary><p>No honest agency can guarantee a specific position. We guarantee the work, the reporting and a plan based on your market — and we show you the numbers.</p></details><details><summary>What is AI-search optimisation (GEO/AEO)?</summary><p>More buyers ask ChatGPT, Gemini and Perplexity for recommendations. We structure your content and business information so those assistants can find, cite and recommend you.</p></details><details><summary>How do I start?</summary><p>Ask for the free growth audit on WhatsApp. We review your website, rankings and competitors, then send a clear action plan with package pricing.</p></details>
 <h2 style="margin-top:28px">Explore more</h2>
 <div class="rel"><a href="/social-media-marketing/">Social Media Marketing</a><a href="/digital-marketing/">Digital Marketing</a><a href="/ai-tools/">AI Tools Store</a><a href="/">Home</a></div>
-</div></div></section>
+</div></section>
 <section><div class="w"><div class="cta">
 <h2>Start with a free growth audit</h2>
 <p>We review your website, Google presence, social profiles and ads — then send a clear action plan on WhatsApp. Free, no obligation.</p>

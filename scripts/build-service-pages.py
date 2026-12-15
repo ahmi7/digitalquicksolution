@@ -28,29 +28,29 @@ nav a{color:var(--body);text-decoration:none;font-weight:500;font-size:15px}
 nav a:hover{color:var(--brand)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hero-wrap{background:linear-gradient(180deg,var(--brand-50),#fff)}
-.hero{text-align:center;padding:72px 24px 64px}
+.hero{padding:72px 24px 80px}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}.visual{background:linear-gradient(150deg,#6D28D9,#4338CA);border-radius:24px;min-height:420px;padding:32px;color:#fff;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(15,23,42,.24)}.visual .vtop{display:flex;align-items:center;gap:12px}.visual .lm{background:rgba(255,255,255,.16);width:auto;min-width:46px;height:40px;padding:0 13px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;line-height:1}.visual .vtop b{font-size:17px}.visual .vtop span{display:block;font-size:13px;color:rgba(255,255,255,.8)}.sample{margin-top:auto;background:#fff;color:var(--body);border-radius:16px;padding:20px;box-shadow:var(--shadow-card)}.sample .stag{display:inline-block;background:var(--brand-50);color:var(--brand);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:14px}.sample .srow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.sample .srow:last-child{border:0}.sample .srow b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}.bars{display:flex;align-items:flex-end;gap:8px;height:72px;margin:4px 0 10px}.bars i{flex:1;border-radius:6px 6px 2px 2px;background:var(--brand-50);border:1px solid #EDE9FE}.bars i:last-child{background:var(--brand)}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:4px 0 12px}.cal i{aspect-ratio:1;border-radius:8px;background:var(--surface);border:1px solid var(--line)}.cal i.on{background:var(--brand);border-color:var(--brand)}.cal i.tint{background:var(--brand-50);border-color:#EDE9FE}
 .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:var(--brand)}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.12;margin:12px auto 16px;max-width:20ch}
-.lead{font-size:18px;color:var(--body);max-width:680px;margin:0 auto}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:28px 0 8px}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.1;margin:12px 0 16px;max-width:16ch}
+.lead{font-size:18px;color:var(--body);max-width:600px;margin:0}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:var(--brand);border:1px solid var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;min-height:48px;transition:background .15s,transform .15s}
 .btn:hover{background:var(--brand-600);transform:translateY(-1px)}
 .btn.o{background:#fff;color:var(--ink);border-color:var(--line)}
 .btn.o:hover{background:var(--surface)}
 .btn.wa{background:var(--whatsapp);border-color:var(--whatsapp)}
 .btn.wa:hover{background:#0E7A43}
-section{padding:56px 0;scroll-margin-top:88px}
+section{padding:72px 0;scroll-margin-top:88px}section.alt{background:var(--surface)}section.alt .pkg{background:#fff}
 .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,42px);box-shadow:var(--shadow-card)}
 h2{font-size:clamp(26px,3.6vw,36px);line-height:1.22;margin:0 0 12px}
 .sub{color:var(--muted);max-width:680px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px;margin-top:24px}
-.pkg{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.pkg{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;box-shadow:var(--shadow-card);transition:transform .18s ease-out,box-shadow .18s ease-out}.pkg:hover{transform:translateY(-2px)}.pkg.pop{border:2px solid var(--brand);background:#fff}.pkg .btn{margin-top:auto;width:100%}
 .pkg h3{margin:0 0 4px;font-size:20px}.pkg .tag{color:var(--brand);font-weight:600;margin:0 0 12px}
 .pkg ul{margin:0 0 20px;padding:0;list-style:none;color:var(--body);flex:1}
 .pkg ul li{padding:5px 0 5px 26px;position:relative}
 .pkg ul li::before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:700}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px;margin-top:24px}
-.mini{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:block;text-decoration:none;color:var(--body)}a.mini:hover{border-color:var(--brand-600)}a.mini .go{color:var(--brand);font-weight:600;font-size:14px}
 .mini b{display:block;margin-bottom:6px;color:var(--ink)}
 details{border-bottom:1px solid var(--line);padding:0 4px}
 summary{font-weight:600;color:var(--ink);cursor:pointer;list-style:none;padding:16px 32px 16px 0;position:relative}
@@ -66,7 +66,7 @@ details p{color:var(--body);margin:0 0 16px;max-width:720px}
 .cta .btn.o{background:#fff;color:var(--brand);border-color:#fff}
 footer{background:var(--footer);margin-top:24px;padding:48px 0 32px;color:#94A3B8}
 footer b{color:#fff}footer a{color:#CBD5E1}footer a:hover{color:#fff}
-@media(max-width:768px){nav{display:none}.hero{padding:48px 16px 48px}.w,.hb{padding:0 16px}section{padding:40px 0}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}.visual{min-height:0}}@media(max-width:768px){nav{display:none}.hero{padding:48px 16px}.w,.hb{padding:0 16px}section{padding:48px 0}}@media(max-width:400px){.logo span:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 """
 
@@ -189,6 +189,48 @@ PAGES = [
     },
 ]
 
+# Right-side hero visual per page. Mocks are labelled "Sample" and carry no
+# invented results; AI-tools rows use real starting prices from the store.
+PANELS = {
+    "seo-services": ("SEO reporting", "Rankings · traffic · leads", "Sample report", "bars",
+                     [("Google rankings", "Tracked weekly"), ("Traffic & leads", "Reported monthly"),
+                      ("AI search visibility", "GEO / AEO ready")]),
+    "social-media-marketing": ("Content calendar", "Posts · reels · stories", "Sample calendar", "cal",
+                     [("Content plan", "Approved monthly"), ("Reels & designs", "Branded"),
+                      ("Comments & messages", "Replies handled")]),
+    "digital-marketing": ("Ads dashboard", "Google Ads · Meta ads", "Sample dashboard", "bars",
+                     [("Spend & leads", "Tracked live"), ("Cost per lead", "Plain language"),
+                      ("Optimisation", "Weekly testing")]),
+    "ai-tools": ("AI Tools Store", "101+ subscriptions · USD & PKR", "Starting prices", "",
+                     [("ChatGPT", "from Rs. 1,200"), ("Canva", "from Rs. 300"),
+                      ("CapCut", "from Rs. 250"), ("Netflix", "from Rs. 1,000")]),
+}
+
+# /ai-tools/ mini cards link to each tool's price page (all 12).
+PRICE_SLUGS = {"ChatGPT": "chatgpt", "Canva": "canva", "CapCut": "capcut",
+               "Gemini": "gemini", "Claude": "claude", "SEMrush": "semrush",
+               "Netflix": "netflix", "Spotify": "spotify", "Grammarly": "grammarly",
+               "Notion": "notion", "NordVPN": "nordvpn", "YouTube Premium": "youtube-premium"}
+
+
+def panel(slug):
+    title, sub, tag, deco, rows = PANELS[slug]
+    if deco == "bars":
+        art = '<div class="bars">' + "".join(
+            f'<i style="height:{h}%"></i>' for h in (30, 42, 38, 58, 72, 100)) + "</div>"
+    elif deco == "cal":
+        art = '<div class="cal">' + "".join(
+            f'<i class="{"on" if i in (2, 9, 16, 23) else "tint" if i % 3 == 0 else ""}"></i>'
+            for i in range(28)) + "</div>"
+    else:
+        art = ""
+    body = "".join(f"<div class=\"srow\"><span>{html.escape(a)}</span><b>{html.escape(b)}</b></div>"
+                   for a, b in rows)
+    return (f'<div class="visual" aria-hidden="true"><div class="vtop"><span class="lm">DQ</span>'
+            f"<div><b>{html.escape(title)}</b><span>{html.escape(sub)}</span></div></div>"
+            f'<div class="sample"><span class="stag">{html.escape(tag)}</span>{art}{body}</div></div>')
+
+
 RELATED = [(p["slug"], p["eyebrow"]) for p in PAGES]
 
 
@@ -202,14 +244,21 @@ def render(page):
     title = html.escape(page["title"])
     desc = html.escape(page["desc"])
     pkgs = ""
-    for name, tag, feats in page["packages"]:
+    for i, (name, tag, feats) in enumerate(page["packages"]):
         items = "".join(f"<li>{html.escape(f)}</li>" for f in feats)
         link = wa_link(f"Assalam-o-Alaikum! I want a quote for {page['eyebrow']} — {name} package.")
-        pkgs += (f'<div class="pkg"><h3>{html.escape(name)}</h3><p class="tag">{html.escape(tag)}</p>'
+        pkgs += (f'<div class="pkg{" pop" if i == 1 else ""}"><h3>{html.escape(name)}</h3><p class="tag">{html.escape(tag)}</p>'
                  f"<ul>{items}</ul>"
                  f'<a class="btn wa" href="{link}" target="_blank" rel="noopener">Get quote on WhatsApp</a></div>')
-    minis = "".join(
-        f'<div class="mini"><b>{html.escape(h)}</b>{html.escape(t)}</div>' for h, t in page["minis"])
+    minis = ""
+    for h, t in page["minis"]:
+        tool = h.split(" — ")[0]
+        if slug == "ai-tools" and tool in PRICE_SLUGS:
+            minis += (f'<a class="mini" href="/{PRICE_SLUGS[tool]}-price-pakistan/">'
+                      f'<b>{html.escape(h)}</b>{html.escape(t)}<br>'
+                      f'<span class="go">See {html.escape(tool)} plans &amp; prices →</span></a>')
+        else:
+            minis += f'<div class="mini"><b>{html.escape(h)}</b>{html.escape(t)}</div>'
     faqs = "".join(
         f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>"
         for q, a in page["faqs"])
@@ -257,28 +306,33 @@ def render(page):
 <nav><a href="/seo-services/">SEO</a><a href="/social-media-marketing/">Social Media</a><a href="/digital-marketing/">Digital Marketing</a><a href="/ai-tools/">AI Tools</a><a href="/#contact">Contact</a></nav>
 </div></header>
 <main>
-<div class="hero-wrap"><div class="hero w">
+<div class="hero-wrap"><div class="hero w"><div class="hero-grid"><div>
 <p class="eyebrow">{html.escape(page['eyebrow'])}</p>
 <h1>{html.escape(page['h1'])}</h1>
 <p class="lead">{html.escape(page['lead'])}</p>
 <p class="cta-row"><a class="btn wa" href="{wa_link('Assalam-o-Alaikum! I want to know more about ' + page['eyebrow'] + '.')}" target="_blank" rel="noopener">Chat on WhatsApp</a>{store_btn}</p>
-</div></div>
-<section><div class="w"><div class="card">
+</div>
+{panel(slug)}
+</div></div></div>
+<section><div class="w">
+<p class="eyebrow">{html.escape(page['eyebrow'])}</p>
 <h2>{html.escape(page['intro_h'])}</h2>
 <p class="sub">{html.escape(page['intro'])}</p>
 <div class="cols">{minis}</div>
-</div></div></section>
-<section><div class="w"><div class="card">
+</div></section>
+<section class="alt"><div class="w">
+<p class="eyebrow">Pricing</p>
 <h2>Packages</h2>
 <p class="sub">Clear packages, quoted for your business on WhatsApp — no hidden charges. Not sure which fits? Start with the free growth audit.</p>
 <div class="grid">{pkgs}</div>
-</div></div></section>
-<section><div class="w"><div class="card">
+</div></section>
+<section><div class="w">
+<p class="eyebrow">FAQ</p>
 <h2>Questions, answered</h2>
 {faqs}
 <h2 style="margin-top:28px">Explore more</h2>
 <div class="rel">{related}<a href="/">Home</a></div>
-</div></div></section>
+</div></section>
 <section><div class="w"><div class="cta">
 <h2>Start with a free growth audit</h2>
 <p>We review your website, Google presence, social profiles and ads — then send a clear action plan on WhatsApp. Free, no obligation.</p>
