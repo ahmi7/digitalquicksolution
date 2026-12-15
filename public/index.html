@@ -69,10 +69,10 @@ h1{font-size:clamp(36px,4.6vw,54px);line-height:1.08;margin:0 0 16px;max-width:1
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 0}
 .opt{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow-card);transition:transform .18s ease-out,border-color .18s}
 .opt:hover{transform:translateY(-2px);border-color:var(--brand-600)}
-.opt b{display:block;font-size:16px;color:var(--ink);margin-bottom:2px}.opt b .num{color:var(--brand);font-variant-numeric:tabular-nums}
-.opt span{color:var(--muted);font-size:14px;line-height:1.45;display:block}
+.opt b{display:flex;align-items:baseline;gap:5px;flex-wrap:nowrap;white-space:nowrap;font-size:16px;color:var(--ink);margin-bottom:2px}.opt b .num{color:var(--brand);font-variant-numeric:tabular-nums;flex:none}
+.opt>span{color:var(--muted);font-size:14px;line-height:1.45;display:block}
 .visual{background:linear-gradient(150deg,#6D28D9,#4338CA);border-radius:24px;min-height:480px;padding:32px;color:#fff;display:flex;flex-direction:column;box-shadow:var(--shadow-modal)}
-.visual .vtop{display:flex;align-items:center;gap:12px}.visual .lm{background:rgba(255,255,255,.16);margin:0}
+.visual .vtop{display:flex;align-items:center;gap:12px}.visual .lm{background:rgba(255,255,255,.16);margin:0;width:auto;min-width:46px;height:40px;padding:0 13px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;line-height:1;letter-spacing:.03em;text-align:center}
 .visual .vtop b{font-size:17px}.visual .vtop span{display:block;font-size:13px;color:rgba(255,255,255,.8)}
 .sample{margin-top:auto;background:#fff;color:var(--body);border-radius:16px;padding:20px;box-shadow:var(--shadow-card)}
 .sample .stag{display:inline-block;background:var(--brand-50);color:var(--brand);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:14px}
@@ -122,7 +122,7 @@ label{display:block;font-weight:600;font-size:14px;color:var(--ink);margin:14px 
 .tl{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
 .pan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow-card);display:flex;flex-direction:column}
 .pan h3{margin:0 0 8px;font-size:19px}
-.pan>.btn{align-self:flex-start}.pan>.btn:last-child{margin-top:auto}
+.pan>.btn{align-self:flex-start}.pan>.btn:last-child{margin-top:auto}.hashpan #ho{flex:1}
 .serp{background:#fff;color:#202124;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;font-family:Arial,sans-serif}
 .serp .u{font-size:12px;color:#188038;word-break:break-all}.serp .t{font-size:19px;color:#1a0dab}.serp .d{font-size:13px;color:#4d5156}
 pre{white-space:pre-wrap;word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;min-height:44px;margin:12px 0;color:var(--body)}
@@ -272,7 +272,7 @@ nav.on{display:flex}nav a{padding:14px 4px;border-bottom:1px solid var(--line);f
 <label for="u4">Campaign</label><input id="u4" value="winter_sale">
 <pre id="uo"></pre><button class="btn" data-copy="uo">Copy link</button></div>
 
-<div class="pan"><h3><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></svg></span>Hashtag &amp; caption helper</h3>
+<div class="pan hashpan"><h3><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></svg></span>Hashtag &amp; caption helper</h3>
 <label for="h1">Topic or business</label><input id="h1" placeholder="e.g. bridal makeup">
 <button class="btn" id="hg" style="margin-top:10px">Generate hashtags</button>
 <pre id="ho">Enter a topic and press Generate.</pre><button class="btn o" data-copy="ho">Copy all</button></div>
