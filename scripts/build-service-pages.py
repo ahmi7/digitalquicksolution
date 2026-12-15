@@ -100,13 +100,13 @@ PAGES = [
     },
     {
         "slug": "social-media-marketing",
-        "title": "Social Media Marketing Services | Digital Quick Solution",
-        "desc": "Social media marketing that builds trust and enquiries: content, reels, branded designs and community management for Instagram, Facebook, TikTok and LinkedIn. Free growth audit.",
+        "title": "Social Media Marketing Agency & Services for Small Business | Digital Quick Solution",
+        "desc": "Social media marketing agency for small business: social media marketing services — content, reels, branded designs and community management for Instagram, Facebook, TikTok and LinkedIn. Free growth audit.",
         "eyebrow": "Social Media Marketing",
         "h1": "Social media marketing that builds an audience that buys",
-        "lead": "Content, reels and community management for Instagram, Facebook, TikTok and LinkedIn — planned around one goal: enquiries and sales, not just likes.",
+        "lead": "A social media marketing agency for small business: content, reels and community management for Instagram, Facebook, TikTok and LinkedIn — planned around one goal: enquiries and sales, not just likes.",
         "intro_h": "Content with a job to do",
-        "intro": "Posting randomly does not grow a business. We plan content around what your buyers need to see before they message you: proof, answers, offers and personality — with branded designs and short-form video that stop the scroll.",
+        "intro": "Posting randomly does not grow a business. As a social media marketing agency, we connect social marketing and social media to business marketing: every post is planned around what your buyers need to see before they message you — proof, answers, offers and personality — with branded designs and short-form video that stop the scroll.",
         "minis": [
             ("Content planning", "A monthly calendar tied to your offers and seasons, approved by you before posting."),
             ("Reels & short video", "Hooks, scripts and edits made for Instagram, TikTok and YouTube Shorts."),
@@ -119,6 +119,7 @@ PAGES = [
             ("Pro", "For full-time presence", ["Daily content", "Reels and stories", "Paid social management", "Weekly reports"]),
         ],
         "faqs": [
+            ("How do you create a social media marketing plan?", "We start with your offer and your buyers, choose the platforms they actually use, then plan a month of content around proof, answers and offers — posts, reels and stories with branded designs. You approve the plan before anything is posted, and we report enquiries, not just likes."),
             ("Which platforms should my business be on?", "Where your buyers already spend time. For most local businesses that is Instagram and Facebook first, TikTok for reach, LinkedIn for B2B. The free audit tells you exactly."),
             ("Do you make the designs and videos too?", "Yes — branded post designs are included in every package, and reels are included from the Growth package up."),
             ("How soon will I see enquiries?", "Consistent, offer-led content usually starts producing enquiries within the first 4–8 weeks. We report reach, profile visits and enquiries monthly."),
@@ -127,13 +128,13 @@ PAGES = [
     },
     {
         "slug": "digital-marketing",
-        "title": "Digital Marketing & Paid Ads Services | Digital Quick Solution",
-        "desc": "Digital marketing that turns clicks into customers: Google Ads, Meta ads, funnels, tracking and email automation, optimised weekly and reported in plain language. Free growth audit.",
+        "title": "Digital Marketing Agency & Services | Digital Quick Solution",
+        "desc": "Digital marketing agency offering digital marketing services for small business and B2B: Google Ads, Meta ads, funnels, tracking and email automation, reported in plain language. Free growth audit.",
         "eyebrow": "Digital Marketing",
         "h1": "Digital marketing that turns clicks into customers",
-        "lead": "Google and Meta ads, funnels and tracking managed as one system — every rupee and dollar measured by leads, cost per lead and return on ad spend.",
+        "lead": "A digital marketing agency for small business and B2B brands: Google and Meta ads, funnels and tracking managed as one system — every rupee and dollar measured by leads, cost per lead and return on ad spend.",
         "intro_h": "Ads managed like an investment",
-        "intro": "Boosting posts is not a strategy. We build campaigns around your offer and your margins: the right audience, creative that earns the click, a landing page that converts, and tracking that proves what each lead cost.",
+        "intro": "Boosting posts is not a strategy. As a digital marketing company and advertising agency, we build campaigns around your offer and your margins: the right audience, creative that earns the click, a landing page that converts, and tracking that proves what each lead cost.",
         "minis": [
             ("Google Ads", "Capture people already searching for what you sell, with keyword and landing-page discipline."),
             ("Meta ads", "Facebook and Instagram campaigns that create demand and retarget warm audiences."),
@@ -146,6 +147,7 @@ PAGES = [
             ("Pro", "Full-funnel growth", ["Full-funnel ads", "Email automation", "A/B testing", "Live dashboard"]),
         ],
         "faqs": [
+            ("What is digital marketing?", "Digital marketing is promoting your business online — Google and Meta ads, social media, SEO and email — so the right people find you, message you and buy. Unlike a printed flyer, every click and lead can be measured, so you know exactly what your budget produced."),
             ("How much ad budget do I need?", "It depends on your market and offer. Many local businesses start testing with a modest monthly budget; the free audit gives you a realistic number for your goals."),
             ("Google Ads or Meta ads — which is better?", "Google captures existing demand, Meta creates it. Most growing businesses end up using both, which is why our Growth package runs them together."),
             ("How will I know it is working?", "Plain-language reporting on spend, leads, cost per lead and return on ad spend — weekly on Growth and Pro packages."),
