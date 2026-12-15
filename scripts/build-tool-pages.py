@@ -16,6 +16,149 @@ WA = "12709357332"
 BASE = "https://digitalquicksolution.com"
 RATE = 280  # PKR per USD, same as C.rate in public/index.html
 DUR = [("1 month", 1), ("3 months", 2.7), ("6 months", 5), ("12 months", 9)]
+# Exact PKR plans (label, price) mirroring PL in public/index.html; tools not listed use DUR.
+PLANS = {
+    "ChatGPT": [
+        [
+            "Plus Shared – 1 month",
+            1200
+        ],
+        [
+            "Go – 1 month",
+            1450
+        ],
+        [
+            "Business Shared – 1 month",
+            1700
+        ],
+        [
+            "Go – 3 months",
+            3000
+        ],
+        [
+            "Plus VIP – 1 month",
+            3000
+        ],
+        [
+            "Plus Own-Account Upgrade – 1 month",
+            5200
+        ]
+    ],
+    "Canva": [
+        [
+            "Pro – 1 month",
+            300
+        ],
+        [
+            "Pro – 1 year",
+            1300
+        ]
+    ],
+    "CapCut": [
+        [
+            "Pro – 7 days",
+            250
+        ],
+        [
+            "Pro Personal – 30 days",
+            700
+        ],
+        [
+            "Pro Team – 1 month",
+            1200
+        ],
+        [
+            "Pro Team – 3 months",
+            2300
+        ],
+        [
+            "Pro VIP – 6 months",
+            3800
+        ],
+        [
+            "Pro VIP – 12 months",
+            5500
+        ]
+    ],
+    "Gemini": [
+        [
+            "AI Plus – 6 months",
+            1000
+        ]
+    ],
+    "Claude": [
+        [
+            "Pro – 1 month",
+            2500
+        ]
+    ],
+    "Netflix": [
+        [
+            "Premium 4K slot – 1 month",
+            1000
+        ],
+        [
+            "Premium 4K private slot – 3 months",
+            3000
+        ],
+        [
+            "Premium 4K full account – 1 month",
+            3500
+        ],
+        [
+            "Premium 4K private slot – 6 months",
+            5500
+        ]
+    ],
+    "Spotify": [
+        [
+            "Premium – 2 months",
+            1500
+        ],
+        [
+            "Family slot – 3 months",
+            2000
+        ],
+        [
+            "Family slot – 6 months",
+            3500
+        ],
+        [
+            "Family slot – 1 year",
+            5000
+        ]
+    ],
+    "Notion": [
+        [
+            "Business + Notion AI – 3 months",
+            1600
+        ],
+        [
+            "Plus – 1 year",
+            1700
+        ],
+        [
+            "Plus – 2 years",
+            2500
+        ]
+    ],
+    "YouTube Premium": [
+        [
+            "Family slot – 1 month",
+            300
+        ]
+    ],
+    "NordVPN": [
+        [
+            "Premium – 3 days",
+            300
+        ],
+        [
+            "Premium – 3 months",
+            2500
+        ]
+    ]
+}
 
 # name, slug, one-line use, who it is for, 3 selling points
 TOOLS = [
@@ -146,20 +289,27 @@ def render(tool, price, others):
     name, slug, use, who, points = tool
     page_slug = f"{slug}-price-pakistan"
     url = f"{BASE}/{page_slug}/"
-    title = f"{name} Price in Pakistan — {pkr(price)}/month | Digital Quick Solution"
-    desc = (f"Buy {name} subscription in Pakistan from {pkr(price)} per month "
-            f"({usd(price)}). 1, 3, 6 and 12-month plans, PKR & USD prices, "
+    title = f"{name} Price in Pakistan — from {pkr(price)} | Digital Quick Solution"
+    desc = (f"Buy {name} subscription in Pakistan from {pkr(price)} "
+            f"({usd(price)}). PKR & USD prices, "
             f"WhatsApp checkout and support.")
     rows = ""
-    for label, mult in DUR:
-        total = price * mult
-        rows += (f"<tr><td>{label}</td><td><b>{pkr(total)}</b></td>"
-                 f"<td>{usd(total)}</td><td>{pkr(total / (mult if mult == 1 else {'2.7':3,'5':6,'9':12}[str(mult)]))}/month</td></tr>")
+    if name in PLANS:
+        for label, total in PLANS[name]:
+            rows += (f"<tr><td>{html.escape(label)}</td><td><b>{pkr(total)}</b></td>"
+                     f"<td>{usd(total)}</td></tr>")
+        head = "<tr><th>Plan</th><th>Price (PKR)</th><th>Price (USD)</th></tr>"
+    else:
+        for label, mult in DUR:
+            total = price * mult
+            rows += (f"<tr><td>{label}</td><td><b>{pkr(total)}</b></td>"
+                     f"<td>{usd(total)}</td><td>{pkr(total / (mult if mult == 1 else {'2.7':3,'5':6,'9':12}[str(mult)]))}/month</td></tr>")
+        head = "<tr><th>Plan</th><th>Price (PKR)</th><th>Price (USD)</th><th>Per month</th></tr>"
     minis = "".join(f'<div class="mini">{html.escape(p)}</div>' for p in points)
     faqs = [
         (f"How much is {name} in Pakistan?",
-         f"{name} starts at {pkr(price)} for 1 month ({usd(price)}) at Digital Quick Solution. "
-         f"Longer plans cost less per month — see the price table above."),
+         f"{name} starts at {pkr(price)} ({usd(price)}) at Digital Quick Solution — "
+         f"see the plan prices in the table above."),
         (f"How do I buy {name}?",
          "Message us on WhatsApp with the plan you want, or add it to the cart in our AI tools "
          "store and check out on WhatsApp. We confirm the total and activate your plan."),
@@ -220,13 +370,13 @@ def render(tool, price, others):
 <p class="eyebrow">{html.escape(name)} Subscription · Pakistan</p>
 <h1>{html.escape(name)} price in Pakistan</h1>
 <p class="lead">{html.escape(name)} for {html.escape(use)} — made for {html.escape(who)}.</p>
-<p class="price">From {pkr(price)}/month · {usd(price)}</p>
+<p class="price">From {pkr(price)} · {usd(price)}</p>
 <p class="cta-row"><a class="btn wa" href="{order}" target="_blank" rel="noopener">Order on WhatsApp</a><a class="btn o" href="/#store">See all 101+ tools</a></p>
 </div></div>
 <section><div class="w"><div class="card">
 <h2>{html.escape(name)} plans &amp; prices</h2>
-<p class="sub">Starting prices in PKR and USD. Longer plans cost less per month. Final total is confirmed on WhatsApp before you pay.</p>
-<table><tr><th>Plan</th><th>Price (PKR)</th><th>Price (USD)</th><th>Per month</th></tr>{rows}</table>
+<p class="sub">Plan prices in PKR and USD. Final total is confirmed on WhatsApp before you pay.</p>
+<table>{head}{rows}</table>
 </div></div></section>
 <section><div class="w"><div class="card">
 <h2>Why people buy {html.escape(name)}</h2>
@@ -242,7 +392,7 @@ def render(tool, price, others):
 </div></div></section>
 <section><div class="w"><div class="cta">
 <h2>Get {html.escape(name)} today</h2>
-<p>Order on WhatsApp in minutes — PKR and USD prices, 1 to 12-month plans, support included.</p>
+<p>Order on WhatsApp in minutes — PKR and USD prices, support included.</p>
 <a class="btn o" href="{order}" target="_blank" rel="noopener">Order {html.escape(name)} on WhatsApp</a>
 </div></div></section>
 </main>
