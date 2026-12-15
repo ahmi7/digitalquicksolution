@@ -155,6 +155,10 @@ PAGES = [
             ("SEMrush — from Rs. 1,500", "Keyword research and SEO competitor analysis."),
             ("Netflix — from Rs. 788", "Streaming plans at local-friendly prices."),
             ("Spotify — from Rs. 844", "Music without ads, on every device."),
+            ("Grammarly — from Rs. 416", "Fix grammar and make your writing clear."),
+            ("Notion — from Rs. 701", "Notes, tasks and team work in one place."),
+            ("NordVPN — from Rs. 218", "Private, secure internet on every device."),
+            ("YouTube Premium — from Rs. 416", "Ad-free videos, downloads and background play."),
         ],
         "packages": [
             ("1 month", "Try any tool", ["Any of 101+ tools", "USD & PKR prices", "WhatsApp checkout", "Support on WhatsApp"]),
