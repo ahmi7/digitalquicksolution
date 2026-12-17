@@ -272,7 +272,8 @@ def render(page):
             {"@type": "Service", "name": page["eyebrow"], "url": url,
              "description": page["desc"],
              "provider": {"@type": "Organization", "name": "Digital Quick Solution",
-                          "url": BASE + "/", "telephone": "+1-270-935-7332"}},
+                          "url": BASE + "/", "email": "info@digitalquicksolution.com",
+                          "telephone": "+1-270-935-7332"}},
             {"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q,
                  "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in page["faqs"]]},
@@ -343,7 +344,7 @@ def render(page):
 </main>
 <footer><div class="w">
 <p><b>Digital Quick Solution</b> — SEO, social media and digital marketing, plus 101+ AI tools and subscriptions in USD and PKR.</p>
-<p>WhatsApp: +1 270 935-7332 · <a href="/">digitalquicksolution.com</a></p>
+<p>WhatsApp: +1 270 935-7332 · Email: <a href="mailto:info@digitalquicksolution.com">info@digitalquicksolution.com</a> · <a href="/">digitalquicksolution.com</a></p>
 <p>Independent business and reseller. All product names and logos belong to their owners.</p>
 </div></footer>
 </body>
