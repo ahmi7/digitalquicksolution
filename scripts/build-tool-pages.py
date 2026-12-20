@@ -290,7 +290,7 @@ def render(tool, price, others):
     page_slug = f"{slug}-price-pakistan"
     url = f"{BASE}/{page_slug}/"
     title = f"{name} Price in Pakistan — from {pkr(price)} | Digital Quick Solution"
-    desc = (f"Buy {name} subscription in Pakistan from {pkr(price)} "
+    desc = (f"Buy cheap {name} premium subscription in Pakistan from {pkr(price)} "
             f"({usd(price)}). PKR & USD prices, "
             f"WhatsApp checkout and support.")
     rows = ""
@@ -315,7 +315,10 @@ def render(tool, price, others):
          "store and check out on WhatsApp. We confirm the total and activate your plan."),
         ("Can I pay in PKR?",
          "Yes. All prices are shown in PKR and USD, so Pakistani clients pay in rupees with no "
-         "card or dollar account needed."),
+         "international card or dollar account needed."),
+        (f"What is the cheapest way to get {name} in Pakistan?",
+         f"Our {name} plans start at {pkr(price)} ({usd(price)}) with PKR pricing and WhatsApp checkout — "
+         "compare the plan table above and pick the duration that fits your budget."),
         ("What if it stops working?",
          "Message us on WhatsApp. Support is included with every plan, and we fix or replace "
          "plans that fail on our side."),

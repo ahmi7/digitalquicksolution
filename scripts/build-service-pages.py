@@ -73,8 +73,8 @@ footer b{color:#fff}footer a{color:#CBD5E1}footer a:hover{color:#fff}
 PAGES = [
     {
         "slug": "seo-services",
-        "title": "SEO Services in Pakistan & Worldwide | Digital Quick Solution",
-        "desc": "SEO services that earn lasting Google rankings: technical SEO, on-page optimisation, keyword research, content and backlinks, plus AI-search (GEO/AEO) readiness. Free growth audit.",
+        "title": "SEO & AI SEO Services (GEO/AEO) in Pakistan | Digital Quick Solution",
+        "desc": "SEO and AI SEO services for Google rankings and AI Overviews: technical SEO, keyword research, content, backlinks and GEO/AEO so ChatGPT, Gemini and Perplexity can cite you. Free audit.",
         "eyebrow": "SEO Services",
         "h1": "SEO services that rank you on Google — and AI search",
         "lead": "Technical, on-page and content SEO that earns lasting rankings, leads and revenue — measured in plain language, not vanity metrics. Serving businesses in Pakistan and worldwide.",
@@ -94,6 +94,7 @@ PAGES = [
         "faqs": [
             ("How long does SEO take to work?", "Most sites see movement in 4–8 weeks and meaningful traffic in 3–6 months, depending on competition. We report rankings, traffic and leads every month so you can see progress."),
             ("Do you guarantee first position on Google?", "No honest agency can guarantee a specific position. We guarantee the work, the reporting and a plan based on your market — and we show you the numbers."),
+            ("What is AI SEO?", "AI SEO means optimising your website for both Google and AI assistants. It combines classic SEO with GEO (generative engine optimisation) and AEO (answer engine optimisation), so your business can appear in Google AI Overviews and in answers from ChatGPT, Gemini and Perplexity."),
             ("What is AI-search optimisation (GEO/AEO)?", "More buyers ask ChatGPT, Gemini and Perplexity for recommendations. We structure your content and business information so those assistants can find, cite and recommend you."),
             ("How do I start?", "Ask for the free growth audit on WhatsApp. We review your website, rankings and competitors, then send a clear action plan with package pricing."),
         ],
@@ -101,7 +102,7 @@ PAGES = [
     {
         "slug": "social-media-marketing",
         "title": "Social Media Marketing Agency & Services for Small Business | Digital Quick Solution",
-        "desc": "Social media marketing agency for small business: social media marketing services — content, reels, branded designs and community management for Instagram, Facebook, TikTok and LinkedIn. Free growth audit.",
+        "desc": "Social media marketing agency for small business: short-form video, reels and social-search-ready content for Instagram, TikTok, Facebook, YouTube Shorts and LinkedIn. Free growth audit.",
         "eyebrow": "Social Media Marketing",
         "h1": "Social media marketing that builds an audience that buys",
         "lead": "A social media marketing agency for small business: content, reels and community management for Instagram, Facebook, TikTok and LinkedIn — planned around one goal: enquiries and sales, not just likes.",
@@ -109,7 +110,7 @@ PAGES = [
         "intro": "Posting randomly does not grow a business. As a social media marketing agency, we connect social marketing and social media to business marketing: every post is planned around what your buyers need to see before they message you — proof, answers, offers and personality — with branded designs and short-form video that stop the scroll.",
         "minis": [
             ("Content planning", "A monthly calendar tied to your offers and seasons, approved by you before posting."),
-            ("Reels & short video", "Hooks, scripts and edits made for Instagram, TikTok and YouTube Shorts."),
+            ("Reels & short-form video", "Hooks, scripts and edits made for Instagram Reels, TikTok and YouTube Shorts — with captions and keywords people actually search for in each app."),
             ("Branded designs", "Posts that look like one professional brand everywhere your client sees you."),
             ("Community management", "Replies to comments and messages that turn interest into WhatsApp enquiries."),
         ],
@@ -120,6 +121,7 @@ PAGES = [
         ],
         "faqs": [
             ("How do you create a social media marketing plan?", "We start with your offer and your buyers, choose the platforms they actually use, then plan a month of content around proof, answers and offers — posts, reels and stories with branded designs. You approve the plan before anything is posted, and we report enquiries, not just likes."),
+            ("What is social search?", "People now search inside TikTok, Instagram and YouTube the way they search Google. We write captions, on-screen text and video hooks around the words your buyers type, so your content can be found in social search as well as in the feed."),
             ("Which platforms should my business be on?", "Where your buyers already spend time. For most local businesses that is Instagram and Facebook first, TikTok for reach, LinkedIn for B2B. The free audit tells you exactly."),
             ("Do you make the designs and videos too?", "Yes — branded post designs are included in every package, and reels are included from the Growth package up."),
             ("How soon will I see enquiries?", "Consistent, offer-led content usually starts producing enquiries within the first 4–8 weeks. We report reach, profile visits and enquiries monthly."),
@@ -128,8 +130,8 @@ PAGES = [
     },
     {
         "slug": "digital-marketing",
-        "title": "Digital Marketing Agency & Services | Digital Quick Solution",
-        "desc": "Digital marketing agency offering digital marketing services for small business and B2B: Google Ads, Meta ads, funnels, tracking and email automation, reported in plain language. Free growth audit.",
+        "title": "Digital Marketing Agency — Google & Meta Ads | Digital Quick Solution",
+        "desc": "Digital marketing agency for small business and B2B: Google Ads, Meta ads, AI-assisted campaigns, WhatsApp lead funnels and tracking, reported by cost per lead and ROAS. Free audit.",
         "eyebrow": "Digital Marketing",
         "h1": "Digital marketing that turns clicks into customers",
         "lead": "A digital marketing agency for small business and B2B brands: Google and Meta ads, funnels and tracking managed as one system — every rupee and dollar measured by leads, cost per lead and return on ad spend.",
@@ -148,6 +150,7 @@ PAGES = [
         ],
         "faqs": [
             ("What is digital marketing?", "Digital marketing is promoting your business online — Google and Meta ads, social media, SEO and email — so the right people find you, message you and buy. Unlike a printed flyer, every click and lead can be measured, so you know exactly what your budget produced."),
+            ("How do you use AI in digital marketing?", "We use AI tools to speed up ad copy, creative testing and audience research, then a human checks every campaign before it runs. The goal stays the same: more WhatsApp enquiries and sales at a lower cost per lead."),
             ("How much ad budget do I need?", "It depends on your market and offer. Many local businesses start testing with a modest monthly budget; the free audit gives you a realistic number for your goals."),
             ("Google Ads or Meta ads — which is better?", "Google captures existing demand, Meta creates it. Most growing businesses end up using both, which is why our Growth package runs them together."),
             ("How will I know it is working?", "Plain-language reporting on spend, leads, cost per lead and return on ad spend — weekly on Growth and Pro packages."),
@@ -156,8 +159,8 @@ PAGES = [
     },
     {
         "slug": "ai-tools",
-        "title": "Buy AI Tools & Subscriptions in Pakistan (PKR & USD) | Digital Quick Solution",
-        "desc": "101+ AI tools and subscriptions with prices in PKR and USD: ChatGPT, Canva, CapCut, Gemini, Claude, Netflix, Spotify and more. 1/3/6/12-month plans, WhatsApp checkout.",
+        "title": "Buy ChatGPT Plus, Canva Pro & AI Tools in Pakistan | Digital Quick Solution",
+        "desc": "Cheap premium subscriptions in Pakistan: ChatGPT Plus, Canva Pro, CapCut Pro, Claude, Gemini, Netflix and 101+ AI tools with PKR and USD prices. WhatsApp checkout, no dollar card needed.",
         "eyebrow": "AI Tools Store",
         "h1": "AI tools & subscriptions, priced in PKR and USD",
         "lead": "101+ tools across 8 categories — AI chat, creative, developer, productivity, marketing, VPN, entertainment and education — with 1, 3, 6 and 12-month plans and simple WhatsApp checkout.",
@@ -184,7 +187,8 @@ PAGES = [
         ],
         "faqs": [
             ("How do I buy an AI tool subscription?", "Open the store, add tools to the cart, choose a duration and check out on WhatsApp. We confirm the total and activate your plan."),
-            ("Can I pay in PKR?", "Yes. Every price shows in USD and PKR — switch currency at the top of the store. Pakistani clients see rupee prices with no confusion."),
+            ("Can I pay in PKR?", "Yes. Every price shows in USD and PKR — switch currency at the top of the store. Pakistani clients see rupee prices with no confusion and no international card needed."),
+            ("Which AI tools are most popular in Pakistan?", "ChatGPT Plus, Canva Pro, CapCut Pro, Claude and Gemini are the tools Pakistani freelancers, students and businesses ask for most. Each has its own price page with PKR and USD plans."),
             ("Which tools do you sell?", "101+ tools in 8 categories: AI & automation, creative, developer & API, productivity, marketing & SEO, VPN & security, entertainment and education."),
             ("What if a tool stops working?", "Message us on WhatsApp. Support is part of every plan, and we fix or replace plans that fail on our side."),
         ],
