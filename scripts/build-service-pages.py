@@ -74,7 +74,7 @@ PAGES = [
     {
         "slug": "seo-services",
         "title": "SEO & AI SEO Services (GEO/AEO) in Pakistan | Digital Quick Solution",
-        "desc": "SEO and AI SEO services for Google rankings and AI Overviews: technical SEO, keyword research, content, backlinks and GEO/AEO so ChatGPT, Gemini and Perplexity can cite you. Free audit.",
+        "desc": "SEO & AI SEO (GEO/AEO) services in Pakistan: technical SEO, content and backlinks for Google rankings and AI Overviews. Free audit on WhatsApp.",
         "eyebrow": "SEO Services",
         "h1": "SEO services that rank you on Google — and AI search",
         "lead": "Technical, on-page and content SEO that earns lasting rankings, leads and revenue — measured in plain language, not vanity metrics. Serving businesses in Pakistan and worldwide.",
@@ -101,8 +101,8 @@ PAGES = [
     },
     {
         "slug": "social-media-marketing",
-        "title": "Social Media Marketing Agency & Services for Small Business | Digital Quick Solution",
-        "desc": "Social media marketing agency for small business: short-form video, reels and social-search-ready content for Instagram, TikTok, Facebook, YouTube Shorts and LinkedIn. Free growth audit.",
+        "title": "Social Media Marketing Agency for Small Business | Digital Quick Solution",
+        "desc": "Social media marketing for small business: reels, short-form video and social-search content for Instagram, TikTok and YouTube. Free growth audit.",
         "eyebrow": "Social Media Marketing",
         "h1": "Social media marketing that builds an audience that buys",
         "lead": "A social media marketing agency for small business: content, reels and community management for Instagram, Facebook, TikTok and LinkedIn — planned around one goal: enquiries and sales, not just likes.",
@@ -131,7 +131,7 @@ PAGES = [
     {
         "slug": "digital-marketing",
         "title": "Digital Marketing Agency — Google & Meta Ads | Digital Quick Solution",
-        "desc": "Digital marketing agency for small business and B2B: Google Ads, Meta ads, AI-assisted campaigns, WhatsApp lead funnels and tracking, reported by cost per lead and ROAS. Free audit.",
+        "desc": "Digital marketing agency: Google & Meta Ads, AI-assisted campaigns and WhatsApp lead funnels, reported by cost per lead and ROAS. Free audit.",
         "eyebrow": "Digital Marketing",
         "h1": "Digital marketing that turns clicks into customers",
         "lead": "A digital marketing agency for small business and B2B brands: Google and Meta ads, funnels and tracking managed as one system — every rupee and dollar measured by leads, cost per lead and return on ad spend.",
@@ -160,7 +160,7 @@ PAGES = [
     {
         "slug": "ai-tools",
         "title": "Buy ChatGPT Plus, Canva Pro & AI Tools in Pakistan | Digital Quick Solution",
-        "desc": "Cheap premium subscriptions in Pakistan: ChatGPT Plus, Canva Pro, CapCut Pro, Claude, Gemini, Netflix and 101+ AI tools with PKR and USD prices. WhatsApp checkout, no dollar card needed.",
+        "desc": "Buy ChatGPT Plus, Canva Pro, CapCut, Claude and 101+ AI tools in Pakistan with PKR & USD prices. WhatsApp checkout, no dollar card needed.",
         "eyebrow": "AI Tools Store",
         "h1": "AI tools & subscriptions, priced in PKR and USD",
         "lead": "101+ tools across 8 categories — AI chat, creative, developer, productivity, marketing, VPN, entertainment and education — with 1, 3, 6 and 12-month plans and simple WhatsApp checkout.",
