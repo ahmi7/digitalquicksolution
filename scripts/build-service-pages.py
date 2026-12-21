@@ -73,13 +73,13 @@ footer b{color:#fff}footer a{color:#CBD5E1}footer a:hover{color:#fff}
 PAGES = [
     {
         "slug": "seo-services",
-        "title": "SEO & AI SEO Services (GEO/AEO) in Pakistan | Digital Quick Solution",
-        "desc": "SEO & AI SEO (GEO/AEO) services in Pakistan: technical SEO, content and backlinks for Google rankings and AI Overviews. Free audit on WhatsApp.",
+        "title": "SEO & AI SEO Services for USA, UK & Pakistan | Digital Quick Solution",
+        "desc": "SEO & AI SEO (GEO/AEO) services for businesses in the USA, UK and Pakistan: technical SEO, content and backlinks for Google rankings and AI Overviews. Fully remote, USD pricing, free audit.",
         "eyebrow": "SEO Services",
         "h1": "SEO services that rank you on Google — and AI search",
-        "lead": "Technical, on-page and content SEO that earns lasting rankings, leads and revenue — measured in plain language, not vanity metrics. Serving businesses in Pakistan and worldwide.",
+        "lead": "Technical, on-page and content SEO that earns lasting rankings, leads and revenue — measured in plain language, not vanity metrics. Serving businesses in the USA, UK, Canada, Australia, UAE, Pakistan and worldwide — fully remote, with USD pricing for international clients.",
         "intro_h": "Why businesses choose our SEO",
-        "intro": "Most websites are invisible on Google because of fixable problems: slow pages, wrong keywords, thin content and no authority. We fix the foundations first, then build rankings for the exact searches your buyers make — on Google and in AI assistants like ChatGPT and Gemini, where more customers now ask for recommendations.",
+        "intro": "Most websites are invisible on Google because of fixable problems: slow pages, wrong keywords, thin content and no authority. We fix the foundations first, then build rankings, as your remote SEO team, for the exact searches your buyers make — on Google and in AI assistants like ChatGPT and Gemini, where more customers now ask for recommendations.",
         "minis": [
             ("Technical SEO", "Site speed, structure, indexing and Core Web Vitals fixed so Google can crawl and rank every page."),
             ("Keyword research", "The exact searches your buyers make, mapped to pages that answer them — local, national or international."),
@@ -96,17 +96,19 @@ PAGES = [
             ("Do you guarantee first position on Google?", "No honest agency can guarantee a specific position. We guarantee the work, the reporting and a plan based on your market — and we show you the numbers."),
             ("What is AI SEO?", "AI SEO means optimising your website for both Google and AI assistants. It combines classic SEO with GEO (generative engine optimisation) and AEO (answer engine optimisation), so your business can appear in Google AI Overviews and in answers from ChatGPT, Gemini and Perplexity."),
             ("What is AI-search optimisation (GEO/AEO)?", "More buyers ask ChatGPT, Gemini and Perplexity for recommendations. We structure your content and business information so those assistants can find, cite and recommend you."),
+            ("Do you offer affordable SEO services for small businesses in the USA?", "Yes. As a fully remote SEO team we keep overhead low, so small businesses in the USA and UK get technical SEO, content and monthly reporting quoted in USD for their exact scope — start with the free audit and we send clear package pricing before you commit."),
             ("How much do SEO services cost in Pakistan?", "SEO package pricing depends on your website size, competition and how many keywords you want to rank for. Our Basic, Standard and Premium packages cover most small businesses — ask for the free audit on WhatsApp and we send exact pricing for your site, with no hidden charges."),
+            ("Do you work with clients in the USA and UK?", "Yes. We work fully remotely with clients in the USA, UK, Canada, Australia, the UAE, Pakistan and worldwide. Everything runs over WhatsApp and email — audit, plan, reports and approvals — and international clients are quoted in USD. We do not claim a local office in your country; you get the same team and reporting, without agency overhead."),
             ("How do I start?", "Ask for the free growth audit on WhatsApp. We review your website, rankings and competitors, then send a clear action plan with package pricing."),
         ],
     },
     {
         "slug": "social-media-marketing",
-        "title": "Social Media Marketing Agency for Small Business | Digital Quick Solution",
-        "desc": "Social media marketing for small business: reels, short-form video and social-search content for Instagram, TikTok and YouTube. Free growth audit.",
+        "title": "Social Media Marketing for Small Business — USA, UK & Pakistan | Digital Quick Solution",
+        "desc": "Social media marketing agency for small businesses in the USA, UK and Pakistan: reels, short-form video and social-search content for Instagram, TikTok and YouTube. Fully remote, free audit.",
         "eyebrow": "Social Media Marketing",
         "h1": "Social media marketing that builds an audience that buys",
-        "lead": "A social media marketing agency for small business: content, reels and community management for Instagram, Facebook, TikTok and LinkedIn — planned around one goal: enquiries and sales, not just likes.",
+        "lead": "A social media marketing agency for small business: content, reels and community management for Instagram, Facebook, TikTok and LinkedIn — planned around one goal: enquiries and sales, not just likes. Serving small businesses in the USA, UK, Canada, Australia, UAE, Pakistan and worldwide — fully remote, USD pricing.",
         "intro_h": "Content with a job to do",
         "intro": "Posting randomly does not grow a business. As a social media marketing agency, we connect social marketing and social media to business marketing: every post is planned around what your buyers need to see before they message you — proof, answers, offers and personality — with branded designs and short-form video that stop the scroll.",
         "minis": [
@@ -123,20 +125,22 @@ PAGES = [
         "faqs": [
             ("How do you create a social media marketing plan?", "We start with your offer and your buyers, choose the platforms they actually use, then plan a month of content around proof, answers and offers — posts, reels and stories with branded designs. You approve the plan before anything is posted, and we report enquiries, not just likes."),
             ("What is social search?", "People now search inside TikTok, Instagram and YouTube the way they search Google. We write captions, on-screen text and video hooks around the words your buyers type, so your content can be found in social search as well as in the feed."),
+            ("Are you a social media marketing agency for UK small businesses?", "Yes — we plan, design and post content remotely for small businesses in the UK, USA, Pakistan and worldwide, with reels, branded designs and monthly reporting over WhatsApp and email, quoted in USD for international clients."),
             ("Which platforms should my business be on?", "Where your buyers already spend time. For most local businesses that is Instagram and Facebook first, TikTok for reach, LinkedIn for B2B. The free audit tells you exactly."),
             ("Do you make the designs and videos too?", "Yes — branded post designs are included in every package, and reels are included from the Growth package up."),
             ("How soon will I see enquiries?", "Consistent, offer-led content usually starts producing enquiries within the first 4–8 weeks. We report reach, profile visits and enquiries monthly."),
             ("How much does social media management cost for a small business?", "Cost depends on how many platforms, posts and reels you need each month. Starter suits new brands, Growth adds reels and community replies, and Pro is a full-time presence. Message us on WhatsApp for exact package pricing after the free audit."),
+            ("Do you work with clients in the USA and UK?", "Yes. We work fully remotely with clients in the USA, UK, Canada, Australia, the UAE, Pakistan and worldwide. Everything runs over WhatsApp and email — audit, plan, reports and approvals — and international clients are quoted in USD. We do not claim a local office in your country; you get the same team and reporting, without agency overhead."),
             ("How do I start?", "Message us on WhatsApp for a free growth audit. We review your profiles and competitors, then recommend the right package."),
         ],
     },
     {
         "slug": "digital-marketing",
-        "title": "Digital Marketing Agency — Google & Meta Ads | Digital Quick Solution",
-        "desc": "Digital marketing agency: Google & Meta Ads, AI-assisted campaigns and WhatsApp lead funnels, reported by cost per lead and ROAS. Free audit.",
+        "title": "Digital Marketing Agency (USA, UK & Pakistan) — Google & Meta Ads | Digital Quick Solution",
+        "desc": "Digital marketing agency for businesses in the USA, UK and Pakistan: Google & Meta Ads, AI-assisted campaigns and WhatsApp lead funnels, reported by cost per lead and ROAS. Fully remote, USD pricing.",
         "eyebrow": "Digital Marketing",
         "h1": "Digital marketing that turns clicks into customers",
-        "lead": "A digital marketing agency for small business and B2B brands: Google and Meta ads, funnels and tracking managed as one system — every rupee and dollar measured by leads, cost per lead and return on ad spend.",
+        "lead": "A digital marketing agency for small business and B2B brands: Google and Meta ads, funnels and tracking managed as one system — every rupee and dollar measured by leads, cost per lead and return on ad spend. Serving clients in the USA, UK, Canada, Australia, UAE, Pakistan and worldwide — fully remote.",
         "intro_h": "Ads managed like an investment",
         "intro": "Boosting posts is not a strategy. As a digital marketing company and advertising agency, we build campaigns around your offer and your margins: the right audience, creative that earns the click, a landing page that converts, and tracking that proves what each lead cost.",
         "minis": [
@@ -153,10 +157,12 @@ PAGES = [
         "faqs": [
             ("What is digital marketing?", "Digital marketing is promoting your business online — Google and Meta ads, social media, SEO and email — so the right people find you, message you and buy. Unlike a printed flyer, every click and lead can be measured, so you know exactly what your budget produced."),
             ("How do you use AI in digital marketing?", "We use AI tools to speed up ad copy, creative testing and audience research, then a human checks every campaign before it runs. The goal stays the same: more WhatsApp enquiries and sales at a lower cost per lead."),
+            ("Can I hire a remote digital marketing team for my USA or UK business?", "Yes. We run Google and Meta ads remotely for businesses in the USA, UK, Canada, Australia, UAE and Pakistan — campaign setup, weekly optimisation and plain-language reporting on cost per lead and ROAS, quoted in USD. No local office is claimed; you work directly with the team on WhatsApp and email."),
             ("How much ad budget do I need?", "It depends on your market and offer. Many local businesses start testing with a modest monthly budget; the free audit gives you a realistic number for your goals."),
             ("Google Ads or Meta ads — which is better?", "Google captures existing demand, Meta creates it. Most growing businesses end up using both, which is why our Growth package runs them together."),
             ("How will I know it is working?", "Plain-language reporting on spend, leads, cost per lead and return on ad spend — weekly on Growth and Pro packages."),
             ("How do click-to-WhatsApp ads work for lead generation?", "Click-to-WhatsApp ads on Facebook and Instagram send interested people straight into a WhatsApp chat with your business instead of a website form. We set up the ad, the opening message and tracking, so every enquiry is counted and you can reply while the lead is warm."),
+            ("Do you work with clients in the USA and UK?", "Yes. We work fully remotely with clients in the USA, UK, Canada, Australia, the UAE, Pakistan and worldwide. Everything runs over WhatsApp and email — audit, plan, reports and approvals — and international clients are quoted in USD. We do not claim a local office in your country; you get the same team and reporting, without agency overhead."),
             ("How do I start?", "Ask for the free growth audit on WhatsApp. We review your offer, competitors and current ads, then send a plan with pricing."),
         ],
     },
@@ -277,7 +283,7 @@ def render(page):
     schema = {
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "Service", "name": page["eyebrow"], "url": url,
+            {"@type": "Service", "name": page["eyebrow"], "url": url, "areaServed": ["Pakistan", "United States", "United Kingdom", "Canada", "Australia", "United Arab Emirates"],
              "description": page["desc"],
              "provider": {"@type": "Organization", "name": "Digital Quick Solution",
                           "url": BASE + "/", "email": "info@digitalquicksolution.com",
@@ -334,7 +340,7 @@ def render(page):
 <section class="alt"><div class="w">
 <p class="eyebrow">Pricing</p>
 <h2>Packages</h2>
-<p class="sub">Clear packages, quoted for your business on WhatsApp — no hidden charges. Not sure which fits? Start with the free growth audit.</p>
+<p class="sub">Clear packages, quoted for your business on WhatsApp — international clients in USD, no hidden charges. Not sure which fits? Start with the free growth audit.</p>
 <div class="grid">{pkgs}</div>
 </div></section>
 <section><div class="w">
@@ -351,7 +357,7 @@ def render(page):
 </div></div></section>
 </main>
 <footer><div class="w">
-<p><b>Digital Quick Solution</b> — SEO, social media and digital marketing, plus 101+ AI tools and subscriptions in USD and PKR.</p>
+<p><b>Digital Quick Solution</b> — SEO, social media and digital marketing for clients in Pakistan, the USA, UK and worldwide, plus 101+ AI tools and subscriptions in USD and PKR.</p>
 <p>WhatsApp: +1 270 935-7332 · Email: <a href="mailto:info@digitalquicksolution.com">info@digitalquicksolution.com</a> · <a href="/">digitalquicksolution.com</a></p>
 <p>Independent business and reseller. All product names and logos belong to their owners.</p>
 </div></footer>
