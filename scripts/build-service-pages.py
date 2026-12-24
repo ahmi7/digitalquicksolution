@@ -74,7 +74,7 @@ PAGES = [
     {
         "slug": "seo-services",
         "title": "SEO & AI SEO Services for USA, UK & Pakistan | Digital Quick Solution",
-        "desc": "SEO & AI SEO (GEO/AEO) services for businesses in the USA, UK and Pakistan: technical SEO, content and backlinks for Google rankings and AI Overviews. Fully remote, USD pricing, free audit.",
+        "desc": "SEO and AI SEO (GEO/AEO) for USA, UK and Pakistan businesses: technical SEO, content and backlinks for Google and AI Overviews. Remote, USD pricing, free audit.",
         "eyebrow": "SEO Services",
         "h1": "SEO services that rank you on Google — and AI search",
         "lead": "Technical, on-page and content SEO that earns lasting rankings, leads and revenue — measured in plain language, not vanity metrics. Serving businesses in the USA, UK, Canada, Australia, UAE, Pakistan and worldwide — fully remote, with USD pricing for international clients.",
@@ -105,8 +105,8 @@ PAGES = [
     },
     {
         "slug": "social-media-marketing",
-        "title": "Social Media Marketing for Small Business — USA, UK & Pakistan | Digital Quick Solution",
-        "desc": "Social media marketing agency for small businesses in the USA, UK and Pakistan: reels, short-form video and social-search content for Instagram, TikTok and YouTube. Fully remote, free audit.",
+        "title": "Social Media Marketing for Small Business | USA, UK, Pakistan",
+        "desc": "Social media marketing for small businesses in the USA, UK and Pakistan: reels, short-form video and social-search content. Fully remote, free audit.",
         "eyebrow": "Social Media Marketing",
         "h1": "Social media marketing that builds an audience that buys",
         "lead": "A social media marketing agency for small business: content, reels and community management for Instagram, Facebook, TikTok and LinkedIn — planned around one goal: enquiries and sales, not just likes. Serving small businesses in the USA, UK, Canada, Australia, UAE, Pakistan and worldwide — fully remote, USD pricing.",
@@ -138,8 +138,8 @@ PAGES = [
     },
     {
         "slug": "digital-marketing",
-        "title": "Digital Marketing Agency (USA, UK & Pakistan) — Google & Meta Ads | Digital Quick Solution",
-        "desc": "Digital marketing agency for businesses in the USA, UK and Pakistan: Google & Meta Ads, AI-assisted campaigns and WhatsApp lead funnels, reported by cost per lead and ROAS. Fully remote, USD pricing.",
+        "title": "Digital Marketing Agency — USA, UK & Pakistan | Google & Meta Ads",
+        "desc": "Digital marketing agency for USA, UK and Pakistan businesses: Google & Meta Ads and WhatsApp lead funnels, reported by cost per lead. Remote, USD pricing.",
         "eyebrow": "Digital Marketing",
         "h1": "Digital marketing that turns clicks into customers",
         "lead": "A digital marketing agency for small business and B2B brands: Google and Meta ads, funnels and tracking managed as one system — every rupee and dollar measured by leads, cost per lead and return on ad spend. Serving clients in the USA, UK, Canada, Australia, UAE, Pakistan and worldwide — fully remote.",
@@ -171,7 +171,7 @@ PAGES = [
     },
     {
         "slug": "ai-tools",
-        "title": "Buy ChatGPT Plus, Canva Pro & AI Tools in Pakistan | Digital Quick Solution",
+        "title": "Buy ChatGPT, Canva & AI Tools in Pakistan | Digital Quick Solution",
         "desc": "Buy ChatGPT Plus, Canva Pro, CapCut, Claude and 101+ AI tools in Pakistan with PKR & USD prices. WhatsApp checkout, no dollar card needed.",
         "eyebrow": "AI Tools Store",
         "h1": "AI tools & subscriptions, priced in PKR and USD",
@@ -315,7 +315,11 @@ def render(page):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/og.png">
+<meta property="og:image:alt" content="Digital Quick Solution – SEO, Social Media, Paid Ads and 101+ AI Tools">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{BASE}/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{json.dumps(schema)}</script>
 <style>{CSS}</style>
@@ -352,6 +356,7 @@ def render(page):
 {faqs}
 <h2 style="margin-top:28px">Explore more</h2>
 <div class="rel">{related}<a href="/">Home</a></div>
+<p class="sub" style="margin-top:20px">Popular AI tools: <a href="/chatgpt-price-pakistan/">ChatGPT price in Pakistan</a> · <a href="/canva-price-pakistan/">Canva price in Pakistan</a> · <a href="/claude-price-pakistan/">Claude price in Pakistan</a> · <a href="/capcut-price-pakistan/">CapCut price in Pakistan</a></p>
 </div></section>
 <section><div class="w"><div class="cta">
 <h2>Start with a free growth audit</h2>
