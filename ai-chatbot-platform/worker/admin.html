@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Chatbot Admin — Digital Quick Solution</title>
+<style>
+  :root{--purple:#6d28d9;--purple-dark:#5b21b6;--ink:#1f1633;--muted:#6b6480;--line:#e7e2f2;--bg:#faf9fc;--red:#b91c1c;--green:#15803d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .bar{display:flex;align-items:center;gap:14px;padding:14px 0}
+  .logo{width:40px;height:40px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .bar h1{font-size:18px;margin:0}
+  .bar .sub{color:var(--muted);font-size:13px}
+  .spacer{flex:1}
+  button{background:var(--purple);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:14px}
+  button:hover{background:var(--purple-dark)}
+  button.ghost{background:#fff;color:var(--purple);border:1px solid var(--purple)}
+  button.danger{background:#fff;color:var(--red);border:1px solid #fecaca}
+  button.small{padding:7px 12px;font-size:13px}
+  .banner{background:#fff7e6;border:1px solid #f5d48a;color:#7a5200;border-radius:12px;padding:12px 16px;margin:18px 0;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:18px 0 40px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card.overdue{border:2px solid var(--red);background:#fff7f7}
+  .card h3{margin:0 0 4px;font-size:17px}
+  .meta{color:var(--muted);font-size:13px;margin:2px 0}
+  .pill{display:inline-block;background:#f1eafd;color:var(--purple-dark);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;margin:0 4px 4px 0}
+  .pill.off{background:#f3f4f6;color:#6b7280}
+  .pill.red{background:#fee2e2;color:var(--red)}
+  .pill.green{background:#dcfce7;color:var(--green)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .login{max-width:400px;margin:70px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px}
+  .login h2{margin-top:0}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  input,select,textarea{width:100%;border:1px solid #d8d2e8;border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff}
+  textarea{min-height:90px;resize:vertical}
+  textarea.knowledge{min-height:170px}
+  .err{color:var(--red);font-size:14px;min-height:20px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin:18px 0 40px}
+  code.embed{display:block;background:#1f1633;color:#e9e4ff;border-radius:10px;padding:12px;font-size:12.5px;word-break:break-all;margin-top:8px}
+  .chatbox{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:10px}
+  .msgs{height:300px;overflow-y:auto;padding:14px;background:#faf9fc;display:flex;flex-direction:column;gap:8px}
+  .msg{max-width:85%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-wrap}
+  .msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}
+  .msg.user{background:var(--purple);color:#fff;align-self:flex-end}
+  .leadnote{align-self:flex-start;font-size:12px;color:var(--purple-dark);background:#f1eafd;border-radius:8px;padding:4px 10px}
+  .chatform{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+  .chatform input{flex:1}
+  .hidden{display:none}
+  .check{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;font-weight:600}
+  .check input{width:auto}
+  .section{border-top:1px solid var(--line);margin-top:26px;padding-top:6px}
+  .section h3{margin:14px 0 2px;font-size:16px;color:var(--purple-dark)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .note{background:#faf9fc;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--muted);margin-top:12px;line-height:1.55}
+  .progress{height:8px;background:#f1eafd;border-radius:999px;overflow:hidden;margin:6px 0 4px}
+  .progress>div{height:100%;background:var(--purple);border-radius:999px}
+  .progress>div.full{background:var(--red)}
+  .usage{font-size:13px;font-weight:600;margin-top:10px}
+  .cardline{font-size:13px;margin:3px 0}
+  .cardline b{color:var(--ink)}
+  .cardline .over{color:var(--red);font-weight:800}
+  details{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--purple-dark)}
+  details ol{font-size:13px;color:var(--muted);line-height:1.7;padding-left:20px}
+  pre.snippet{background:#1f1633;color:#e9e4ff;border-radius:10px;padding:12px;font-size:12px;overflow-x:auto;white-space:pre}
+  .previewchip{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 6px;margin-top:10px;font-weight:600;font-size:14px;background:#fff}
+  .previewdot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;overflow:hidden;flex:none}
+  .previewdot img{width:100%;height:100%;object-fit:cover}
+  .colorrow{display:flex;gap:10px;align-items:center}
+  .colorrow input[type=color]{width:56px;height:42px;padding:2px;flex:none;cursor:pointer}
+  .leaditem{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+  .leaditem .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .leaditem .when{color:var(--muted);font-size:12px}
+  .leaditem .body{font-size:14px;margin-top:8px;line-height:1.6;word-break:break-word}
+  .leaditem a{color:var(--purple-dark);font-weight:600}
+  .filterrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .filterrow select{width:auto}
+  @media(max-width:640px){.bar h1{font-size:16px}.login{margin:30px 16px}.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo">DQ</div>
+  <div><h1>AI Chatbot Admin Panel</h1><div class="sub">Digital Quick Solution</div></div>
+  <div class="spacer"></div>
+  <button id="settingsBtn" class="ghost small hidden">Settings</button>
+  <button id="logoutBtn" class="ghost small hidden">Logout</button>
+</div></header>
+
+<main class="wrap">
+
+  <!-- First-run setup -->
+  <section id="setupView" class="login hidden">
+    <h2>Set your admin password</h2>
+    <p class="meta">This is the first time. Enter the <strong>setup code</strong> you were given, then set your password. Only you will know the password.</p>
+    <label for="setupCode">Setup code</label>
+    <input id="setupCode" type="text" autocomplete="off" placeholder="DQS-XXXX-XXXX">
+    <label for="setupPass">Naya password (kam az kam 8 harf)</label>
+    <input id="setupPass" type="password" autocomplete="new-password">
+    <label for="setupPass2">Repeat password</label>
+    <input id="setupPass2" type="password" autocomplete="new-password">
+    <p class="err" id="setupErr"></p>
+    <button id="setupBtn" style="width:100%">Password Set Karo</button>
+  </section>
+
+  <!-- Login -->
+  <section id="loginView" class="login hidden">
+    <h2>Admin Login</h2>
+    <p class="meta">Admin only. Enter your password.</p>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password">
+    <p class="err" id="loginErr"></p>
+    <button id="loginBtn" style="width:100%">Login</button>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashView" class="hidden">
+    <div id="demoBanner" class="banner hidden">⚠️ <strong>Demo mode</strong> — Add a Gemini key for real AI replies. Right now the bot only keyword-matches its knowledge.</div>
+    <div class="row" style="align-items:center;margin-top:22px">
+      <h2 style="margin:0">Clients / Bots</h2><div class="spacer"></div>
+      <button id="newBotBtn">+ New Bot</button>
+    </div>
+    <div id="botGrid" class="grid"></div>
+  </section>
+
+  <!-- Bot editor -->
+  <section id="editView" class="hidden">
+    <div class="panel">
+      <h2 id="editTitle" style="margin-top:0">Bot</h2>
+      <div id="botMeta" class="meta"></div>
+      <label>Client / Business name *</label><input id="f_clientName">
+      <label>Category</label><select id="f_category"></select>
+      <label>Bot name *</label><input id="f_botName">
+      <label>Welcome message</label><input id="f_welcomeMessage">
+      <label>Tone / Instructions</label><textarea id="f_tone"></textarea>
+      <label>Knowledge (the bot answers only from this — one fact per line)</label>
+      <textarea id="f_knowledge" class="knowledge"></textarea>
+      <label class="check"><input type="checkbox" id="f_active"> Active (website par chalega)</label>
+
+      <!-- Contact -->
+      <div class="section">
+        <h3>📞 Contact (shown in front when the bot has no answer)</h3>
+        <p class="meta">When the bot has no answer, the visitor is shown the business contact so they can reach out directly.</p>
+        <div class="cols">
+          <div><label>WhatsApp number</label><input id="f_whatsappNumber" placeholder="+92 3XX XXXXXXX"></div>
+          <div><label>Email</label><input id="f_email" type="email" placeholder="info@business.com"></div>
+        </div>
+        <label>Contact text (front par dikhega jab jawab na ho)</label>
+        <input id="f_contactText" placeholder="Example: Contact us on WhatsApp">
+        <label>Contact info (legacy field — leave empty to fill from WhatsApp/Email)</label>
+        <input id="f_contactInfo">
+      </div>
+
+      <!-- Plan & Payment -->
+      <div class="section">
+        <h3>💳 Plan &amp; Payment</h3>
+        <p class="meta">One customer's whole chat = 1 conversation. Nothing is free — setup fee is separate from the monthly fee.</p>
+        <div class="cols">
+          <div><label>Plan</label>
+            <select id="f_plan">
+              <option value="starter">Starter — 200 conversations</option>
+              <option value="pro">Pro — 1,000 conversations</option>
+              <option value="business">Business — 2,000 conversations</option>
+              <option value="custom">Custom (write your own)</option>
+            </select>
+          </div>
+          <div><label>Region</label>
+            <select id="f_region">
+              <option value="PK">Pakistan (Rs)</option>
+              <option value="INTL">International ($)</option>
+            </select>
+          </div>
+          <div><label>Conversation limit (har month)</label><input id="f_conversationLimit" type="number" min="0" step="1"></div>
+          <div><label>Extra conversations (for this month)</label><input id="f_extraConversations" type="number" min="0" step="1"></div>
+        </div>
+        <div class="row" style="align-items:center">
+          <button type="button" id="addExtraBtn" class="ghost small">+1,000 extra add karo</button>
+          <span class="meta" id="extraNote"></span>
+        </div>
+        <div class="cols">
+          <div><label>Monthly amount</label><input id="f_monthlyAmount" type="number" min="0" step="any"></div>
+          <div><label>Billing cycle</label>
+            <select id="f_billingCycle">
+              <option value="monthly">Monthly</option>
+              <option value="annual">Annual (10 month ke paisay, 12 month chalega)</option>
+            </select>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="f_marketingDiscount"> Marketing package ke saath 30% off</label>
+        <div class="note" id="pricePreview"></div>
+        <div class="cols">
+          <div><label>Setup fee amount (leave empty if not decided yet)</label><input id="f_setupFeeAmount" type="number" min="0" step="any" placeholder="Empty = not decided yet"></div>
+          <div><label>Paid until (date payment covers up to)</label><input id="f_paidUntil" type="date"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="f_setupFeePaid"> Setup fee received (paid)</label>
+        <label>Payment note</label><input id="f_paymentNote" placeholder="Example: Paid via JazzCash, receipt on WhatsApp">
+        <label class="check"><input type="checkbox" id="f_autoPauseOnOverdue"> Pause the bot automatically when payment is overdue</label>
+        <p class="meta">When on, after the paid-until date passes the bot stops replying on the website until you enter a new paid-until date.</p>
+      </div>
+
+      <!-- Leads / Sheet -->
+      <div class="section">
+        <h3>📥 Leads / Google Sheet</h3>
+        <p class="meta">When a visitor leaves an enquiry, booking or order, the lead is saved here in the panel, and also sent to the Google Sheet if a webhook is set.</p>
+        <div class="cols">
+          <div><label>Notify email (for lead notifications)</label><input id="f_notifyEmail" type="email"></div>
+          <div><label>Notify WhatsApp number</label><input id="f_notifyWhatsapp"></div>
+        </div>
+        <label>Google Sheet webhook URL</label>
+        <input id="f_sheetWebhookUrl" placeholder="https://script.google.com/macros/s/.../exec">
+        <div class="row" style="align-items:center">
+          <button type="button" id="testWebhookBtn" class="ghost small hidden">Test Webhook</button>
+          <span class="meta" id="webhookResult"></span>
+        </div>
+        <div class="note">⚠️ Honest note: instant WhatsApp/email notification needs a webhook (Google Sheet Apps Script / Zapier). The panel does not send WhatsApp messages itself — leads are saved in the panel and go through the webhook to the Sheet (or to email/WhatsApp via Zapier).</div>
+        <details>
+          <summary>Google Sheet kaise lagayein? (steps + code)</summary>
+          <ol>
+            <li>Create a Google Sheet and write these headings in the first row (Date, Bot, Client, Type, Name, Phone, Email, Message, DateTime, Items).</li>
+            <li>Sheet mein <strong>Extensions &gt; Apps Script</strong> kholein.</li>
+            <li>Delete the code there, paste the code below, then Save.</li>
+            <li><strong>Deploy &gt; New deployment &gt; Web app</strong> . “Execute as” = Me, “Who has access” = Anyone. Deploy.</li>
+            <li>Copy the Web app URL, paste it into the “Google Sheet webhook URL” field above, and Save the bot.</li>
+            <li>Then press “Test Webhook” — a test row should appear in the Sheet.</li>
+          </ol>
+          <pre class="snippet" id="appsScriptCode"></pre>
+          <div class="row"><button type="button" id="copyScriptBtn" class="ghost small">Copy Code</button></div>
+        </details>
+      </div>
+
+      <!-- Branding -->
+      <div class="section">
+        <h3>🎨 Branding</h3>
+        <p class="meta">Note: This is a Business plan feature, but the fields are available for everyone — admin's choice, give it to any client you like.</p>
+        <div class="cols">
+          <div><label>Brand color</label>
+            <div class="colorrow">
+              <input type="color" id="f_brandColorPicker" value="#6d28d9">
+              <input type="text" id="f_brandColor" value="#6d28d9" maxlength="7">
+            </div>
+          </div>
+          <div><label>Logo URL</label><input id="f_logoUrl" placeholder="https://.../logo.png"></div>
+        </div>
+        <div class="previewchip"><span class="previewdot" id="brandPreviewDot">B</span><span id="brandPreviewName">Bot</span></div>
+      </div>
+
+      <p class="err" id="editErr"></p>
+      <div class="row">
+        <button id="saveBtn">Save Bot</button>
+        <button id="backBtn" class="ghost">Back</button>
+        <button id="deleteBtn" class="danger hidden">Delete Bot</button>
+      </div>
+      <div id="embedBox" class="hidden">
+        <label>Embed code for the website (paste into the client's website)</label>
+        <code class="embed" id="embedCode"></code>
+        <div class="row"><button id="copyEmbedBtn" class="ghost small">Copy Code</button></div>
+      </div>
+    </div>
+
+    <!-- Leads list -->
+    <div class="panel hidden" id="leadsPanel">
+      <h3 style="margin-top:0">📥 Leads</h3>
+      <p class="meta">Visitor enquiries / bookings / orders appear here. Clicking a phone number opens WhatsApp to that number.</p>
+      <div class="filterrow">
+        <select id="leadFilter">
+          <option value="all">Sab types</option>
+          <option value="enquiry">Enquiry</option>
+          <option value="booking">Booking</option>
+          <option value="order">Order</option>
+        </select>
+        <button id="refreshLeadsBtn" class="ghost small">Refresh</button>
+        <button id="csvBtn" class="ghost small">CSV Download</button>
+        <span class="meta" id="leadsMsg"></span>
+      </div>
+      <div id="leadsBox"><p class="meta">—</p></div>
+    </div>
+
+    <div class="panel" id="testPanel">
+      <h3 style="margin-top:0">Test Chat</h3>
+      <p class="meta">Test the bot here. Ask one question that is in the knowledge and one that is not — for the second, the bot should be honest, invent nothing, and show the business contact.</p>
+      <div class="chatbox">
+        <div class="msgs" id="testMsgs"></div>
+        <form class="chatform" id="testForm">
+          <input id="testInput" placeholder="Type a question..." maxlength="2000" autocomplete="off">
+          <button type="submit">Send</button>
+        </form>
+      </div>
+      <h3>Chat History (separate for this bot)</h3>
+      <div id="historyBox" class="meta">—</div>
+      <div class="row"><button id="refreshHistoryBtn" class="ghost small">Refresh History</button></div>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="settingsView" class="hidden">
+    <div class="panel">
+      <h2 style="margin-top:0">Settings</h2>
+      <h3>Gemini API Key</h3>
+      <p class="meta" id="keyStatus">—</p>
+      <label>Paste a new Gemini API key</label>
+      <input id="geminiKey" type="password" autocomplete="off" placeholder="Paste the key here">
+      <label>Model</label>
+      <input id="geminiModel" type="text" value="gemini-3.8-flash">
+      <p class="err" id="settingsErr"></p>
+      <div class="row">
+        <button id="saveSettingsBtn">Save Settings</button>
+        <button id="settingsBackBtn" class="ghost">Back</button>
+      </div>
+      <p class="meta">After saving, the bot replies with real AI. The full key is never shown again, only the last 4 characters.</p>
+      <hr style="border:0;border-top:1px solid #e7e2f2;margin:26px 0">
+      <h3>Admin Password Badlein</h3>
+      <label>Purana password</label>
+      <input id="oldPass" type="password" autocomplete="current-password">
+      <label>Naya password (kam az kam 8 harf)</label>
+      <input id="newPass" type="password" autocomplete="new-password">
+      <label>Naya password dobara</label>
+      <input id="newPass2" type="password" autocomplete="new-password">
+      <p class="err" id="passErr"></p>
+      <div class="row"><button id="changePassBtn">Password Badlo</button></div>
+    </div>
+  </section>
+</main>
+
+<script>
+'use strict';
+var categories = [];
+var currentBotId = null;
+var currentLeads = [];
+var PRICING = {
+  PK:   { starter:{limit:200, amount:2999}, pro:{limit:1000, amount:4999}, business:{limit:2000, amount:9999} },
+  INTL: { starter:{limit:200, amount:49},   pro:{limit:1000, amount:99},   business:{limit:2000, amount:199} }
+};
+var PLAN_NAMES = { starter:'Starter', pro:'Pro', business:'Business', custom:'Custom' };
+var APPS_SCRIPT = [
+  'function doPost(e) {',
+  '  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();',
+  '  var d = JSON.parse(e.postData.contents);',
+  '  var lead = d.lead || d;',
+  '  var items = lead.items || d.items || "";',
+  '  if (Array.isArray(items)) items = items.join(", ");',
+  '  sheet.appendRow([',
+  '    new Date(),',
+  '    d.bot || lead.bot || "",',
+  '    d.client || lead.client || "",',
+  '    lead.type || "",',
+  '    lead.name || "",',
+  '    lead.phone || "",',
+  '    lead.email || "",',
+  '    lead.message || "",',
+  '    lead.dateTime || "",',
+  '    items',
+  '  ]);',
+  '  return ContentService',
+  '    .createTextOutput(JSON.stringify({ ok: true }))',
+  '    .setMimeType(ContentService.MimeType.JSON);',
+  '}'
+].join('\n');
+function $(id){return document.getElementById(id);}
+function show(id){['setupView','loginView','dashView','editView','settingsView'].forEach(function(v){$(v).classList.toggle('hidden', v!==id);});}
+function money(amount, regionOrCurrency){
+  if(amount===null || amount===undefined || amount==='' || isNaN(Number(amount))) return '—';
+  var n = Number(amount);
+  var s = (Math.round(n*100)/100).toLocaleString('en-US');
+  var c = String(regionOrCurrency||'');
+  if(c==='PK' || c==='PKR' || c==='Rs') return 'Rs '+s;
+  if(c==='INTL' || c==='USD' || c==='$') return '$'+s;
+  return (c ? c+' ' : '')+s;
+}
+function fmtDate(v){
+  if(!v) return '—';
+  var d = new Date(v);
+  if(isNaN(d.getTime())) return String(v);
+  return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+}
+async function api(path, opts){
+  var r = await fetch(path, Object.assign({headers:{'Content-Type':'application/json'}}, opts||{}));
+  var d = await r.json().catch(function(){return{};});
+  if(!r.ok) throw new Error(d.error || ('Error '+r.status));
+  return d;
+}
+async function init(){
+  $('appsScriptCode').textContent = APPS_SCRIPT;
+  try{
+    var st = await api('/api/admin/status');
+    if(st.needsSetup){ show('setupView'); return; }
+    var me = await api('/api/admin/me');
+    categories = me.categories;
+    $('demoBanner').classList.toggle('hidden', !me.demoMode);
+    $('logoutBtn').classList.remove('hidden');
+    $('settingsBtn').classList.remove('hidden');
+    await loadBots();
+    show('dashView');
+  }catch(e){
+    try{
+      var st2 = await api('/api/admin/status');
+      show(st2.needsSetup ? 'setupView' : 'loginView');
+    }catch(e2){ show('loginView'); }
+  }
+}
+$('setupBtn').addEventListener('click', async function(){
+  $('setupErr').textContent='';
+  if($('setupPass').value.length < 8){ $('setupErr').textContent='Password must be at least 8 characters.'; return; }
+  if($('setupPass').value !== $('setupPass2').value){ $('setupErr').textContent='The two passwords do not match.'; return; }
+  try{
+    await api('/api/admin/setup',{method:'POST',body:JSON.stringify({setupCode:$('setupCode').value.trim(),password:$('setupPass').value})});
+    $('setupCode').value=''; $('setupPass').value=''; $('setupPass2').value='';
+    await init();
+  }catch(e){ $('setupErr').textContent=e.message; }
+});
+async function loadSettings(){
+  var d = await api('/api/admin/settings');
+  $('keyStatus').textContent = (d.hasKey ? ('Key saved: ••••'+d.keyLast4+' — the bot is replying with real AI.') : 'No key saved yet — the bot is in demo mode.') + (d.lastGeminiError ? (' Last Gemini error: '+(d.lastGeminiError.status||'')+' '+d.lastGeminiError.message) : '');
+  $('geminiModel').value = d.model || 'gemini-3.8-flash';
+  $('geminiKey').value='';
+}
+$('settingsBtn').addEventListener('click', async function(){
+  $('settingsErr').textContent=''; $('passErr').textContent='';
+  try{ await loadSettings(); }catch(e){}
+  show('settingsView');
+});
+$('settingsBackBtn').addEventListener('click', async function(){ await loadBots(); show('dashView'); });
+$('saveSettingsBtn').addEventListener('click', async function(){
+  $('settingsErr').textContent='';
+  try{
+    var body={model:$('geminiModel').value.trim()};
+    if($('geminiKey').value.trim()) body.geminiApiKey=$('geminiKey').value.trim();
+    await api('/api/admin/settings',{method:'PUT',body:JSON.stringify(body)});
+    $('geminiKey').value='';
+    await loadSettings();
+    var me = await api('/api/admin/me');
+    $('demoBanner').classList.toggle('hidden', !me.demoMode);
+    $('settingsErr').style.color='#15803d';
+    $('settingsErr').textContent='Saved ✅';
+    setTimeout(function(){$('settingsErr').textContent='';$('settingsErr').style.color='';},3000);
+  }catch(e){ $('settingsErr').textContent=e.message; }
+});
+$('changePassBtn').addEventListener('click', async function(){
+  $('passErr').textContent='';
+  if($('newPass').value.length < 8){ $('passErr').textContent='New password must be at least 8 characters.'; return; }
+  if($('newPass').value !== $('newPass2').value){ $('passErr').textContent='The two new passwords do not match.'; return; }
+  try{
+    await api('/api/admin/change-password',{method:'POST',body:JSON.stringify({oldPassword:$('oldPass').value,newPassword:$('newPass').value})});
+    $('oldPass').value=''; $('newPass').value=''; $('newPass2').value='';
+    $('passErr').style.color='#15803d';
+    $('passErr').textContent='Password badal gaya ✅';
+    setTimeout(function(){$('passErr').textContent='';$('passErr').style.color='';},3000);
+  }catch(e){ $('passErr').textContent=e.message; }
+});
+$('loginBtn').addEventListener('click', async function(){
+  $('loginErr').textContent='';
+  try{
+    await api('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('password').value})});
+    $('password').value='';
+    await init();
+  }catch(e){ $('loginErr').textContent = e.message; }
+});
+$('password').addEventListener('keydown', function(e){ if(e.key==='Enter') $('loginBtn').click(); });
+$('logoutBtn').addEventListener('click', async function(){
+  await api('/api/admin/logout',{method:'POST',body:'{}'}).catch(function(){});
+  $('logoutBtn').classList.add('hidden');
+  $('settingsBtn').classList.add('hidden');
+  show('loginView');
+});
+function pill(text, cls){
+  var p=document.createElement('span'); p.className='pill'+(cls?' '+cls:''); p.textContent=text; return p;
+}
+function cardLine(label, value, valueCls){
+  var d=document.createElement('div'); d.className='cardline';
+  d.appendChild(document.createTextNode(label+': '));
+  var b=document.createElement('b'); if(valueCls) b.className=valueCls; b.textContent=value;
+  d.appendChild(b); return d;
+}
+async function loadBots(){
+  var d = await api('/api/admin/bots');
+  var grid = $('botGrid'); grid.innerHTML='';
+  if(!d.bots.length){ grid.innerHTML='<p class="meta">No bots yet. Press “New Bot”.</p>'; return; }
+  d.bots.forEach(function(b){
+    var card=document.createElement('div'); card.className='card'+(b.overdue?' overdue':'');
+    var title=document.createElement('h3'); title.textContent=b.clientName; card.appendChild(title);
+    var meta=document.createElement('div'); meta.className='meta';
+    meta.textContent=b.botName+' · '+(b.chatCount||0)+' messages';
+    card.appendChild(meta);
+    var pills=document.createElement('div'); pills.style.marginTop='8px';
+    pills.appendChild(pill(b.category));
+    pills.appendChild(pill(b.active?'Active':'Inactive', b.active?'':'off'));
+    pills.appendChild(pill((PLAN_NAMES[b.plan]||b.plan||'Starter')+' · '+(b.region==='INTL'?'International':'Pakistan')));
+    if(b.overdue) pills.appendChild(pill('⚠️ OVERDUE','red'));
+    card.appendChild(pills);
+    var used = Number(b.usageThisMonth)||0;
+    var limit = (b.effectiveLimit!==undefined && b.effectiveLimit!==null)
+      ? Number(b.effectiveLimit)
+      : ((Number(b.conversationLimit)||0)+(Number(b.extraConversations)||0));
+    var usage=document.createElement('div'); usage.className='usage';
+    usage.textContent='Conversations is month: '+used.toLocaleString('en-US')+' / '+(limit?limit.toLocaleString('en-US'):'—');
+    card.appendChild(usage);
+    var bar=document.createElement('div'); bar.className='progress';
+    var fill=document.createElement('div');
+    var pct = limit>0 ? Math.min(100, Math.round(used/limit*100)) : 0;
+    fill.style.width=pct+'%';
+    if(limit>0 && used>=limit) fill.className='full';
+    bar.appendChild(fill); card.appendChild(bar);
+    var monthly = (b.computedMonthlyAmount!==undefined && b.computedMonthlyAmount!==null) ? b.computedMonthlyAmount : b.monthlyAmount;
+    card.appendChild(cardLine('Monthly', money(monthly, b.currency||b.region)+(b.billingCycle==='annual'?' (annual plan)':'')));
+    card.appendChild(cardLine('Paid until', fmtDate(b.paidUntil), b.overdue?'over':''));
+    var setupTxt = b.setupFeePaid
+      ? ('Paid ✅'+((b.setupFeeAmount!==null && b.setupFeeAmount!==undefined && b.setupFeeAmount!=='') ? ' ('+money(b.setupFeeAmount, b.currency||b.region)+')' : ''))
+      : ('Not paid ❌'+((b.setupFeeAmount!==null && b.setupFeeAmount!==undefined && b.setupFeeAmount!=='') ? ' ('+money(b.setupFeeAmount, b.currency||b.region)+')' : ' (amount not decided yet)'));
+    card.appendChild(cardLine('Setup fee', setupTxt));
+    card.appendChild(cardLine('Leads', String(Number(b.leadCount)||0)));
+    var idLine=document.createElement('div'); idLine.className='meta'; idLine.style.marginTop='8px'; idLine.textContent='Bot ID: '+b.id; card.appendChild(idLine);
+    var row=document.createElement('div'); row.className='row';
+    var open=document.createElement('button'); open.className='small'; open.textContent='Open / Edit / Test';
+    open.addEventListener('click',function(){openBot(b.id);});
+    row.appendChild(open); card.appendChild(row);
+    grid.appendChild(card);
+  });
+}
+function fillCategories(selected){
+  var sel=$('f_category'); sel.innerHTML='';
+  categories.forEach(function(c){
+    var o=document.createElement('option'); o.value=c; o.textContent=c;
+    if(c===selected) o.selected=true;
+    sel.appendChild(o);
+  });
+}
+function updatePricePreview(){
+  var region=$('f_region').value;
+  var monthly=Number($('f_monthlyAmount').value)||0;
+  var discounted=$('f_marketingDiscount').checked ? monthly*0.7 : monthly;
+  var annual=discounted*10;
+  var parts=[];
+  parts.push('Monthly: '+money(monthly, region));
+  if($('f_marketingDiscount').checked) parts.push('Monthly after 30% off: '+money(discounted, region));
+  parts.push('Annual total (10 month ke paisay, 12 month chalega): '+money(annual, region));
+  if($('f_billingCycle').value==='annual') parts.push('This client is on annual billing — collect '+money(annual, region)+' once.');
+  $('pricePreview').textContent=parts.join('  ·  ');
+  $('extraNote').textContent='Extra 1,000 conversations = '+(region==='INTL'?'$19':'Rs 999')+' to charge separately.';
+}
+function applyPlanPricing(){
+  var plan=$('f_plan').value, region=$('f_region').value;
+  if(plan!=='custom' && PRICING[region] && PRICING[region][plan]){
+    $('f_conversationLimit').value=PRICING[region][plan].limit;
+    $('f_monthlyAmount').value=PRICING[region][plan].amount;
+  }
+  updatePricePreview();
+}
+function updateBrandPreview(){
+  var color=$('f_brandColor').value.trim()||'#6d28d9';
+  var dot=$('brandPreviewDot');
+  dot.style.background=color;
+  dot.innerHTML='';
+  var logo=$('f_logoUrl').value.trim();
+  if(logo){
+    var img=document.createElement('img'); img.src=logo; img.alt='';
+    img.onerror=function(){ dot.innerHTML=''; dot.textContent=($('f_botName').value.trim()||'B').charAt(0).toUpperCase(); };
+    dot.appendChild(img);
+  }else{
+    dot.textContent=($('f_botName').value.trim()||'B').charAt(0).toUpperCase();
+  }
+  $('brandPreviewName').textContent=$('f_botName').value.trim()||'Bot';
+}
+function fillForm(b){
+  $('f_clientName').value=b.clientName||'';
+  fillCategories(b.category||'Custom');
+  $('f_botName').value=b.botName||'';
+  $('f_welcomeMessage').value=b.welcomeMessage||'';
+  $('f_tone').value=b.tone||'';
+  $('f_knowledge').value=b.knowledge||'';
+  $('f_active').checked=b.active!==false;
+  $('f_whatsappNumber').value=b.whatsappNumber||'';
+  $('f_email').value=b.email||'';
+  $('f_contactText').value=b.contactText||'';
+  $('f_contactInfo').value=b.contactInfo||'';
+  $('f_plan').value=b.plan||'starter';
+  $('f_region').value=b.region||'PK';
+  $('f_conversationLimit').value=(b.conversationLimit!==undefined&&b.conversationLimit!==null)?b.conversationLimit:200;
+  $('f_extraConversations').value=Number(b.extraConversations)||0;
+  $('f_monthlyAmount').value=(b.monthlyAmount!==undefined&&b.monthlyAmount!==null)?b.monthlyAmount:2999;
+  $('f_billingCycle').value=b.billingCycle||'monthly';
+  $('f_marketingDiscount').checked=!!b.marketingDiscount;
+  $('f_setupFeeAmount').value=(b.setupFeeAmount===null||b.setupFeeAmount===undefined)?'':b.setupFeeAmount;
+  $('f_setupFeePaid').checked=!!b.setupFeePaid;
+  $('f_paidUntil').value=b.paidUntil?String(b.paidUntil).slice(0,10):'';
+  $('f_paymentNote').value=b.paymentNote||'';
+  $('f_autoPauseOnOverdue').checked=b.autoPauseOnOverdue!==false;
+  $('f_notifyEmail').value=b.notifyEmail||'';
+  $('f_notifyWhatsapp').value=b.notifyWhatsapp||'';
+  $('f_sheetWebhookUrl').value=b.sheetWebhookUrl||'';
+  var color=b.brandColor||'#6d28d9';
+  $('f_brandColor').value=color;
+  $('f_brandColorPicker').value=/^#[0-9a-fA-F]{6}$/.test(color)?color:'#6d28d9';
+  $('f_logoUrl').value=b.logoUrl||'';
+  $('webhookResult').textContent='';
+  updatePricePreview();
+  updateBrandPreview();
+}
+function numOr(id, fallback){
+  var v=$(id).value.trim();
+  if(v==='') return fallback;
+  var n=Number(v);
+  return isNaN(n)?fallback:n;
+}
+function readForm(){
+  var whatsapp=$('f_whatsappNumber').value.trim();
+  var email=$('f_email').value.trim();
+  var contactText=$('f_contactText').value.trim();
+  var contactInfo=$('f_contactInfo').value.trim();
+  if(!contactInfo){
+    var bits=[];
+    if(contactText) bits.push(contactText);
+    if(whatsapp) bits.push('WhatsApp: '+whatsapp);
+    if(email) bits.push('Email: '+email);
+    contactInfo=bits.join(' · ');
+    if(contactInfo) $('f_contactInfo').value=contactInfo;
+  }
+  var setupFee=$('f_setupFeeAmount').value.trim();
+  return {
+    clientName:$('f_clientName').value.trim(),
+    category:$('f_category').value,
+    botName:$('f_botName').value.trim(),
+    welcomeMessage:$('f_welcomeMessage').value.trim(),
+    tone:$('f_tone').value.trim(),
+    knowledge:$('f_knowledge').value,
+    active:$('f_active').checked,
+    whatsappNumber:whatsapp,
+    email:email,
+    contactText:contactText,
+    contactInfo:contactInfo,
+    plan:$('f_plan').value,
+    region:$('f_region').value,
+    conversationLimit:Math.max(0, Math.round(numOr('f_conversationLimit',200))),
+    extraConversations:Math.max(0, Math.round(numOr('f_extraConversations',0))),
+    monthlyAmount:Math.max(0, numOr('f_monthlyAmount',0)),
+    billingCycle:$('f_billingCycle').value,
+    marketingDiscount:$('f_marketingDiscount').checked,
+    setupFeeAmount:setupFee===''?null:Number(setupFee),
+    setupFeePaid:$('f_setupFeePaid').checked,
+    paidUntil:$('f_paidUntil').value||null,
+    paymentNote:$('f_paymentNote').value.trim(),
+    autoPauseOnOverdue:$('f_autoPauseOnOverdue').checked,
+    notifyEmail:$('f_notifyEmail').value.trim(),
+    notifyWhatsapp:$('f_notifyWhatsapp').value.trim(),
+    sheetWebhookUrl:$('f_sheetWebhookUrl').value.trim(),
+    brandColor:$('f_brandColor').value.trim()||'#6d28d9',
+    logoUrl:$('f_logoUrl').value.trim()
+  };
+}
+function showEmbed(bot){
+  $('embedBox').classList.remove('hidden');
+  $('embedCode').textContent='<script src="'+location.origin+'/widget.js" data-bot-id="'+bot.id+'" defer><\/script>';
+  $('botMeta').textContent='Bot ID: '+bot.id+' · Public key: '+bot.publicKey;
+}
+$('newBotBtn').addEventListener('click',function(){
+  currentBotId=null;
+  currentLeads=[];
+  $('editTitle').textContent='New Bot';
+  $('botMeta').textContent='Saving creates the Bot ID and embed code.';
+  $('deleteBtn').classList.add('hidden');
+  $('embedBox').classList.add('hidden');
+  $('testPanel').classList.add('hidden');
+  $('leadsPanel').classList.add('hidden');
+  $('testWebhookBtn').classList.add('hidden');
+  $('editErr').textContent='';
+  fillForm({category:'Restaurant',active:true,welcomeMessage:'Hello! How can I help you?',tone:'Friendly, simple and professional.',
+    plan:'starter',region:'PK',conversationLimit:200,extraConversations:0,monthlyAmount:2999,billingCycle:'monthly',
+    marketingDiscount:false,setupFeeAmount:null,setupFeePaid:false,autoPauseOnOverdue:true,brandColor:'#6d28d9'});
+  show('editView');
+});
+async function openBot(id){
+  var d=await api('/api/admin/bots/'+id);
+  currentBotId=id;
+  $('editTitle').textContent=d.bot.clientName;
+  $('deleteBtn').classList.remove('hidden');
+  $('testPanel').classList.remove('hidden');
+  $('leadsPanel').classList.remove('hidden');
+  $('testWebhookBtn').classList.remove('hidden');
+  $('editErr').textContent='';
+  fillForm(d.bot);
+  showEmbed(d.bot);
+  $('testMsgs').innerHTML='';
+  addTestMsg(d.bot.welcomeMessage||'Hello!','bot');
+  await loadHistory();
+  await loadLeads();
+  show('editView');
+}
+$('saveBtn').addEventListener('click',async function(){
+  $('editErr').textContent='';
+  try{
+    var body=JSON.stringify(readForm());
+    var d=currentBotId
+      ? await api('/api/admin/bots/'+currentBotId,{method:'PUT',body:body})
+      : await api('/api/admin/bots',{method:'POST',body:body});
+    currentBotId=d.bot.id;
+    $('editTitle').textContent=d.bot.clientName;
+    $('deleteBtn').classList.remove('hidden');
+    $('testPanel').classList.remove('hidden');
+    $('leadsPanel').classList.remove('hidden');
+    $('testWebhookBtn').classList.remove('hidden');
+    showEmbed(d.bot);
+    loadLeads();
+    $('editErr').style.color='#15803d';
+    $('editErr').textContent='Saved ✅';
+    setTimeout(function(){$('editErr').textContent='';$('editErr').style.color='';},2500);
+  }catch(e){ $('editErr').textContent=e.message; }
+});
+$('backBtn').addEventListener('click',async function(){ await loadBots(); show('dashView'); });
+$('deleteBtn').addEventListener('click',async function(){
+  if(!currentBotId) return;
+  if(!confirm('This bot and its chat history will be deleted. Are you sure?')) return;
+  await api('/api/admin/bots/'+currentBotId,{method:'DELETE'});
+  currentBotId=null;
+  await loadBots(); show('dashView');
+});
+$('copyEmbedBtn').addEventListener('click',function(){
+  navigator.clipboard.writeText($('embedCode').textContent).then(function(){
+    $('copyEmbedBtn').textContent='Copied ✅';
+    setTimeout(function(){$('copyEmbedBtn').textContent='Copy Code';},2000);
+  });
+});
+$('copyScriptBtn').addEventListener('click',function(){
+  navigator.clipboard.writeText(APPS_SCRIPT).then(function(){
+    $('copyScriptBtn').textContent='Copied ✅';
+    setTimeout(function(){$('copyScriptBtn').textContent='Copy Code';},2000);
+  });
+});
+$('f_plan').addEventListener('change',applyPlanPricing);
+$('f_region').addEventListener('change',applyPlanPricing);
+$('f_monthlyAmount').addEventListener('input',updatePricePreview);
+$('f_marketingDiscount').addEventListener('change',updatePricePreview);
+$('f_billingCycle').addEventListener('change',updatePricePreview);
+$('addExtraBtn').addEventListener('click',function(){
+  $('f_extraConversations').value=(Number($('f_extraConversations').value)||0)+1000;
+  $('extraNote').textContent='1,000 extra added — '+( $('f_region').value==='INTL'?'$19':'Rs 999')+' to charge the client separately. Do not forget to Save.';
+});
+$('f_brandColorPicker').addEventListener('input',function(){
+  $('f_brandColor').value=$('f_brandColorPicker').value;
+  updateBrandPreview();
+});
+$('f_brandColor').addEventListener('input',function(){
+  var v=$('f_brandColor').value.trim();
+  if(/^#[0-9a-fA-F]{6}$/.test(v)) $('f_brandColorPicker').value=v;
+  updateBrandPreview();
+});
+$('f_logoUrl').addEventListener('input',updateBrandPreview);
+$('f_botName').addEventListener('input',updateBrandPreview);
+$('testWebhookBtn').addEventListener('click',async function(){
+  if(!currentBotId) return;
+  $('webhookResult').textContent='Sending test... (Save the bot first so the new URL is stored)';
+  try{
+    var d=await api('/api/admin/bots/'+currentBotId+'/test-webhook',{method:'POST',body:'{}'});
+    $('webhookResult').textContent='✅ Webhook worked'+(d && d.status ? ' (status '+d.status+')' : '')+' — check the test row in the Google Sheet.';
+  }catch(e){
+    $('webhookResult').textContent='❌ Webhook failed: '+e.message;
+  }
+});
+function itemsText(items){
+  if(!items) return '';
+  if(Array.isArray(items)) return items.map(function(i){
+    if(i && typeof i==='object') return [i.name||i.title||'', i.qty||i.quantity||'', i.price||''].filter(Boolean).join(' x ');
+    return String(i);
+  }).join(', ');
+  return String(items);
+}
+function renderLeads(){
+  var box=$('leadsBox'); box.innerHTML='';
+  var filter=$('leadFilter').value;
+  var list=currentLeads.filter(function(l){ return filter==='all' || (l.type||'enquiry')===filter; });
+  if(!list.length){
+    var p=document.createElement('p'); p.className='meta';
+    p.textContent=currentLeads.length ? 'No leads of this type.' : 'No leads yet.';
+    box.appendChild(p); return;
+  }
+  list.forEach(function(l){
+    var item=document.createElement('div'); item.className='leaditem';
+    var top=document.createElement('div'); top.className='top';
+    top.appendChild(pill(l.type||'enquiry'));
+    var when=document.createElement('span'); when.className='when';
+    when.textContent=l.at ? new Date(l.at).toLocaleString() : '';
+    top.appendChild(when);
+    if(l.webhookStatus) top.appendChild(pill('Sheet: '+l.webhookStatus, /fail|error/i.test(String(l.webhookStatus))?'red':'green'));
+    var spacer=document.createElement('span'); spacer.className='spacer'; top.appendChild(spacer);
+    var del=document.createElement('button'); del.className='danger small'; del.textContent='Delete';
+    del.addEventListener('click',async function(){
+      if(!confirm('This lead will be deleted. Are you sure?')) return;
+      try{
+        await api('/api/admin/bots/'+currentBotId+'/leads/'+encodeURIComponent(l.id),{method:'DELETE'});
+        await loadLeads();
+      }catch(e){ $('leadsMsg').textContent='Delete failed: '+e.message; }
+    });
+    top.appendChild(del);
+    item.appendChild(top);
+    var body=document.createElement('div'); body.className='body';
+    function line(label, value){
+      if(!value) return;
+      var d=document.createElement('div');
+      var b=document.createElement('b'); b.textContent=label+': ';
+      d.appendChild(b); d.appendChild(document.createTextNode(String(value)));
+      body.appendChild(d);
+    }
+    line('Name', l.name);
+    if(l.phone){
+      var pd=document.createElement('div');
+      var pb=document.createElement('b'); pb.textContent='Phone: ';
+      pd.appendChild(pb);
+      var digits=String(l.phone).replace(/[^0-9]/g,'');
+      if(digits){
+        var a=document.createElement('a');
+        a.href='https://wa.me/'+digits; a.target='_blank'; a.rel='noopener';
+        a.textContent=l.phone+' (WhatsApp)';
+        pd.appendChild(a);
+      }else{
+        pd.appendChild(document.createTextNode(String(l.phone)));
+      }
+      body.appendChild(pd);
+    }
+    if(l.email){
+      var ed=document.createElement('div');
+      var eb=document.createElement('b'); eb.textContent='Email: ';
+      ed.appendChild(eb);
+      var ea=document.createElement('a'); ea.href='mailto:'+l.email; ea.textContent=l.email;
+      ed.appendChild(ea); body.appendChild(ed);
+    }
+    line('Message', l.message);
+    line('Date / Time', l.dateTime);
+    line('Items', itemsText(l.items));
+    item.appendChild(body);
+    box.appendChild(item);
+  });
+}
+async function loadLeads(){
+  if(!currentBotId) return;
+  $('leadsMsg').textContent='';
+  try{
+    var d=await api('/api/admin/bots/'+currentBotId+'/leads');
+    currentLeads=(d.leads||[]).slice().sort(function(a,b){
+      return new Date(b.at||0)-new Date(a.at||0);
+    });
+  }catch(e){
+    currentLeads=[];
+    $('leadsMsg').textContent='Leads could not be loaded: '+e.message;
+  }
+  renderLeads();
+}
+$('refreshLeadsBtn').addEventListener('click',loadLeads);
+$('leadFilter').addEventListener('change',renderLeads);
+$('csvBtn').addEventListener('click',async function(){
+  if(!currentBotId) return;
+  $('leadsMsg').textContent='';
+  try{
+    var r=await fetch('/api/admin/bots/'+currentBotId+'/leads.csv',{credentials:'same-origin'});
+    if(!r.ok) throw new Error('Error '+r.status);
+    var blob=await r.blob();
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url; a.download='leads-'+currentBotId+'.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},2000);
+  }catch(e){ $('leadsMsg').textContent='CSV download failed: '+e.message; }
+});
+function addTestMsg(text,who){
+  var d=document.createElement('div'); d.className='msg '+who; d.textContent=text;
+  $('testMsgs').appendChild(d);
+  $('testMsgs').scrollTop=$('testMsgs').scrollHeight;
+  return d;
+}
+$('testForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var text=$('testInput').value.trim();
+  if(!text||!currentBotId) return;
+  $('testInput').value='';
+  addTestMsg(text,'user');
+  var typing=addTestMsg('...','bot');
+  try{
+    var d=await api('/api/admin/bots/'+currentBotId+'/test-chat',{method:'POST',body:JSON.stringify({message:text})});
+    typing.textContent=d.reply+(d.mode==='demo'?'  [demo mode]':'');
+    if(d.leadPrompt){
+      var type=(typeof d.leadPrompt==='object' && d.leadPrompt.type) ? d.leadPrompt.type : (d.leadType||'enquiry');
+      var note=document.createElement('div'); note.className='leadnote';
+      note.textContent='📥 The lead form will be shown to the visitor (type: '+type+')';
+      $('testMsgs').appendChild(note);
+      $('testMsgs').scrollTop=$('testMsgs').scrollHeight;
+    }
+  }catch(err){ typing.textContent='Error: '+err.message; }
+  loadHistory();
+});
+async function loadHistory(){
+  if(!currentBotId) return;
+  var d=await api('/api/admin/bots/'+currentBotId+'/history');
+  var box=$('historyBox');
+  if(!d.history.length){ box.textContent='No chats yet.'; return; }
+  box.innerHTML='';
+  d.history.slice(-30).forEach(function(m){
+    var line=document.createElement('div');
+    line.textContent=(m.role==='user'?'👤 ':'🤖 ')+m.text+'  ('+new Date(m.at).toLocaleString()+')';
+    line.style.padding='4px 0'; line.style.borderBottom='1px solid #f0ecf8';
+    box.appendChild(line);
+  });
+}
+$('refreshHistoryBtn').addEventListener('click',loadHistory);
+init();
+</script>
+</body>
+</html>
