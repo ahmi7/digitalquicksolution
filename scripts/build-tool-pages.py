@@ -164,7 +164,7 @@ PLANS = {
 TOOLS = [
     ("ChatGPT", "chatgpt", "AI chat, writing, coding help and image ideas in one assistant",
      "students, freelancers, content writers and businesses",
-     ["Answers, essays, emails and code in seconds", "Works in English and Urdu", "Saves hours of daily writing work"]),
+     ["Answers, essays, emails and code in seconds", "Works in English", "Saves hours of daily writing work"]),
     ("Canva", "canva", "designs, social media posts, logos and presentations without a designer",
      "shop owners, social media managers and students",
      ["Thousands of ready templates", "Premium photos, fonts and background remover", "Design a full post in minutes"]),
@@ -345,7 +345,7 @@ def render(tool, price, others):
                 {"@type": "ListItem", "position": 3, "name": f"{name} price in Pakistan", "item": url}]},
         ],
     }
-    order = wa_link(f"Assalam-o-Alaikum! I want to buy {name} subscription. Please share plan details.")
+    order = wa_link(f"Hello! I want to buy {name} subscription. Please share plan details.")
     return page_slug, f"""<!DOCTYPE html>
 <html lang="en">
 <head>

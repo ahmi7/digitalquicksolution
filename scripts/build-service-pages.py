@@ -213,7 +213,7 @@ PAGES = [
         "desc": "AI chatbot for your business website: 24/7 answers from your own information, lead capture, booking and order requests. Pakistan from Rs 2,999/month, international from $49/month.",
         "eyebrow": "AI Chatbot",
         "h1": "AI chatbot for business — answers customers 24/7",
-        "lead": "We build and install an AI chatbot on your website, trained only on your business information — menu, prices, fees, timings and services. It answers in Urdu, Roman Urdu and English, captures leads, and takes booking and order requests while you sleep. Try the live bot on this page, bottom right.",
+        "lead": "We build and install an AI chatbot on your website, trained only on your business information — menu, prices, fees, timings and services. It answers in English, captures leads, and takes booking and order requests while you sleep. Try the live bot on this page, bottom right.",
         "intro_h": "What your AI chatbot does",
         "intro": "One chatbot, made separately for your business: your information stays private and is never mixed with another client's. If a customer asks something you have not provided, the bot does not invent an answer — it shows your WhatsApp number and email in front so the customer contacts you directly. Built for restaurants, education, shopping, real estate, healthcare, travel and other businesses, in Pakistan, the USA, UK and worldwide, fully remote.",
         "minis": [
@@ -222,10 +222,10 @@ PAGES = [
             ("Booking & order requests", "Table bookings, appointments and orders collected with date, time and items."),
             ("Google Sheet leads", "Pro and Business plans can send every lead straight into your Google Sheet."),
             ("Your branding", "Business plan bots carry your own colours and logo, matching your website."),
-            ("Urdu, Roman Urdu & English", "Customers chat in the language they are comfortable with."),
+            ("English answers, 24/7", "Customers get clear English answers any time, day or night."),
         ],
         "packages": [
-            ("Starter", "For small businesses", ["Website AI chatbot trained on your business information", "200 conversations / month", "Lead capture (name + WhatsApp number)", "Urdu, Roman Urdu & English"]),
+            ("Starter", "For small businesses", ["Website AI chatbot trained on your business information", "200 conversations / month", "Lead capture (name + WhatsApp number)", "English answers, 24/7"]),
             ("Pro", "Most Popular", ["Everything in Starter", "1,000 conversations / month", "Leads into your Google Sheet", "Booking / order flow"]),
             ("Business", "For growing businesses", ["Everything in Pro", "2,000 conversations / month", "Custom branding — your colours & logo", "Priority setup for busier websites"]),
         ],
@@ -279,8 +279,8 @@ def panel(slug):
             f'<i class="{"on" if i in (2, 9, 16, 23) else "tint" if i % 3 == 0 else ""}"></i>'
             for i in range(28)) + "</div>"
     elif deco == "chat":
-        art = ('<div class="chat"><p class="q">Assalam-o-Alaikum, table book karni hai</p>'
-               '<p class="a">Wa alaikum assalam! Kitne logon ke liye aur kis time par? Apna naam aur number bhi de dein.</p></div>')
+        art = ('<div class="chat"><p class="q">Hello, I would like to book a table</p>'
+               '<p class="a">Hello! For how many people, and at what time? Please also leave your name and number.</p></div>')
     else:
         art = ""
     body = "".join(f"<div class=\"srow\"><span>{html.escape(a)}</span><b>{html.escape(b)}</b></div>"
@@ -305,13 +305,13 @@ def render(page):
     pkgs = ""
     for i, (name, tag, feats) in enumerate(page["packages"]):
         items = "".join(f"<li>{html.escape(f)}</li>" for f in feats)
-        link = wa_link(f"Assalam-o-Alaikum! I want a quote for {page['eyebrow']} — {name} package.")
+        link = wa_link(f"Hello! I want a quote for {page['eyebrow']} — {name} package.")
         price = ""
         if page.get("prices"):
             pkr, usd = page["prices"][i]
             badge = '<span class="popbadge">Most Popular</span>' if i == 1 else ""
             price = f'{badge}<p class="price">{pkr}<small> /month · Pakistan</small></p><p class="tag">{usd}/month · International</p>'
-            link = wa_link(f"Assalam-o-Alaikum! I want the AI Chatbot {name} plan ({pkr}/month Pakistan, {usd}/month international).")
+            link = wa_link(f"Hello! I want the AI Chatbot {name} plan ({pkr}/month Pakistan, {usd}/month international).")
         pkgs += (f'<div class="pkg{" pop" if i == 1 else ""}"><h3>{html.escape(name)}</h3><p class="tag">{html.escape(tag)}</p>{price}'
                  f"<ul>{items}</ul>"
                  f'<a class="btn wa" href="{link}" target="_blank" rel="noopener">{"Order on WhatsApp" if page.get("prices") else "Get quote on WhatsApp"}</a></div>')
@@ -380,7 +380,7 @@ def render(page):
 <p class="eyebrow">{html.escape(page['eyebrow'])}</p>
 <h1>{html.escape(page['h1'])}</h1>
 <p class="lead">{html.escape(page['lead'])}</p>
-<p class="cta-row"><a class="btn wa" href="{wa_link('Assalam-o-Alaikum! I want to know more about ' + page['eyebrow'] + '.')}" target="_blank" rel="noopener">Chat on WhatsApp</a>{store_btn}</p>
+<p class="cta-row"><a class="btn wa" href="{wa_link('Hello! I want to know more about ' + page['eyebrow'] + '.')}" target="_blank" rel="noopener">Chat on WhatsApp</a>{store_btn}</p>
 </div>
 {panel(slug)}
 </div></div></div>
