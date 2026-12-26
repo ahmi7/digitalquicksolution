@@ -67,6 +67,7 @@ details p{color:var(--body);margin:0 0 16px;max-width:720px}
 footer{background:var(--footer);margin-top:24px;padding:48px 0 32px;color:#94A3B8}
 footer b{color:#fff}footer a{color:#CBD5E1}footer a:hover{color:#fff}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}.visual{min-height:0}}@media(max-width:768px){nav{display:none}.hero{padding:48px 16px}.w,.hb{padding:0 16px}section{padding:48px 0}}@media(max-width:400px){.logo span:last-child{display:none}}
+.pkg .price{font-size:30px;font-weight:800;color:var(--ink);margin:6px 0 2px}.pkg .price small{font-size:14px;color:var(--muted);font-weight:600}.pkg .popbadge{display:inline-block;background:var(--brand);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:10px}.chat{display:flex;flex-direction:column;gap:8px;margin:4px 0 12px}.chat p{margin:0;padding:9px 12px;border-radius:14px;font-size:14px;max-width:88%}.chat .q{background:var(--brand-50);color:var(--ink);align-self:flex-end;border-bottom-right-radius:4px}.chat .a{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}.dqs-chat-btn{bottom:88px!important}.dqs-chat-box{bottom:158px!important}@media(max-width:768px){.dqs-chat-btn{bottom:96px!important}.dqs-chat-box{bottom:166px!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 """
 
@@ -206,6 +207,39 @@ PAGES = [
             ("What if a tool stops working?", "Message us on WhatsApp. Support is part of every plan, and we fix or replace plans that fail on our side."),
         ],
     },
+    {
+        "slug": "ai-chatbot",
+        "title": "AI Chatbot for Business — Pakistan, USA & UK | Digital Quick Solution",
+        "desc": "AI chatbot for your business website: 24/7 answers from your own information, lead capture, booking and order requests. Pakistan from Rs 2,999/month, international from $49/month.",
+        "eyebrow": "AI Chatbot",
+        "h1": "AI chatbot for business — answers customers 24/7",
+        "lead": "We build and install an AI chatbot on your website, trained only on your business information — menu, prices, fees, timings and services. It answers in Urdu, Roman Urdu and English, captures leads, and takes booking and order requests while you sleep. Try the live bot on this page, bottom right.",
+        "intro_h": "What your AI chatbot does",
+        "intro": "One chatbot, made separately for your business: your information stays private and is never mixed with another client's. If a customer asks something you have not provided, the bot does not invent an answer — it shows your WhatsApp number and email in front so the customer contacts you directly. Built for restaurants, education, shopping, real estate, healthcare, travel and other businesses, in Pakistan, the USA, UK and worldwide, fully remote.",
+        "minis": [
+            ("24/7 answers", "Instant replies from your own menu, price list, fees, timings and services — day and night."),
+            ("Lead capture", "The bot asks for the customer's name and WhatsApp number, so enquiries become leads you can follow up."),
+            ("Booking & order requests", "Table bookings, appointments and orders collected with date, time and items."),
+            ("Google Sheet leads", "Pro and Business plans can send every lead straight into your Google Sheet."),
+            ("Your branding", "Business plan bots carry your own colours and logo, matching your website."),
+            ("Urdu, Roman Urdu & English", "Customers chat in the language they are comfortable with."),
+        ],
+        "packages": [
+            ("Starter", "For small businesses", ["Website AI chatbot trained on your business information", "200 conversations / month", "Lead capture (name + WhatsApp number)", "Urdu, Roman Urdu & English"]),
+            ("Pro", "Most Popular", ["Everything in Starter", "1,000 conversations / month", "Leads into your Google Sheet", "Booking / order flow"]),
+            ("Business", "For growing businesses", ["Everything in Pro", "2,000 conversations / month", "Custom branding — your colours & logo", "Priority setup for busier websites"]),
+        ],
+        "prices": [("Rs 2,999", "$49"), ("Rs 4,999", "$99"), ("Rs 9,999", "$199")],
+        "pricing_note": "Pakistan prices in PKR, international prices in USD. One customer's whole chat counts as 1 conversation, however many questions they ask. Annual plan: pay 10 months, get 12 months of service. 30% off the monthly price with a marketing package. Extra 1,000 conversations: Rs 999 or $19. One-time setup fee plus the first month in advance — the setup fee is confirmed on WhatsApp before payment. Nothing is free and there is no free trial; the live bot on this page is your demo.",
+        "faqs": [
+            ("How much does an AI chatbot cost in Pakistan?", "Starter is Rs 2,999/month for 200 conversations, Pro is Rs 4,999/month for 1,000 conversations with Google Sheet leads and booking/order flow, and Business is Rs 9,999/month for 2,000 conversations with custom branding. A one-time setup fee plus the first month in advance applies; the setup fee is confirmed on WhatsApp before payment."),
+            ("Do you build AI chatbots for businesses in the USA and UK?", "Yes. We work fully remotely with clients in the USA, UK, Canada, Australia, the UAE, Pakistan and worldwide. International plans are $49, $99 and $199 per month. We do not claim a local office in your country; setup, testing and updates all run over WhatsApp and email."),
+            ("How does the AI chatbot work?", "You send us your business information — menu or services, prices, timings, address and contact number. We create your separate bot, test it with real questions, then install a small code on your website so the chat button appears. When your prices or menu change, send us the update and we refresh the bot."),
+            ("What information do you need from me?", "Your business name, services or menu with prices, opening timings, address or service area, and the WhatsApp number and email customers should contact. A price list photo or document is enough to start."),
+            ("What if the bot does not know an answer?", "It never invents prices or timings. If the answer is not in your information, the bot shows your WhatsApp number and email in front and asks the customer to contact you there, and it can also take their name and number as a lead."),
+            ("What counts as one conversation?", "One customer's whole chat counts as 1 conversation, whether they ask 2 questions or 10. Plans include 200, 1,000 or 2,000 conversations per month, and extra 1,000 conversations cost Rs 999 or $19."),
+        ],
+    }
 ]
 
 # Right-side hero visual per page. Mocks are labelled "Sample" and carry no
@@ -220,6 +254,9 @@ PANELS = {
     "digital-marketing": ("Ads dashboard", "Google Ads · Meta ads", "Sample dashboard", "bars",
                      [("Spend & leads", "Tracked live"), ("Cost per lead", "Plain language"),
                       ("Optimisation", "Weekly testing")]),
+    "ai-chatbot": ("AI Chatbot", "24/7 answers · leads · bookings", "Sample chat", "chat",
+                     [("Answers from your information", "Menu · prices · timings"), ("Lead capture", "Name + WhatsApp number"),
+                      ("Booking / order requests", "Collected for you")]),
     "ai-tools": ("AI Tools Store", "101+ subscriptions · USD & PKR", "Starting prices", "",
                      [("ChatGPT", "from Rs. 1,200"), ("Canva", "from Rs. 300"),
                       ("CapCut", "from Rs. 250"), ("Netflix", "from Rs. 1,000")]),
@@ -241,6 +278,9 @@ def panel(slug):
         art = '<div class="cal">' + "".join(
             f'<i class="{"on" if i in (2, 9, 16, 23) else "tint" if i % 3 == 0 else ""}"></i>'
             for i in range(28)) + "</div>"
+    elif deco == "chat":
+        art = ('<div class="chat"><p class="q">Assalam-o-Alaikum, table book karni hai</p>'
+               '<p class="a">Wa alaikum assalam! Kitne logon ke liye aur kis time par? Apna naam aur number bhi de dein.</p></div>')
     else:
         art = ""
     body = "".join(f"<div class=\"srow\"><span>{html.escape(a)}</span><b>{html.escape(b)}</b></div>"
@@ -266,9 +306,15 @@ def render(page):
     for i, (name, tag, feats) in enumerate(page["packages"]):
         items = "".join(f"<li>{html.escape(f)}</li>" for f in feats)
         link = wa_link(f"Assalam-o-Alaikum! I want a quote for {page['eyebrow']} — {name} package.")
-        pkgs += (f'<div class="pkg{" pop" if i == 1 else ""}"><h3>{html.escape(name)}</h3><p class="tag">{html.escape(tag)}</p>'
+        price = ""
+        if page.get("prices"):
+            pkr, usd = page["prices"][i]
+            badge = '<span class="popbadge">Most Popular</span>' if i == 1 else ""
+            price = f'{badge}<p class="price">{pkr}<small> /month · Pakistan</small></p><p class="tag">{usd}/month · International</p>'
+            link = wa_link(f"Assalam-o-Alaikum! I want the AI Chatbot {name} plan ({pkr}/month Pakistan, {usd}/month international).")
+        pkgs += (f'<div class="pkg{" pop" if i == 1 else ""}"><h3>{html.escape(name)}</h3><p class="tag">{html.escape(tag)}</p>{price}'
                  f"<ul>{items}</ul>"
-                 f'<a class="btn wa" href="{link}" target="_blank" rel="noopener">Get quote on WhatsApp</a></div>')
+                 f'<a class="btn wa" href="{link}" target="_blank" rel="noopener">{"Order on WhatsApp" if page.get("prices") else "Get quote on WhatsApp"}</a></div>')
     minis = ""
     for h, t in page["minis"]:
         tool = h.split(" — ")[0]
@@ -287,7 +333,7 @@ def render(page):
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "Service", "name": page["eyebrow"], "url": url, "areaServed": ["Pakistan", "United States", "United Kingdom", "Canada", "Australia", "United Arab Emirates"],
-             "description": page["desc"],
+             "description": page["desc"], **({"priceRange": "Rs 2,999–9,999/month (Pakistan), $49–$199/month (international)"} if page.get("prices") else {}),
              "provider": {"@type": "Organization", "name": "Digital Quick Solution",
                           "url": BASE + "/", "email": "info@digitalquicksolution.com",
                           "telephone": "+1-270-935-7332"}},
@@ -299,7 +345,7 @@ def render(page):
                 {"@type": "ListItem", "position": 2, "name": page["eyebrow"], "item": url}]},
         ],
     }
-    store_btn = ('<a class="btn o" href="/#store">Open the AI tools store</a>'
+    store_btn = ('<a class="btn o" href="#pricing">See chatbot prices</a>' if slug == "ai-chatbot" else '<a class="btn o" href="/#store">Open the AI tools store</a>'
                  if slug == "ai-tools" else
                  '<a class="btn o" href="/#audit">Get a free growth audit</a>')
     return f"""<!DOCTYPE html>
@@ -327,7 +373,7 @@ def render(page):
 <body>
 <header><div class="hb">
 <a class="logo" href="/"><span class="lm" aria-hidden="true">DQ</span><span>Digital Quick Solution</span></a>
-<nav><a href="/seo-services/">SEO</a><a href="/social-media-marketing/">Social Media</a><a href="/digital-marketing/">Digital Marketing</a><a href="/ai-tools/">AI Tools</a><a href="/#contact">Contact</a></nav>
+<nav><a href="/seo-services/">SEO</a><a href="/social-media-marketing/">Social Media</a><a href="/digital-marketing/">Digital Marketing</a><a href="/ai-chatbot/">AI Chatbot</a><a href="/ai-tools/">AI Tools</a><a href="/#contact">Contact</a></nav>
 </div></header>
 <main>
 <div class="hero-wrap"><div class="hero w"><div class="hero-grid"><div>
@@ -344,10 +390,10 @@ def render(page):
 <p class="sub">{html.escape(page['intro'])}</p>
 <div class="cols">{minis}</div>
 </div></section>
-<section class="alt"><div class="w">
+<section class="alt" id="pricing"><div class="w">
 <p class="eyebrow">Pricing</p>
 <h2>Packages</h2>
-<p class="sub">Clear packages, quoted for your business on WhatsApp — international clients in USD, no hidden charges. Not sure which fits? Start with the free growth audit.</p>
+<p class="sub">{html.escape(page.get("pricing_note", "Clear packages, quoted for your business on WhatsApp — international clients in USD, no hidden charges. Not sure which fits? Start with the free growth audit."))}</p>
 <div class="grid">{pkgs}</div>
 </div></section>
 <section><div class="w">
@@ -365,10 +411,11 @@ def render(page):
 </div></div></section>
 </main>
 <footer><div class="w">
-<p><b>Digital Quick Solution</b> — SEO, social media and digital marketing for clients in Pakistan, the USA, UK and worldwide, plus 101+ AI tools and subscriptions in USD and PKR.</p>
+<p><b>Digital Quick Solution</b> — SEO, social media and digital marketing for clients in Pakistan, the USA, UK and worldwide, plus AI chatbots for business and 101+ AI tools and subscriptions in USD and PKR.</p>
 <p>WhatsApp: +1 270 935-7332 · Email: <a href="mailto:info@digitalquicksolution.com">info@digitalquicksolution.com</a> · <a href="/">digitalquicksolution.com</a></p>
 <p>Independent business and reseller. All product names and logos belong to their owners.</p>
 </div></footer>
+<script src="https://chat.digitalquicksolution.com/widget.js" data-bot-id="bot_dqs_main" defer></script>
 </body>
 </html>
 """
