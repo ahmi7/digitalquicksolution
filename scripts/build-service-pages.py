@@ -75,12 +75,13 @@ PAGES = [
     {
         "slug": "seo-services",
         "title": "SEO Services for USA, UK & Pakistan | Digital Quick Solution",
-        "desc": "SEO and AI SEO (GEO/AEO) for USA, UK and Pakistan businesses: technical SEO, content and backlinks for Google and AI Overviews. Remote, USD pricing, free audit.",
+        "desc": "SEO agency offering SEO services and AI SEO (GEO/AEO) for USA, UK and Pakistan businesses: technical SEO, content and backlinks. Remote, USD pricing, free audit.",
+        "keywords": "seo services, seo agency, ai seo services, seo services for small business, affordable seo services, remote seo team, seo services pakistan, seo services usa, seo services uk",
         "eyebrow": "SEO Services",
         "h1": "SEO services that rank you on Google — and AI search",
         "lead": "Technical, on-page and content SEO that earns lasting rankings, leads and revenue — measured in plain language, not vanity metrics. Serving businesses in the USA, UK, Canada, Australia, UAE, Pakistan and worldwide — fully remote, with USD pricing for international clients.",
         "intro_h": "Why businesses choose our SEO",
-        "intro": "Most websites are invisible on Google because of fixable problems: slow pages, wrong keywords, thin content and no authority. We fix the foundations first, then build rankings, as your remote SEO team, for the exact searches your buyers make — on Google and in AI assistants like ChatGPT and Gemini, where more customers now ask for recommendations.",
+        "intro": "As an SEO agency, we know most websites are invisible on Google because of fixable problems: slow pages, wrong keywords, thin content and no authority. We fix the foundations first, then build rankings, as your remote SEO team, for the exact searches your buyers make — on Google and in AI assistants like ChatGPT and Gemini, where more customers now ask for recommendations.",
         "minis": [
             ("Technical SEO", "Site speed, structure, indexing and Core Web Vitals fixed so Google can crawl and rank every page."),
             ("Keyword research", "The exact searches your buyers make, mapped to pages that answer them — local, national or international."),
@@ -101,18 +102,20 @@ PAGES = [
             ("How much do SEO services cost in Pakistan?", "SEO package pricing depends on your website size, competition and how many keywords you want to rank for. Our Basic, Standard and Premium packages cover most small businesses — ask for the free audit on WhatsApp and we send exact pricing for your site, with no hidden charges."),
             ("Do you work with clients in the USA and UK?", "Yes. We work fully remotely with clients in the USA, UK, Canada, Australia, the UAE, Pakistan and worldwide. Everything runs over WhatsApp and email — audit, plan, reports and approvals — and international clients are quoted in USD. We do not claim a local office in your country; you get the same team and reporting, without agency overhead."),
             ("What should a January SEO audit check?", "A January SEO audit should check technical issues, indexing, your keyword map, thin or outdated pages, Google Business details and AI-search visibility, then prioritise the fixes most likely to bring enquiries in the new year. Our free audit covers exactly that, with a clear action plan before you buy a package."),
+            ("Can I hire an SEO agency near me if you work remotely?", "We do not claim a local office in your city or country. Our remote SEO team serves businesses in Pakistan, the USA, UK and worldwide over WhatsApp and email, with the same audit, keyword map and monthly reporting — and lower overhead than a local agency."),
             ("How do I start?", "Ask for the free growth audit on WhatsApp. We review your website, rankings and competitors, then send a clear action plan with package pricing."),
         ],
     },
     {
         "slug": "social-media-marketing",
         "title": "Social Media Marketing Agency | Digital Quick Solution",
-        "desc": "Social media marketing for small businesses in the USA, UK and Pakistan: reels, short-form video and social-search content. Fully remote, free audit.",
+        "desc": "Social media marketing agency for small businesses in the USA, UK and Pakistan: content, reels, paid social marketing services and community management. Remote.",
+        "keywords": "social media marketing, social media marketing agency, social media marketing services, paid social marketing services, social media management for small business, instagram marketing, facebook marketing, reels marketing",
         "eyebrow": "Social Media Marketing",
         "h1": "Social media marketing that builds an audience that buys",
         "lead": "A social media marketing agency for small business: content, reels and community management for Instagram, Facebook, TikTok and LinkedIn — planned around one goal: enquiries and sales, not just likes. Serving small businesses in the USA, UK, Canada, Australia, UAE, Pakistan and worldwide — fully remote, USD pricing.",
         "intro_h": "Content with a job to do",
-        "intro": "Posting randomly does not grow a business. As a social media marketing agency, we connect social marketing and social media to business marketing: every post is planned around what your buyers need to see before they message you — proof, answers, offers and personality — with branded designs and short-form video that stop the scroll.",
+        "intro": "Posting randomly does not grow a business. As a social media marketing agency, we connect social marketing and social media to business marketing: our paid social marketing services and organic content work together, and every post is planned around what your buyers need to see before they message you — proof, answers, offers and personality — with branded designs and short-form video that stop the scroll.",
         "minis": [
             ("Content planning", "A monthly calendar tied to your offers and seasons, approved by you before posting."),
             ("Reels & short-form video", "Hooks, scripts and edits made for Instagram Reels, TikTok and YouTube Shorts — with captions and keywords people actually search for in each app."),
@@ -134,18 +137,21 @@ PAGES = [
             ("How much does social media management cost for a small business?", "Cost depends on how many platforms, posts and reels you need each month. Starter suits new brands, Growth adds reels and community replies, and Pro is a full-time presence. Message us on WhatsApp for exact package pricing after the free audit."),
             ("Do you work with clients in the USA and UK?", "Yes. We work fully remotely with clients in the USA, UK, Canada, Australia, the UAE, Pakistan and worldwide. Everything runs over WhatsApp and email — audit, plan, reports and approvals — and international clients are quoted in USD. We do not claim a local office in your country; you get the same team and reporting, without agency overhead."),
             ("Can you create a January social media content calendar?", "Yes. We build a new-year content calendar for January around your offers, seasonal moments and the questions buyers ask — posts, reels and stories planned a month ahead and approved by you before anything is posted, for small businesses in the USA, UK and Pakistan."),
+            ("What social marketing tools do you use?", "We plan content with a monthly calendar, design branded posts and reels, and report reach, profile visits and enquiries in plain language. The tools matter less than the plan: the right platforms, offer-led content and consistent posting for your buyers."),
+            ("Do you offer paid social marketing services?", "Yes. Paid social campaigns on Facebook and Instagram can run alongside organic content to promote offers and send enquiries to WhatsApp, with spend and cost per lead reported clearly. Ad budget is separate from our management packages."),
             ("How do I start?", "Message us on WhatsApp for a free growth audit. We review your profiles and competitors, then recommend the right package."),
         ],
     },
     {
         "slug": "digital-marketing",
         "title": "Digital Marketing Agency | Digital Quick Solution",
-        "desc": "Digital marketing agency for USA, UK and Pakistan businesses: Google & Meta Ads and WhatsApp lead funnels, reported by cost per lead. Remote, USD pricing.",
+        "desc": "Digital marketing agency and company for USA, UK and Pakistan businesses: digital marketing services and strategy, Google & Meta Ads, WhatsApp lead funnels. Remote.",
+        "keywords": "digital marketing, digital marketing agency, digital marketing services, digital marketing company, digital marketing strategy, digital marketing for small business, google ads management, meta ads, lead generation",
         "eyebrow": "Digital Marketing",
         "h1": "Digital marketing that turns clicks into customers",
         "lead": "A digital marketing agency for small business and B2B brands: Google and Meta ads, funnels and tracking managed as one system — every rupee and dollar measured by leads, cost per lead and return on ad spend. Serving clients in the USA, UK, Canada, Australia, UAE, Pakistan and worldwide — fully remote.",
         "intro_h": "Ads managed like an investment",
-        "intro": "Boosting posts is not a strategy. As a digital marketing company and advertising agency, we build campaigns around your offer and your margins: the right audience, creative that earns the click, a landing page that converts, and tracking that proves what each lead cost.",
+        "intro": "Boosting posts is not a strategy. As a digital marketing company and advertising agency, our digital marketing strategy builds campaigns around your offer and your margins: the right audience, creative that earns the click, a landing page that converts, and tracking that proves what each lead cost.",
         "minis": [
             ("Google Ads", "Capture people already searching for what you sell, with keyword and landing-page discipline."),
             ("Meta ads", "Facebook and Instagram campaigns that create demand and retarget warm audiences."),
@@ -167,6 +173,7 @@ PAGES = [
             ("How do click-to-WhatsApp ads work for lead generation?", "Click-to-WhatsApp ads on Facebook and Instagram send interested people straight into a WhatsApp chat with your business instead of a website form. We set up the ad, the opening message and tracking, so every enquiry is counted and you can reply while the lead is warm."),
             ("Do you work with clients in the USA and UK?", "Yes. We work fully remotely with clients in the USA, UK, Canada, Australia, the UAE, Pakistan and worldwide. Everything runs over WhatsApp and email — audit, plan, reports and approvals — and international clients are quoted in USD. We do not claim a local office in your country; you get the same team and reporting, without agency overhead."),
             ("How should a small business plan Google and Meta ads for January?", "Start January ads from your best-selling offer, not a boosted post: set one enquiry goal, check tracking, test a small number of audiences and creatives, and judge results by cost per lead and ROAS. Our free audit reviews your offer and competitors first, then recommends a realistic starting budget."),
+            ("What should a digital marketing strategy include?", "A practical digital marketing strategy starts with your offer and margins, then chooses channels — SEO, social media, Google Ads or Meta ads — sets one enquiry goal, installs tracking, and judges every campaign by leads and cost per lead, not clicks alone."),
             ("How do I start?", "Ask for the free growth audit on WhatsApp. We review your offer, competitors and current ads, then send a plan with pricing."),
         ],
     },
@@ -174,6 +181,7 @@ PAGES = [
         "slug": "ai-tools",
         "title": "Buy ChatGPT, Canva & AI Tools in Pakistan | Digital Quick Solution",
         "desc": "Buy ChatGPT Plus, Canva Pro, CapCut, Claude and 101+ AI tools in Pakistan with PKR & USD prices. WhatsApp checkout, no dollar card needed.",
+        "keywords": "buy ai tools pakistan, chatgpt plus price pakistan, canva pro price pakistan, ai subscriptions pakistan",
         "eyebrow": "AI Tools Store",
         "h1": "AI tools & subscriptions, priced in PKR and USD",
         "lead": "101+ tools across 8 categories — AI chat, creative, developer, productivity, marketing, VPN, entertainment and education — with 1, 3, 6 and 12-month plans and simple WhatsApp checkout.",
@@ -209,20 +217,21 @@ PAGES = [
     },
     {
         "slug": "ai-chatbot",
-        "title": "AI Chatbot for Small Business | Digital Quick Solution",
-        "desc": "Website AI chatbot for small businesses in Pakistan, the USA and UK: 24/7 English answers, lead capture and bookings. From Rs 2,999/month or $49/month.",
+        "title": "AI Website Chatbot for Small Business | Digital Quick Solution",
+        "desc": "Custom AI website chatbot and customer support chatbot for small businesses in Pakistan, USA and UK: lead generation, bookings, 24/7 answers. From Rs 2,999 or $49/month.",
+        "keywords": "ai chatbot, website chatbot, ai website chatbot, custom ai chatbot, customer support chatbot, ai chatbot for small business, ai chatbot for website, lead generation chatbot, booking chatbot, school ai chatbot, restaurant ai chatbot, ai chatbot development services, ai chatbot pakistan",
         "eyebrow": "AI Chatbot",
-        "h1": "AI chatbot for business — answers customers 24/7",
-        "lead": "We build and install an AI chatbot on your website, trained only on your business information — menu, prices, fees, timings and services. It answers in English, captures leads, and takes booking and order requests while you sleep. Try the live bot on this page, bottom right.",
+        "h1": "AI website chatbot for business — answers customers 24/7",
+        "lead": "Our AI chatbot development services build and install a custom AI chatbot on your website, trained only on your business information — menu, prices, fees, timings and services. It answers in English, captures leads, and takes booking and order requests while you sleep. Try the live bot on this page, bottom right.",
         "intro_h": "What your AI chatbot does",
-        "intro": "One chatbot, made separately for your business: your information stays private and is never mixed with another client's. If a customer asks something you have not provided, the bot does not invent an answer — it shows your WhatsApp number and email in front so the customer contacts you directly. Built for restaurants, education, shopping, real estate, healthcare, travel and other businesses, in Pakistan, the USA, UK and worldwide, fully remote.",
+        "intro": "One chatbot, made separately for your business: your information stays private and is never mixed with another client's. If a customer asks something you have not provided, the bot does not invent an answer — it shows your WhatsApp number and email in front so the customer contacts you directly. Use it as a customer support chatbot, lead generation chatbot or booking chatbot — built for restaurants, a school AI chatbot for admissions and fees, education, shopping, real estate, healthcare, travel and other businesses, in Pakistan, the USA, UK and worldwide, fully remote.",
         "minis": [
             ("24/7 answers", "Instant replies from your own menu, price list, fees, timings and services — day and night."),
-            ("Lead capture", "The bot asks for the customer's name and WhatsApp number, so enquiries become leads you can follow up."),
-            ("Booking & order requests", "Table bookings, appointments and orders collected with date, time and items."),
+            ("Lead generation chatbot", "The bot asks for the customer's name and WhatsApp number, so enquiries become leads you can follow up."),
+            ("Booking chatbot & orders", "Table bookings, appointments and orders collected with date, time and items."),
             ("Google Sheet leads", "Pro and Business plans can send every lead straight into your Google Sheet."),
             ("Your branding", "Business plan bots carry your own colours and logo, matching your website."),
-            ("English answers, 24/7", "Customers get clear English answers any time, day or night."),
+            ("Customer support chatbot", "Routine questions answered instantly in clear English, any time — your contact shown when an answer is not provided."),
         ],
         "packages": [
             ("Starter", "For small businesses", ["Website AI chatbot trained on your business information", "200 conversations / month", "Lead capture (name + WhatsApp number)", "English answers, 24/7"]),
@@ -237,6 +246,10 @@ PAGES = [
             ("How does the AI chatbot work?", "You send us your business information — menu or services, prices, timings, address and contact number. We create your separate bot, test it with real questions, then install a small code on your website so the chat button appears. When your prices or menu change, send us the update and we refresh the bot."),
             ("What information do you need from me?", "Your business name, services or menu with prices, opening timings, address or service area, and the WhatsApp number and email customers should contact. A price list photo or document is enough to start."),
             ("What if the bot does not know an answer?", "It never invents prices or timings. If the answer is not in your information, the bot shows your WhatsApp number and email in front and asks the customer to contact you there, and it can also take their name and number as a lead."),
+            ("Is there a free AI chatbot or free trial?", "No. We do not offer a free website chatbot or free trial — nothing is free. Paid plans start at Rs 2,999/month in Pakistan and $49/month internationally, with a one-time setup fee plus the first month in advance, confirmed on WhatsApp before payment. The live bot on this page is your demo before you buy."),
+            ("Can you add a ChatGPT chatbot to my website?", "We build a custom AI chatbot for your website that gives a similar chat experience, trained only on your business information — your menu, prices, fees and timings. We do not claim it is powered by ChatGPT; what matters for your customers is correct answers, lead capture and bookings from your own information."),
+            ("How do I choose the best AI chatbot for my business?", "Compare four things: answers only from your own information (no invented prices), lead capture with name and WhatsApp number, booking or order requests, and a clear monthly price. Try the live bot on this page and judge it on those points before you buy."),
+            ("Can a school use an AI chatbot for admissions and fees?", "Yes. A school AI chatbot can answer questions about admissions, fees, timings, classes and location from information you provide, and capture parent enquiries as leads with name and WhatsApp number."),
             ("What counts as one conversation?", "One customer's whole chat counts as 1 conversation, whether they ask 2 questions or 10. Plans include 200, 1,000 or 2,000 conversations per month, and extra 1,000 conversations cost Rs 999 or $19."),
         ],
     }
@@ -355,6 +368,7 @@ def render(page):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="keywords" content="{html.escape(page.get('keywords',''))}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Digital Quick Solution">
