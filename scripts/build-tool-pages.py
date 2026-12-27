@@ -355,6 +355,7 @@ def render(tool, price, others):
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Digital Quick Solution">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">

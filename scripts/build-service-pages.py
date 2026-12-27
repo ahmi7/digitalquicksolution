@@ -74,7 +74,7 @@ footer b{color:#fff}footer a{color:#CBD5E1}footer a:hover{color:#fff}
 PAGES = [
     {
         "slug": "seo-services",
-        "title": "SEO & AI SEO Services for USA, UK & Pakistan | Digital Quick Solution",
+        "title": "SEO Services for USA, UK & Pakistan | Digital Quick Solution",
         "desc": "SEO and AI SEO (GEO/AEO) for USA, UK and Pakistan businesses: technical SEO, content and backlinks for Google and AI Overviews. Remote, USD pricing, free audit.",
         "eyebrow": "SEO Services",
         "h1": "SEO services that rank you on Google — and AI search",
@@ -106,7 +106,7 @@ PAGES = [
     },
     {
         "slug": "social-media-marketing",
-        "title": "Social Media Marketing for Small Business | USA, UK, Pakistan",
+        "title": "Social Media Marketing Agency | Digital Quick Solution",
         "desc": "Social media marketing for small businesses in the USA, UK and Pakistan: reels, short-form video and social-search content. Fully remote, free audit.",
         "eyebrow": "Social Media Marketing",
         "h1": "Social media marketing that builds an audience that buys",
@@ -139,7 +139,7 @@ PAGES = [
     },
     {
         "slug": "digital-marketing",
-        "title": "Digital Marketing Agency — USA, UK & Pakistan | Google & Meta Ads",
+        "title": "Digital Marketing Agency | Digital Quick Solution",
         "desc": "Digital marketing agency for USA, UK and Pakistan businesses: Google & Meta Ads and WhatsApp lead funnels, reported by cost per lead. Remote, USD pricing.",
         "eyebrow": "Digital Marketing",
         "h1": "Digital marketing that turns clicks into customers",
@@ -209,8 +209,8 @@ PAGES = [
     },
     {
         "slug": "ai-chatbot",
-        "title": "AI Chatbot for Business — Pakistan, USA & UK | Digital Quick Solution",
-        "desc": "AI chatbot for your business website: 24/7 answers from your own information, lead capture, booking and order requests. Pakistan from Rs 2,999/month, international from $49/month.",
+        "title": "AI Chatbot for Small Business | Digital Quick Solution",
+        "desc": "Website AI chatbot for small businesses in Pakistan, the USA and UK: 24/7 English answers, lead capture and bookings. From Rs 2,999/month or $49/month.",
         "eyebrow": "AI Chatbot",
         "h1": "AI chatbot for business — answers customers 24/7",
         "lead": "We build and install an AI chatbot on your website, trained only on your business information — menu, prices, fees, timings and services. It answers in English, captures leads, and takes booking and order requests while you sleep. Try the live bot on this page, bottom right.",
@@ -334,7 +334,7 @@ def render(page):
         "@graph": [
             {"@type": "Service", "name": page["eyebrow"], "url": url, "areaServed": ["Pakistan", "United States", "United Kingdom", "Canada", "Australia", "United Arab Emirates"],
              "description": page["desc"], **({"priceRange": "Rs 2,999–9,999/month (Pakistan), $49–$199/month (international)"} if page.get("prices") else {}),
-             "provider": {"@type": "Organization", "name": "Digital Quick Solution",
+             "provider": {"@type": "Organization", "@id": BASE + "/#organization", "name": "Digital Quick Solution", "logo": BASE + "/favicon.svg",
                           "url": BASE + "/", "email": "info@digitalquicksolution.com",
                           "telephone": "+1-270-935-7332"}},
             {"@type": "FAQPage", "mainEntity": [
@@ -357,6 +357,7 @@ def render(page):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Digital Quick Solution">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
